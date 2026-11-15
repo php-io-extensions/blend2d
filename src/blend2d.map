@@ -1,0 +1,6 @@
+/* ext-blend2d exports its module entry only: Blend2D and asmjit stay local,
+   so another Blend2D loaded by another extension can never take over the binding's calls. */
+{
+  global: get_module;
+  local: *;
+};

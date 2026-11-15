@@ -1,0 +1,5119 @@
+<?php
+
+/** @generate-class-entries */
+
+/* BLBitSetConstants */
+
+/**
+ * @var int
+ * @cvalue BL_BIT_SET_INVALID_INDEX
+ */
+const BL_BIT_SET_INVALID_INDEX = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_BIT_SET_RANGE_MASK
+ */
+const BL_BIT_SET_RANGE_MASK = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_BIT_SET_SEGMENT_WORD_COUNT
+ */
+const BL_BIT_SET_SEGMENT_WORD_COUNT = UNKNOWN;
+
+/* BLBooleanOp */
+
+/**
+ * @var int
+ * @cvalue BL_BOOLEAN_OP_COPY
+ */
+const BL_BOOLEAN_OP_COPY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_BOOLEAN_OP_AND
+ */
+const BL_BOOLEAN_OP_AND = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_BOOLEAN_OP_OR
+ */
+const BL_BOOLEAN_OP_OR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_BOOLEAN_OP_XOR
+ */
+const BL_BOOLEAN_OP_XOR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_BOOLEAN_OP_AND_NOT
+ */
+const BL_BOOLEAN_OP_AND_NOT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_BOOLEAN_OP_NOT_AND
+ */
+const BL_BOOLEAN_OP_NOT_AND = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_BOOLEAN_OP_MAX_VALUE
+ */
+const BL_BOOLEAN_OP_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_BOOLEAN_OP_FORCE_UINT
+ */
+const BL_BOOLEAN_OP_FORCE_UINT = UNKNOWN;
+
+/* BLByteOrder */
+
+/**
+ * @var int
+ * @cvalue BL_BYTE_ORDER_LE
+ */
+const BL_BYTE_ORDER_LE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_BYTE_ORDER_BE
+ */
+const BL_BYTE_ORDER_BE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_BYTE_ORDER_NATIVE
+ */
+const BL_BYTE_ORDER_NATIVE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_BYTE_ORDER_SWAPPED
+ */
+const BL_BYTE_ORDER_SWAPPED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_BYTE_ORDER_FORCE_UINT
+ */
+const BL_BYTE_ORDER_FORCE_UINT = UNKNOWN;
+
+/* BLClipMode */
+
+/**
+ * @var int
+ * @cvalue BL_CLIP_MODE_ALIGNED_RECT
+ */
+const BL_CLIP_MODE_ALIGNED_RECT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CLIP_MODE_UNALIGNED_RECT
+ */
+const BL_CLIP_MODE_UNALIGNED_RECT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CLIP_MODE_MASK
+ */
+const BL_CLIP_MODE_MASK = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CLIP_MODE_COUNT
+ */
+const BL_CLIP_MODE_COUNT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CLIP_MODE_FORCE_UINT
+ */
+const BL_CLIP_MODE_FORCE_UINT = UNKNOWN;
+
+/* BLCompOp */
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_SRC_OVER
+ */
+const BL_COMP_OP_SRC_OVER = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_SRC_COPY
+ */
+const BL_COMP_OP_SRC_COPY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_SRC_IN
+ */
+const BL_COMP_OP_SRC_IN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_SRC_OUT
+ */
+const BL_COMP_OP_SRC_OUT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_SRC_ATOP
+ */
+const BL_COMP_OP_SRC_ATOP = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_DST_OVER
+ */
+const BL_COMP_OP_DST_OVER = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_DST_COPY
+ */
+const BL_COMP_OP_DST_COPY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_DST_IN
+ */
+const BL_COMP_OP_DST_IN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_DST_OUT
+ */
+const BL_COMP_OP_DST_OUT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_DST_ATOP
+ */
+const BL_COMP_OP_DST_ATOP = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_XOR
+ */
+const BL_COMP_OP_XOR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_CLEAR
+ */
+const BL_COMP_OP_CLEAR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_PLUS
+ */
+const BL_COMP_OP_PLUS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_MINUS
+ */
+const BL_COMP_OP_MINUS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_MODULATE
+ */
+const BL_COMP_OP_MODULATE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_MULTIPLY
+ */
+const BL_COMP_OP_MULTIPLY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_SCREEN
+ */
+const BL_COMP_OP_SCREEN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_OVERLAY
+ */
+const BL_COMP_OP_OVERLAY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_DARKEN
+ */
+const BL_COMP_OP_DARKEN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_LIGHTEN
+ */
+const BL_COMP_OP_LIGHTEN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_COLOR_DODGE
+ */
+const BL_COMP_OP_COLOR_DODGE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_COLOR_BURN
+ */
+const BL_COMP_OP_COLOR_BURN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_LINEAR_BURN
+ */
+const BL_COMP_OP_LINEAR_BURN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_LINEAR_LIGHT
+ */
+const BL_COMP_OP_LINEAR_LIGHT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_PIN_LIGHT
+ */
+const BL_COMP_OP_PIN_LIGHT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_HARD_LIGHT
+ */
+const BL_COMP_OP_HARD_LIGHT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_SOFT_LIGHT
+ */
+const BL_COMP_OP_SOFT_LIGHT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_DIFFERENCE
+ */
+const BL_COMP_OP_DIFFERENCE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_EXCLUSION
+ */
+const BL_COMP_OP_EXCLUSION = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_MAX_VALUE
+ */
+const BL_COMP_OP_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_COMP_OP_FORCE_UINT
+ */
+const BL_COMP_OP_FORCE_UINT = UNKNOWN;
+
+/* BLContextCreateFlags */
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_CREATE_NO_FLAGS
+ */
+const BL_CONTEXT_CREATE_NO_FLAGS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_CREATE_FLAG_DISABLE_JIT
+ */
+const BL_CONTEXT_CREATE_FLAG_DISABLE_JIT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_CREATE_FLAG_FALLBACK_TO_SYNC
+ */
+const BL_CONTEXT_CREATE_FLAG_FALLBACK_TO_SYNC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_CREATE_FLAG_ISOLATED_THREAD_POOL
+ */
+const BL_CONTEXT_CREATE_FLAG_ISOLATED_THREAD_POOL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_CREATE_FLAG_ISOLATED_JIT_RUNTIME
+ */
+const BL_CONTEXT_CREATE_FLAG_ISOLATED_JIT_RUNTIME = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_CREATE_FLAG_ISOLATED_JIT_LOGGING
+ */
+const BL_CONTEXT_CREATE_FLAG_ISOLATED_JIT_LOGGING = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_CREATE_FLAG_OVERRIDE_CPU_FEATURES
+ */
+const BL_CONTEXT_CREATE_FLAG_OVERRIDE_CPU_FEATURES = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_CREATE_FLAG_FORCE_UINT
+ */
+const BL_CONTEXT_CREATE_FLAG_FORCE_UINT = UNKNOWN;
+
+/* BLContextErrorFlags */
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_ERROR_NO_FLAGS
+ */
+const BL_CONTEXT_ERROR_NO_FLAGS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_ERROR_FLAG_INVALID_VALUE
+ */
+const BL_CONTEXT_ERROR_FLAG_INVALID_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_ERROR_FLAG_INVALID_STATE
+ */
+const BL_CONTEXT_ERROR_FLAG_INVALID_STATE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_ERROR_FLAG_INVALID_GEOMETRY
+ */
+const BL_CONTEXT_ERROR_FLAG_INVALID_GEOMETRY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_ERROR_FLAG_INVALID_GLYPH
+ */
+const BL_CONTEXT_ERROR_FLAG_INVALID_GLYPH = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_ERROR_FLAG_INVALID_FONT
+ */
+const BL_CONTEXT_ERROR_FLAG_INVALID_FONT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_ERROR_FLAG_THREAD_POOL_EXHAUSTED
+ */
+const BL_CONTEXT_ERROR_FLAG_THREAD_POOL_EXHAUSTED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_ERROR_FLAG_OUT_OF_MEMORY
+ */
+const BL_CONTEXT_ERROR_FLAG_OUT_OF_MEMORY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_ERROR_FLAG_UNKNOWN_ERROR
+ */
+const BL_CONTEXT_ERROR_FLAG_UNKNOWN_ERROR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_ERROR_FLAG_FORCE_UINT
+ */
+const BL_CONTEXT_ERROR_FLAG_FORCE_UINT = UNKNOWN;
+
+/* BLContextFlushFlags */
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_FLUSH_NO_FLAGS
+ */
+const BL_CONTEXT_FLUSH_NO_FLAGS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_FLUSH_SYNC
+ */
+const BL_CONTEXT_FLUSH_SYNC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_FLUSH_FORCE_UINT
+ */
+const BL_CONTEXT_FLUSH_FORCE_UINT = UNKNOWN;
+
+/* BLContextHint */
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_HINT_RENDERING_QUALITY
+ */
+const BL_CONTEXT_HINT_RENDERING_QUALITY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_HINT_GRADIENT_QUALITY
+ */
+const BL_CONTEXT_HINT_GRADIENT_QUALITY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_HINT_PATTERN_QUALITY
+ */
+const BL_CONTEXT_HINT_PATTERN_QUALITY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_HINT_MAX_VALUE
+ */
+const BL_CONTEXT_HINT_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_HINT_FORCE_UINT
+ */
+const BL_CONTEXT_HINT_FORCE_UINT = UNKNOWN;
+
+/* BLContextRenderTextOp */
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_RENDER_TEXT_OP_UTF8
+ */
+const BL_CONTEXT_RENDER_TEXT_OP_UTF8 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_RENDER_TEXT_OP_UTF16
+ */
+const BL_CONTEXT_RENDER_TEXT_OP_UTF16 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_RENDER_TEXT_OP_UTF32
+ */
+const BL_CONTEXT_RENDER_TEXT_OP_UTF32 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_RENDER_TEXT_OP_LATIN1
+ */
+const BL_CONTEXT_RENDER_TEXT_OP_LATIN1 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_RENDER_TEXT_OP_WCHAR
+ */
+const BL_CONTEXT_RENDER_TEXT_OP_WCHAR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_RENDER_TEXT_OP_GLYPH_RUN
+ */
+const BL_CONTEXT_RENDER_TEXT_OP_GLYPH_RUN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_RENDER_TEXT_OP_MAX_VALUE
+ */
+const BL_CONTEXT_RENDER_TEXT_OP_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_RENDER_TEXT_OP_TYPE_FORCE_UINT
+ */
+const BL_CONTEXT_RENDER_TEXT_OP_TYPE_FORCE_UINT = UNKNOWN;
+
+/* BLContextStyleSlot */
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_STYLE_SLOT_FILL
+ */
+const BL_CONTEXT_STYLE_SLOT_FILL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_STYLE_SLOT_STROKE
+ */
+const BL_CONTEXT_STYLE_SLOT_STROKE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_STYLE_SLOT_MAX_VALUE
+ */
+const BL_CONTEXT_STYLE_SLOT_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_STYLE_SLOT_FORCE_UINT
+ */
+const BL_CONTEXT_STYLE_SLOT_FORCE_UINT = UNKNOWN;
+
+/* BLContextStyleSwapMode */
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_STYLE_SWAP_MODE_STYLES
+ */
+const BL_CONTEXT_STYLE_SWAP_MODE_STYLES = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_STYLE_SWAP_MODE_STYLES_WITH_ALPHA
+ */
+const BL_CONTEXT_STYLE_SWAP_MODE_STYLES_WITH_ALPHA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_STYLE_SWAP_MODE_MAX_VALUE
+ */
+const BL_CONTEXT_STYLE_SWAP_MODE_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_STYLE_SWAP_MODE_FORCE_UINT
+ */
+const BL_CONTEXT_STYLE_SWAP_MODE_FORCE_UINT = UNKNOWN;
+
+/* BLContextStyleTransformMode */
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_STYLE_TRANSFORM_MODE_USER
+ */
+const BL_CONTEXT_STYLE_TRANSFORM_MODE_USER = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_STYLE_TRANSFORM_MODE_META
+ */
+const BL_CONTEXT_STYLE_TRANSFORM_MODE_META = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_STYLE_TRANSFORM_MODE_NONE
+ */
+const BL_CONTEXT_STYLE_TRANSFORM_MODE_NONE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_STYLE_TRANSFORM_MODE_MAX_VALUE
+ */
+const BL_CONTEXT_STYLE_TRANSFORM_MODE_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_STYLE_TRANSFORM_MODE_FORCE_UINT
+ */
+const BL_CONTEXT_STYLE_TRANSFORM_MODE_FORCE_UINT = UNKNOWN;
+
+/* BLContextType */
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_TYPE_NONE
+ */
+const BL_CONTEXT_TYPE_NONE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_TYPE_DUMMY
+ */
+const BL_CONTEXT_TYPE_DUMMY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_TYPE_RASTER
+ */
+const BL_CONTEXT_TYPE_RASTER = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_TYPE_MAX_VALUE
+ */
+const BL_CONTEXT_TYPE_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_CONTEXT_TYPE_FORCE_UINT
+ */
+const BL_CONTEXT_TYPE_FORCE_UINT = UNKNOWN;
+
+/* BLDataAccessFlags */
+
+/**
+ * @var int
+ * @cvalue BL_DATA_ACCESS_NO_FLAGS
+ */
+const BL_DATA_ACCESS_NO_FLAGS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_DATA_ACCESS_READ
+ */
+const BL_DATA_ACCESS_READ = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_DATA_ACCESS_WRITE
+ */
+const BL_DATA_ACCESS_WRITE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_DATA_ACCESS_RW
+ */
+const BL_DATA_ACCESS_RW = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_DATA_ACCESS_FORCE_UINT
+ */
+const BL_DATA_ACCESS_FORCE_UINT = UNKNOWN;
+
+/* BLDataSourceType */
+
+/**
+ * @var int
+ * @cvalue BL_DATA_SOURCE_TYPE_NONE
+ */
+const BL_DATA_SOURCE_TYPE_NONE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_DATA_SOURCE_TYPE_MEMORY
+ */
+const BL_DATA_SOURCE_TYPE_MEMORY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_DATA_SOURCE_TYPE_FILE
+ */
+const BL_DATA_SOURCE_TYPE_FILE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_DATA_SOURCE_TYPE_CUSTOM
+ */
+const BL_DATA_SOURCE_TYPE_CUSTOM = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_DATA_SOURCE_TYPE_MAX_VALUE
+ */
+const BL_DATA_SOURCE_TYPE_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_DATA_SOURCE_TYPE_FORCE_UINT
+ */
+const BL_DATA_SOURCE_TYPE_FORCE_UINT = UNKNOWN;
+
+/* BLExtendMode */
+
+/**
+ * @var int
+ * @cvalue BL_EXTEND_MODE_PAD
+ */
+const BL_EXTEND_MODE_PAD = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_EXTEND_MODE_REPEAT
+ */
+const BL_EXTEND_MODE_REPEAT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_EXTEND_MODE_REFLECT
+ */
+const BL_EXTEND_MODE_REFLECT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_EXTEND_MODE_PAD_X_PAD_Y
+ */
+const BL_EXTEND_MODE_PAD_X_PAD_Y = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_EXTEND_MODE_PAD_X_REPEAT_Y
+ */
+const BL_EXTEND_MODE_PAD_X_REPEAT_Y = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_EXTEND_MODE_PAD_X_REFLECT_Y
+ */
+const BL_EXTEND_MODE_PAD_X_REFLECT_Y = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_EXTEND_MODE_REPEAT_X_REPEAT_Y
+ */
+const BL_EXTEND_MODE_REPEAT_X_REPEAT_Y = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_EXTEND_MODE_REPEAT_X_PAD_Y
+ */
+const BL_EXTEND_MODE_REPEAT_X_PAD_Y = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_EXTEND_MODE_REPEAT_X_REFLECT_Y
+ */
+const BL_EXTEND_MODE_REPEAT_X_REFLECT_Y = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_EXTEND_MODE_REFLECT_X_REFLECT_Y
+ */
+const BL_EXTEND_MODE_REFLECT_X_REFLECT_Y = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_EXTEND_MODE_REFLECT_X_PAD_Y
+ */
+const BL_EXTEND_MODE_REFLECT_X_PAD_Y = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_EXTEND_MODE_REFLECT_X_REPEAT_Y
+ */
+const BL_EXTEND_MODE_REFLECT_X_REPEAT_Y = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_EXTEND_MODE_SIMPLE_MAX_VALUE
+ */
+const BL_EXTEND_MODE_SIMPLE_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_EXTEND_MODE_COMPLEX_MAX_VALUE
+ */
+const BL_EXTEND_MODE_COMPLEX_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_EXTEND_MODE_MAX_VALUE
+ */
+const BL_EXTEND_MODE_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_EXTEND_MODE_FORCE_UINT
+ */
+const BL_EXTEND_MODE_FORCE_UINT = UNKNOWN;
+
+/* BLFileInfoFlags */
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_OWNER_R
+ */
+const BL_FILE_INFO_OWNER_R = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_OWNER_W
+ */
+const BL_FILE_INFO_OWNER_W = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_OWNER_X
+ */
+const BL_FILE_INFO_OWNER_X = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_OWNER_MASK
+ */
+const BL_FILE_INFO_OWNER_MASK = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_GROUP_R
+ */
+const BL_FILE_INFO_GROUP_R = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_GROUP_W
+ */
+const BL_FILE_INFO_GROUP_W = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_GROUP_X
+ */
+const BL_FILE_INFO_GROUP_X = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_GROUP_MASK
+ */
+const BL_FILE_INFO_GROUP_MASK = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_OTHER_R
+ */
+const BL_FILE_INFO_OTHER_R = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_OTHER_W
+ */
+const BL_FILE_INFO_OTHER_W = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_OTHER_X
+ */
+const BL_FILE_INFO_OTHER_X = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_OTHER_MASK
+ */
+const BL_FILE_INFO_OTHER_MASK = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_SUID
+ */
+const BL_FILE_INFO_SUID = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_SGID
+ */
+const BL_FILE_INFO_SGID = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_PERMISSIONS_MASK
+ */
+const BL_FILE_INFO_PERMISSIONS_MASK = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_REGULAR
+ */
+const BL_FILE_INFO_REGULAR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_DIRECTORY
+ */
+const BL_FILE_INFO_DIRECTORY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_SYMLINK
+ */
+const BL_FILE_INFO_SYMLINK = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_CHAR_DEVICE
+ */
+const BL_FILE_INFO_CHAR_DEVICE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_BLOCK_DEVICE
+ */
+const BL_FILE_INFO_BLOCK_DEVICE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_FIFO
+ */
+const BL_FILE_INFO_FIFO = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_SOCKET
+ */
+const BL_FILE_INFO_SOCKET = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_HIDDEN
+ */
+const BL_FILE_INFO_HIDDEN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_EXECUTABLE
+ */
+const BL_FILE_INFO_EXECUTABLE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_ARCHIVE
+ */
+const BL_FILE_INFO_ARCHIVE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_SYSTEM
+ */
+const BL_FILE_INFO_SYSTEM = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_VALID
+ */
+const BL_FILE_INFO_VALID = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_INFO_FORCE_UINT
+ */
+const BL_FILE_INFO_FORCE_UINT = UNKNOWN;
+
+/* BLFileOpenFlags */
+
+/**
+ * @var int
+ * @cvalue BL_FILE_OPEN_NO_FLAGS
+ */
+const BL_FILE_OPEN_NO_FLAGS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_OPEN_READ
+ */
+const BL_FILE_OPEN_READ = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_OPEN_WRITE
+ */
+const BL_FILE_OPEN_WRITE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_OPEN_RW
+ */
+const BL_FILE_OPEN_RW = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_OPEN_CREATE
+ */
+const BL_FILE_OPEN_CREATE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_OPEN_DELETE
+ */
+const BL_FILE_OPEN_DELETE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_OPEN_TRUNCATE
+ */
+const BL_FILE_OPEN_TRUNCATE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_OPEN_READ_EXCLUSIVE
+ */
+const BL_FILE_OPEN_READ_EXCLUSIVE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_OPEN_WRITE_EXCLUSIVE
+ */
+const BL_FILE_OPEN_WRITE_EXCLUSIVE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_OPEN_RW_EXCLUSIVE
+ */
+const BL_FILE_OPEN_RW_EXCLUSIVE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_OPEN_CREATE_EXCLUSIVE
+ */
+const BL_FILE_OPEN_CREATE_EXCLUSIVE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_OPEN_DELETE_EXCLUSIVE
+ */
+const BL_FILE_OPEN_DELETE_EXCLUSIVE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_OPEN_FORCE_UINT
+ */
+const BL_FILE_OPEN_FORCE_UINT = UNKNOWN;
+
+/* BLFileReadFlags */
+
+/**
+ * @var int
+ * @cvalue BL_FILE_READ_NO_FLAGS
+ */
+const BL_FILE_READ_NO_FLAGS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_READ_MMAP_ENABLED
+ */
+const BL_FILE_READ_MMAP_ENABLED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_READ_MMAP_AVOID_SMALL
+ */
+const BL_FILE_READ_MMAP_AVOID_SMALL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_READ_MMAP_NO_FALLBACK
+ */
+const BL_FILE_READ_MMAP_NO_FALLBACK = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_READ_FORCE_UINT
+ */
+const BL_FILE_READ_FORCE_UINT = UNKNOWN;
+
+/* BLFileSeekType */
+
+/**
+ * @var int
+ * @cvalue BL_FILE_SEEK_SET
+ */
+const BL_FILE_SEEK_SET = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_SEEK_CUR
+ */
+const BL_FILE_SEEK_CUR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_SEEK_END
+ */
+const BL_FILE_SEEK_END = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_SEEK_MAX_VALUE
+ */
+const BL_FILE_SEEK_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILE_SEEK_FORCE_UINT
+ */
+const BL_FILE_SEEK_FORCE_UINT = UNKNOWN;
+
+/* BLFillRule */
+
+/**
+ * @var int
+ * @cvalue BL_FILL_RULE_NON_ZERO
+ */
+const BL_FILL_RULE_NON_ZERO = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILL_RULE_EVEN_ODD
+ */
+const BL_FILL_RULE_EVEN_ODD = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILL_RULE_MAX_VALUE
+ */
+const BL_FILL_RULE_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FILL_RULE_FORCE_UINT
+ */
+const BL_FILL_RULE_FORCE_UINT = UNKNOWN;
+
+/* BLFlattenMode */
+
+/**
+ * @var int
+ * @cvalue BL_FLATTEN_MODE_DEFAULT
+ */
+const BL_FLATTEN_MODE_DEFAULT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FLATTEN_MODE_RECURSIVE
+ */
+const BL_FLATTEN_MODE_RECURSIVE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FLATTEN_MODE_MAX_VALUE
+ */
+const BL_FLATTEN_MODE_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FLATTEN_MODE_FORCE_UINT
+ */
+const BL_FLATTEN_MODE_FORCE_UINT = UNKNOWN;
+
+/* BLFontCoverageGroup */
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_BASIC_LATIN
+ */
+const BL_FONT_COVERAGE_GROUP_BASIC_LATIN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_LATIN1_SUPPLEMENT
+ */
+const BL_FONT_COVERAGE_GROUP_LATIN1_SUPPLEMENT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_LATIN_EXTENDED_A
+ */
+const BL_FONT_COVERAGE_GROUP_LATIN_EXTENDED_A = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_LATIN_EXTENDED_B
+ */
+const BL_FONT_COVERAGE_GROUP_LATIN_EXTENDED_B = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_IPA_EXTENSIONS
+ */
+const BL_FONT_COVERAGE_GROUP_IPA_EXTENSIONS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_SPACING_MODIFIER_LETTERS
+ */
+const BL_FONT_COVERAGE_GROUP_SPACING_MODIFIER_LETTERS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_COMBINING_DIACRITICAL_MARKS
+ */
+const BL_FONT_COVERAGE_GROUP_COMBINING_DIACRITICAL_MARKS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_GREEK_AND_COPTIC
+ */
+const BL_FONT_COVERAGE_GROUP_GREEK_AND_COPTIC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_COPTIC
+ */
+const BL_FONT_COVERAGE_GROUP_COPTIC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_CYRILLIC
+ */
+const BL_FONT_COVERAGE_GROUP_CYRILLIC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_ARMENIAN
+ */
+const BL_FONT_COVERAGE_GROUP_ARMENIAN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_HEBREW
+ */
+const BL_FONT_COVERAGE_GROUP_HEBREW = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_VAI
+ */
+const BL_FONT_COVERAGE_GROUP_VAI = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_ARABIC
+ */
+const BL_FONT_COVERAGE_GROUP_ARABIC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_NKO
+ */
+const BL_FONT_COVERAGE_GROUP_NKO = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_DEVANAGARI
+ */
+const BL_FONT_COVERAGE_GROUP_DEVANAGARI = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_BENGALI
+ */
+const BL_FONT_COVERAGE_GROUP_BENGALI = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_GURMUKHI
+ */
+const BL_FONT_COVERAGE_GROUP_GURMUKHI = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_GUJARATI
+ */
+const BL_FONT_COVERAGE_GROUP_GUJARATI = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_ORIYA
+ */
+const BL_FONT_COVERAGE_GROUP_ORIYA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_TAMIL
+ */
+const BL_FONT_COVERAGE_GROUP_TAMIL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_TELUGU
+ */
+const BL_FONT_COVERAGE_GROUP_TELUGU = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_KANNADA
+ */
+const BL_FONT_COVERAGE_GROUP_KANNADA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_MALAYALAM
+ */
+const BL_FONT_COVERAGE_GROUP_MALAYALAM = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_THAI
+ */
+const BL_FONT_COVERAGE_GROUP_THAI = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_LAO
+ */
+const BL_FONT_COVERAGE_GROUP_LAO = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_GEORGIAN
+ */
+const BL_FONT_COVERAGE_GROUP_GEORGIAN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_BALINESE
+ */
+const BL_FONT_COVERAGE_GROUP_BALINESE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_HANGUL_JAMO
+ */
+const BL_FONT_COVERAGE_GROUP_HANGUL_JAMO = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_LATIN_EXTENDED_ADDITIONAL
+ */
+const BL_FONT_COVERAGE_GROUP_LATIN_EXTENDED_ADDITIONAL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_GREEK_EXTENDED
+ */
+const BL_FONT_COVERAGE_GROUP_GREEK_EXTENDED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_GENERAL_PUNCTUATION
+ */
+const BL_FONT_COVERAGE_GROUP_GENERAL_PUNCTUATION = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_SUPERSCRIPTS_AND_SUBSCRIPTS
+ */
+const BL_FONT_COVERAGE_GROUP_SUPERSCRIPTS_AND_SUBSCRIPTS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_CURRENCY_SYMBOLS
+ */
+const BL_FONT_COVERAGE_GROUP_CURRENCY_SYMBOLS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_COMBINING_DIACRITICAL_MARKS_FOR_SYMBOLS
+ */
+const BL_FONT_COVERAGE_GROUP_COMBINING_DIACRITICAL_MARKS_FOR_SYMBOLS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_LETTERLIKE_SYMBOLS
+ */
+const BL_FONT_COVERAGE_GROUP_LETTERLIKE_SYMBOLS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_NUMBER_FORMS
+ */
+const BL_FONT_COVERAGE_GROUP_NUMBER_FORMS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_ARROWS
+ */
+const BL_FONT_COVERAGE_GROUP_ARROWS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_MATHEMATICAL_OPERATORS
+ */
+const BL_FONT_COVERAGE_GROUP_MATHEMATICAL_OPERATORS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_MISCELLANEOUS_TECHNICAL
+ */
+const BL_FONT_COVERAGE_GROUP_MISCELLANEOUS_TECHNICAL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_CONTROL_PICTURES
+ */
+const BL_FONT_COVERAGE_GROUP_CONTROL_PICTURES = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_OPTICAL_CHARACTER_RECOGNITION
+ */
+const BL_FONT_COVERAGE_GROUP_OPTICAL_CHARACTER_RECOGNITION = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_ENCLOSED_ALPHANUMERICS
+ */
+const BL_FONT_COVERAGE_GROUP_ENCLOSED_ALPHANUMERICS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_BOX_DRAWING
+ */
+const BL_FONT_COVERAGE_GROUP_BOX_DRAWING = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_BLOCK_ELEMENTS
+ */
+const BL_FONT_COVERAGE_GROUP_BLOCK_ELEMENTS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_GEOMETRIC_SHAPES
+ */
+const BL_FONT_COVERAGE_GROUP_GEOMETRIC_SHAPES = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_MISCELLANEOUS_SYMBOLS
+ */
+const BL_FONT_COVERAGE_GROUP_MISCELLANEOUS_SYMBOLS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_DINGBATS
+ */
+const BL_FONT_COVERAGE_GROUP_DINGBATS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_CJK_SYMBOLS_AND_PUNCTUATION
+ */
+const BL_FONT_COVERAGE_GROUP_CJK_SYMBOLS_AND_PUNCTUATION = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_HIRAGANA
+ */
+const BL_FONT_COVERAGE_GROUP_HIRAGANA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_KATAKANA
+ */
+const BL_FONT_COVERAGE_GROUP_KATAKANA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_BOPOMOFO
+ */
+const BL_FONT_COVERAGE_GROUP_BOPOMOFO = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_HANGUL_COMPATIBILITY_JAMO
+ */
+const BL_FONT_COVERAGE_GROUP_HANGUL_COMPATIBILITY_JAMO = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_PHAGS_PA
+ */
+const BL_FONT_COVERAGE_GROUP_PHAGS_PA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_ENCLOSED_CJK_LETTERS_AND_MONTHS
+ */
+const BL_FONT_COVERAGE_GROUP_ENCLOSED_CJK_LETTERS_AND_MONTHS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_CJK_COMPATIBILITY
+ */
+const BL_FONT_COVERAGE_GROUP_CJK_COMPATIBILITY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_HANGUL_SYLLABLES
+ */
+const BL_FONT_COVERAGE_GROUP_HANGUL_SYLLABLES = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_NON_PLANE
+ */
+const BL_FONT_COVERAGE_GROUP_NON_PLANE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_PHOENICIAN
+ */
+const BL_FONT_COVERAGE_GROUP_PHOENICIAN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_CJK_UNIFIED_IDEOGRAPHS
+ */
+const BL_FONT_COVERAGE_GROUP_CJK_UNIFIED_IDEOGRAPHS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_PRIVATE_USE_PLANE0
+ */
+const BL_FONT_COVERAGE_GROUP_PRIVATE_USE_PLANE0 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_CJK_STROKES
+ */
+const BL_FONT_COVERAGE_GROUP_CJK_STROKES = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_ALPHABETIC_PRESENTATION_FORMS
+ */
+const BL_FONT_COVERAGE_GROUP_ALPHABETIC_PRESENTATION_FORMS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_ARABIC_PRESENTATION_FORMS_A
+ */
+const BL_FONT_COVERAGE_GROUP_ARABIC_PRESENTATION_FORMS_A = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_COMBINING_HALF_MARKS
+ */
+const BL_FONT_COVERAGE_GROUP_COMBINING_HALF_MARKS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_VERTICAL_FORMS
+ */
+const BL_FONT_COVERAGE_GROUP_VERTICAL_FORMS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_SMALL_FORM_VARIANTS
+ */
+const BL_FONT_COVERAGE_GROUP_SMALL_FORM_VARIANTS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_ARABIC_PRESENTATION_FORMS_B
+ */
+const BL_FONT_COVERAGE_GROUP_ARABIC_PRESENTATION_FORMS_B = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_HALFWIDTH_AND_FULLWIDTH_FORMS
+ */
+const BL_FONT_COVERAGE_GROUP_HALFWIDTH_AND_FULLWIDTH_FORMS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_SPECIALS
+ */
+const BL_FONT_COVERAGE_GROUP_SPECIALS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_TIBETAN
+ */
+const BL_FONT_COVERAGE_GROUP_TIBETAN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_SYRIAC
+ */
+const BL_FONT_COVERAGE_GROUP_SYRIAC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_THAANA
+ */
+const BL_FONT_COVERAGE_GROUP_THAANA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_SINHALA
+ */
+const BL_FONT_COVERAGE_GROUP_SINHALA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_MYANMAR
+ */
+const BL_FONT_COVERAGE_GROUP_MYANMAR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_ETHIOPIC
+ */
+const BL_FONT_COVERAGE_GROUP_ETHIOPIC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_CHEROKEE
+ */
+const BL_FONT_COVERAGE_GROUP_CHEROKEE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_UNIFIED_CANADIAN_ABORIGINAL_SYLLABICS
+ */
+const BL_FONT_COVERAGE_GROUP_UNIFIED_CANADIAN_ABORIGINAL_SYLLABICS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_OGHAM
+ */
+const BL_FONT_COVERAGE_GROUP_OGHAM = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_RUNIC
+ */
+const BL_FONT_COVERAGE_GROUP_RUNIC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_KHMER
+ */
+const BL_FONT_COVERAGE_GROUP_KHMER = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_MONGOLIAN
+ */
+const BL_FONT_COVERAGE_GROUP_MONGOLIAN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_BRAILLE_PATTERNS
+ */
+const BL_FONT_COVERAGE_GROUP_BRAILLE_PATTERNS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_YI_SYLLABLES_AND_RADICALS
+ */
+const BL_FONT_COVERAGE_GROUP_YI_SYLLABLES_AND_RADICALS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_TAGALOG_HANUNOO_BUHID_TAGBANWA
+ */
+const BL_FONT_COVERAGE_GROUP_TAGALOG_HANUNOO_BUHID_TAGBANWA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_OLD_ITALIC
+ */
+const BL_FONT_COVERAGE_GROUP_OLD_ITALIC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_GOTHIC
+ */
+const BL_FONT_COVERAGE_GROUP_GOTHIC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_DESERET
+ */
+const BL_FONT_COVERAGE_GROUP_DESERET = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_MUSICAL_SYMBOLS
+ */
+const BL_FONT_COVERAGE_GROUP_MUSICAL_SYMBOLS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_MATHEMATICAL_ALPHANUMERIC_SYMBOLS
+ */
+const BL_FONT_COVERAGE_GROUP_MATHEMATICAL_ALPHANUMERIC_SYMBOLS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_PRIVATE_USE_PLANE_15_16
+ */
+const BL_FONT_COVERAGE_GROUP_PRIVATE_USE_PLANE_15_16 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_VARIATION_SELECTORS
+ */
+const BL_FONT_COVERAGE_GROUP_VARIATION_SELECTORS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_TAGS
+ */
+const BL_FONT_COVERAGE_GROUP_TAGS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_LIMBU
+ */
+const BL_FONT_COVERAGE_GROUP_LIMBU = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_TAI_LE
+ */
+const BL_FONT_COVERAGE_GROUP_TAI_LE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_NEW_TAI_LUE
+ */
+const BL_FONT_COVERAGE_GROUP_NEW_TAI_LUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_BUGINESE
+ */
+const BL_FONT_COVERAGE_GROUP_BUGINESE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_GLAGOLITIC
+ */
+const BL_FONT_COVERAGE_GROUP_GLAGOLITIC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_TIFINAGH
+ */
+const BL_FONT_COVERAGE_GROUP_TIFINAGH = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_YIJING_HEXAGRAM_SYMBOLS
+ */
+const BL_FONT_COVERAGE_GROUP_YIJING_HEXAGRAM_SYMBOLS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_SYLOTI_NAGRI
+ */
+const BL_FONT_COVERAGE_GROUP_SYLOTI_NAGRI = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_LINEAR_B_SYLLABARY_AND_IDEOGRAMS
+ */
+const BL_FONT_COVERAGE_GROUP_LINEAR_B_SYLLABARY_AND_IDEOGRAMS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_ANCIENT_GREEK_NUMBERS
+ */
+const BL_FONT_COVERAGE_GROUP_ANCIENT_GREEK_NUMBERS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_UGARITIC
+ */
+const BL_FONT_COVERAGE_GROUP_UGARITIC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_OLD_PERSIAN
+ */
+const BL_FONT_COVERAGE_GROUP_OLD_PERSIAN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_SHAVIAN
+ */
+const BL_FONT_COVERAGE_GROUP_SHAVIAN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_OSMANYA
+ */
+const BL_FONT_COVERAGE_GROUP_OSMANYA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_CYPRIOT_SYLLABARY
+ */
+const BL_FONT_COVERAGE_GROUP_CYPRIOT_SYLLABARY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_KHAROSHTHI
+ */
+const BL_FONT_COVERAGE_GROUP_KHAROSHTHI = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_TAI_XUAN_JING_SYMBOLS
+ */
+const BL_FONT_COVERAGE_GROUP_TAI_XUAN_JING_SYMBOLS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_CUNEIFORM
+ */
+const BL_FONT_COVERAGE_GROUP_CUNEIFORM = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_COUNTING_ROD_NUMERALS
+ */
+const BL_FONT_COVERAGE_GROUP_COUNTING_ROD_NUMERALS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_SUNDANESE
+ */
+const BL_FONT_COVERAGE_GROUP_SUNDANESE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_LEPCHA
+ */
+const BL_FONT_COVERAGE_GROUP_LEPCHA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_OL_CHIKI
+ */
+const BL_FONT_COVERAGE_GROUP_OL_CHIKI = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_SAURASHTRA
+ */
+const BL_FONT_COVERAGE_GROUP_SAURASHTRA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_KAYAH_LI
+ */
+const BL_FONT_COVERAGE_GROUP_KAYAH_LI = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_REJANG
+ */
+const BL_FONT_COVERAGE_GROUP_REJANG = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_CHAM
+ */
+const BL_FONT_COVERAGE_GROUP_CHAM = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_ANCIENT_SYMBOLS
+ */
+const BL_FONT_COVERAGE_GROUP_ANCIENT_SYMBOLS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_PHAISTOS_DISC
+ */
+const BL_FONT_COVERAGE_GROUP_PHAISTOS_DISC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_CARIAN_LYCIAN_LYDIAN
+ */
+const BL_FONT_COVERAGE_GROUP_CARIAN_LYCIAN_LYDIAN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_DOMINO_AND_MAHJONG_TILES
+ */
+const BL_FONT_COVERAGE_GROUP_DOMINO_AND_MAHJONG_TILES = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_INTERNAL_USAGE_123
+ */
+const BL_FONT_COVERAGE_GROUP_INTERNAL_USAGE_123 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_INTERNAL_USAGE_124
+ */
+const BL_FONT_COVERAGE_GROUP_INTERNAL_USAGE_124 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_INTERNAL_USAGE_125
+ */
+const BL_FONT_COVERAGE_GROUP_INTERNAL_USAGE_125 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_INTERNAL_USAGE_126
+ */
+const BL_FONT_COVERAGE_GROUP_INTERNAL_USAGE_126 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_INTERNAL_USAGE_127
+ */
+const BL_FONT_COVERAGE_GROUP_INTERNAL_USAGE_127 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_MAX_VALUE
+ */
+const BL_FONT_COVERAGE_GROUP_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_COVERAGE_GROUP_FORCE_UINT
+ */
+const BL_FONT_COVERAGE_GROUP_FORCE_UINT = UNKNOWN;
+
+/* BLFontDataFlags */
+
+/**
+ * @var int
+ * @cvalue BL_FONT_DATA_NO_FLAGS
+ */
+const BL_FONT_DATA_NO_FLAGS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_DATA_FLAG_COLLECTION
+ */
+const BL_FONT_DATA_FLAG_COLLECTION = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_DATA_FLAG_FORCE_UINT
+ */
+const BL_FONT_DATA_FLAG_FORCE_UINT = UNKNOWN;
+
+/* BLFontFaceDiagFlags */
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_DIAG_NO_FLAGS
+ */
+const BL_FONT_FACE_DIAG_NO_FLAGS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_DIAG_WRONG_NAME_DATA
+ */
+const BL_FONT_FACE_DIAG_WRONG_NAME_DATA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_DIAG_FIXED_NAME_DATA
+ */
+const BL_FONT_FACE_DIAG_FIXED_NAME_DATA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_DIAG_WRONG_KERN_DATA
+ */
+const BL_FONT_FACE_DIAG_WRONG_KERN_DATA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_DIAG_FIXED_KERN_DATA
+ */
+const BL_FONT_FACE_DIAG_FIXED_KERN_DATA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_DIAG_WRONG_CMAP_DATA
+ */
+const BL_FONT_FACE_DIAG_WRONG_CMAP_DATA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_DIAG_WRONG_CMAP_FORMAT
+ */
+const BL_FONT_FACE_DIAG_WRONG_CMAP_FORMAT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_DIAG_FORCE_UINT
+ */
+const BL_FONT_FACE_DIAG_FORCE_UINT = UNKNOWN;
+
+/* BLFontFaceFlags */
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_NO_FLAGS
+ */
+const BL_FONT_FACE_NO_FLAGS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_FLAG_TYPOGRAPHIC_NAMES
+ */
+const BL_FONT_FACE_FLAG_TYPOGRAPHIC_NAMES = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_FLAG_TYPOGRAPHIC_METRICS
+ */
+const BL_FONT_FACE_FLAG_TYPOGRAPHIC_METRICS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_FLAG_CHAR_TO_GLYPH_MAPPING
+ */
+const BL_FONT_FACE_FLAG_CHAR_TO_GLYPH_MAPPING = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_FLAG_HORIZONTAL_METRICS
+ */
+const BL_FONT_FACE_FLAG_HORIZONTAL_METRICS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_FLAG_VERTICAL_METRICS
+ */
+const BL_FONT_FACE_FLAG_VERTICAL_METRICS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_FLAG_HORIZONTAL_KERNING
+ */
+const BL_FONT_FACE_FLAG_HORIZONTAL_KERNING = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_FLAG_VERTICAL_KERNING
+ */
+const BL_FONT_FACE_FLAG_VERTICAL_KERNING = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_FLAG_OPENTYPE_FEATURES
+ */
+const BL_FONT_FACE_FLAG_OPENTYPE_FEATURES = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_FLAG_PANOSE_INFO
+ */
+const BL_FONT_FACE_FLAG_PANOSE_INFO = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_FLAG_COVERAGE_INFO
+ */
+const BL_FONT_FACE_FLAG_COVERAGE_INFO = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_FLAG_BASELINE_Y_EQUALS_0
+ */
+const BL_FONT_FACE_FLAG_BASELINE_Y_EQUALS_0 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_FLAG_LSB_POINT_X_EQUALS_0
+ */
+const BL_FONT_FACE_FLAG_LSB_POINT_X_EQUALS_0 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_FLAG_VARIATION_SEQUENCES
+ */
+const BL_FONT_FACE_FLAG_VARIATION_SEQUENCES = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_FLAG_OPENTYPE_VARIATIONS
+ */
+const BL_FONT_FACE_FLAG_OPENTYPE_VARIATIONS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_FLAG_SYMBOL_FONT
+ */
+const BL_FONT_FACE_FLAG_SYMBOL_FONT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_FLAG_LAST_RESORT_FONT
+ */
+const BL_FONT_FACE_FLAG_LAST_RESORT_FONT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_FLAG_FORCE_UINT
+ */
+const BL_FONT_FACE_FLAG_FORCE_UINT = UNKNOWN;
+
+/* BLFontFaceType */
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_TYPE_NONE
+ */
+const BL_FONT_FACE_TYPE_NONE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_TYPE_OPENTYPE
+ */
+const BL_FONT_FACE_TYPE_OPENTYPE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_TYPE_MAX_VALUE
+ */
+const BL_FONT_FACE_TYPE_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_FACE_TYPE_FORCE_UINT
+ */
+const BL_FONT_FACE_TYPE_FORCE_UINT = UNKNOWN;
+
+/* BLFontOutlineType */
+
+/**
+ * @var int
+ * @cvalue BL_FONT_OUTLINE_TYPE_NONE
+ */
+const BL_FONT_OUTLINE_TYPE_NONE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_OUTLINE_TYPE_TRUETYPE
+ */
+const BL_FONT_OUTLINE_TYPE_TRUETYPE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_OUTLINE_TYPE_CFF
+ */
+const BL_FONT_OUTLINE_TYPE_CFF = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_OUTLINE_TYPE_CFF2
+ */
+const BL_FONT_OUTLINE_TYPE_CFF2 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_OUTLINE_TYPE_MAX_VALUE
+ */
+const BL_FONT_OUTLINE_TYPE_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_OUTLINE_TYPE_FORCE_UINT
+ */
+const BL_FONT_OUTLINE_TYPE_FORCE_UINT = UNKNOWN;
+
+/* BLFontStretch */
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRETCH_ULTRA_CONDENSED
+ */
+const BL_FONT_STRETCH_ULTRA_CONDENSED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRETCH_EXTRA_CONDENSED
+ */
+const BL_FONT_STRETCH_EXTRA_CONDENSED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRETCH_CONDENSED
+ */
+const BL_FONT_STRETCH_CONDENSED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRETCH_SEMI_CONDENSED
+ */
+const BL_FONT_STRETCH_SEMI_CONDENSED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRETCH_NORMAL
+ */
+const BL_FONT_STRETCH_NORMAL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRETCH_SEMI_EXPANDED
+ */
+const BL_FONT_STRETCH_SEMI_EXPANDED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRETCH_EXPANDED
+ */
+const BL_FONT_STRETCH_EXPANDED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRETCH_EXTRA_EXPANDED
+ */
+const BL_FONT_STRETCH_EXTRA_EXPANDED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRETCH_ULTRA_EXPANDED
+ */
+const BL_FONT_STRETCH_ULTRA_EXPANDED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRETCH_MAX_VALUE
+ */
+const BL_FONT_STRETCH_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRETCH_FORCE_UINT
+ */
+const BL_FONT_STRETCH_FORCE_UINT = UNKNOWN;
+
+/* BLFontStringId */
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_COPYRIGHT_NOTICE
+ */
+const BL_FONT_STRING_ID_COPYRIGHT_NOTICE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_FAMILY_NAME
+ */
+const BL_FONT_STRING_ID_FAMILY_NAME = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_SUBFAMILY_NAME
+ */
+const BL_FONT_STRING_ID_SUBFAMILY_NAME = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_UNIQUE_IDENTIFIER
+ */
+const BL_FONT_STRING_ID_UNIQUE_IDENTIFIER = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_FULL_NAME
+ */
+const BL_FONT_STRING_ID_FULL_NAME = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_VERSION_STRING
+ */
+const BL_FONT_STRING_ID_VERSION_STRING = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_POST_SCRIPT_NAME
+ */
+const BL_FONT_STRING_ID_POST_SCRIPT_NAME = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_TRADEMARK
+ */
+const BL_FONT_STRING_ID_TRADEMARK = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_MANUFACTURER_NAME
+ */
+const BL_FONT_STRING_ID_MANUFACTURER_NAME = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_DESIGNER_NAME
+ */
+const BL_FONT_STRING_ID_DESIGNER_NAME = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_DESCRIPTION
+ */
+const BL_FONT_STRING_ID_DESCRIPTION = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_VENDOR_URL
+ */
+const BL_FONT_STRING_ID_VENDOR_URL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_DESIGNER_URL
+ */
+const BL_FONT_STRING_ID_DESIGNER_URL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_LICENSE_DESCRIPTION
+ */
+const BL_FONT_STRING_ID_LICENSE_DESCRIPTION = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_LICENSE_INFO_URL
+ */
+const BL_FONT_STRING_ID_LICENSE_INFO_URL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_RESERVED
+ */
+const BL_FONT_STRING_ID_RESERVED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_TYPOGRAPHIC_FAMILY_NAME
+ */
+const BL_FONT_STRING_ID_TYPOGRAPHIC_FAMILY_NAME = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_TYPOGRAPHIC_SUBFAMILY_NAME
+ */
+const BL_FONT_STRING_ID_TYPOGRAPHIC_SUBFAMILY_NAME = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_COMPATIBLE_FULL_NAME
+ */
+const BL_FONT_STRING_ID_COMPATIBLE_FULL_NAME = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_SAMPLE_TEXT
+ */
+const BL_FONT_STRING_ID_SAMPLE_TEXT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_POST_SCRIPT_CID_NAME
+ */
+const BL_FONT_STRING_ID_POST_SCRIPT_CID_NAME = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_WWS_FAMILY_NAME
+ */
+const BL_FONT_STRING_ID_WWS_FAMILY_NAME = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_WWS_SUBFAMILY_NAME
+ */
+const BL_FONT_STRING_ID_WWS_SUBFAMILY_NAME = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_LIGHT_BACKGROUND_PALETTE
+ */
+const BL_FONT_STRING_ID_LIGHT_BACKGROUND_PALETTE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_DARK_BACKGROUND_PALETTE
+ */
+const BL_FONT_STRING_ID_DARK_BACKGROUND_PALETTE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_VARIATIONS_POST_SCRIPT_PREFIX
+ */
+const BL_FONT_STRING_ID_VARIATIONS_POST_SCRIPT_PREFIX = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_COMMON_MAX_VALUE
+ */
+const BL_FONT_STRING_ID_COMMON_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_CUSTOM_START_INDEX
+ */
+const BL_FONT_STRING_ID_CUSTOM_START_INDEX = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STRING_ID_FORCE_UINT
+ */
+const BL_FONT_STRING_ID_FORCE_UINT = UNKNOWN;
+
+/* BLFontStyle */
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STYLE_NORMAL
+ */
+const BL_FONT_STYLE_NORMAL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STYLE_OBLIQUE
+ */
+const BL_FONT_STYLE_OBLIQUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STYLE_ITALIC
+ */
+const BL_FONT_STYLE_ITALIC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STYLE_MAX_VALUE
+ */
+const BL_FONT_STYLE_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_STYLE_FORCE_UINT
+ */
+const BL_FONT_STYLE_FORCE_UINT = UNKNOWN;
+
+/* BLFontWeight */
+
+/**
+ * @var int
+ * @cvalue BL_FONT_WEIGHT_THIN
+ */
+const BL_FONT_WEIGHT_THIN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_WEIGHT_EXTRA_LIGHT
+ */
+const BL_FONT_WEIGHT_EXTRA_LIGHT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_WEIGHT_LIGHT
+ */
+const BL_FONT_WEIGHT_LIGHT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_WEIGHT_SEMI_LIGHT
+ */
+const BL_FONT_WEIGHT_SEMI_LIGHT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_WEIGHT_NORMAL
+ */
+const BL_FONT_WEIGHT_NORMAL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_WEIGHT_MEDIUM
+ */
+const BL_FONT_WEIGHT_MEDIUM = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_WEIGHT_SEMI_BOLD
+ */
+const BL_FONT_WEIGHT_SEMI_BOLD = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_WEIGHT_BOLD
+ */
+const BL_FONT_WEIGHT_BOLD = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_WEIGHT_EXTRA_BOLD
+ */
+const BL_FONT_WEIGHT_EXTRA_BOLD = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_WEIGHT_BLACK
+ */
+const BL_FONT_WEIGHT_BLACK = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_WEIGHT_EXTRA_BLACK
+ */
+const BL_FONT_WEIGHT_EXTRA_BLACK = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FONT_WEIGHT_FORCE_UINT
+ */
+const BL_FONT_WEIGHT_FORCE_UINT = UNKNOWN;
+
+/* BLFormat */
+
+/**
+ * @var int
+ * @cvalue BL_FORMAT_NONE
+ */
+const BL_FORMAT_NONE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FORMAT_PRGB32
+ */
+const BL_FORMAT_PRGB32 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FORMAT_XRGB32
+ */
+const BL_FORMAT_XRGB32 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FORMAT_A8
+ */
+const BL_FORMAT_A8 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FORMAT_MAX_VALUE
+ */
+const BL_FORMAT_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FORMAT_FORCE_UINT
+ */
+const BL_FORMAT_FORCE_UINT = UNKNOWN;
+
+/* BLFormatFlags */
+
+/**
+ * @var int
+ * @cvalue BL_FORMAT_NO_FLAGS
+ */
+const BL_FORMAT_NO_FLAGS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FORMAT_FLAG_RGB
+ */
+const BL_FORMAT_FLAG_RGB = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FORMAT_FLAG_ALPHA
+ */
+const BL_FORMAT_FLAG_ALPHA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FORMAT_FLAG_RGBA
+ */
+const BL_FORMAT_FLAG_RGBA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FORMAT_FLAG_LUM
+ */
+const BL_FORMAT_FLAG_LUM = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FORMAT_FLAG_LUMA
+ */
+const BL_FORMAT_FLAG_LUMA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FORMAT_FLAG_INDEXED
+ */
+const BL_FORMAT_FLAG_INDEXED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FORMAT_FLAG_PREMULTIPLIED
+ */
+const BL_FORMAT_FLAG_PREMULTIPLIED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FORMAT_FLAG_BYTE_SWAP
+ */
+const BL_FORMAT_FLAG_BYTE_SWAP = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FORMAT_FLAG_BYTE_ALIGNED
+ */
+const BL_FORMAT_FLAG_BYTE_ALIGNED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FORMAT_FLAG_UNDEFINED_BITS
+ */
+const BL_FORMAT_FLAG_UNDEFINED_BITS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FORMAT_FLAG_LE
+ */
+const BL_FORMAT_FLAG_LE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FORMAT_FLAG_BE
+ */
+const BL_FORMAT_FLAG_BE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_FORMAT_FLAG_FORCE_UINT
+ */
+const BL_FORMAT_FLAG_FORCE_UINT = UNKNOWN;
+
+/* BLGeometryDirection */
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_DIRECTION_NONE
+ */
+const BL_GEOMETRY_DIRECTION_NONE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_DIRECTION_CW
+ */
+const BL_GEOMETRY_DIRECTION_CW = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_DIRECTION_CCW
+ */
+const BL_GEOMETRY_DIRECTION_CCW = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_DIRECTION_FORCE_UINT
+ */
+const BL_GEOMETRY_DIRECTION_FORCE_UINT = UNKNOWN;
+
+/* BLGeometryType */
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_NONE
+ */
+const BL_GEOMETRY_TYPE_NONE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_BOXI
+ */
+const BL_GEOMETRY_TYPE_BOXI = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_BOXD
+ */
+const BL_GEOMETRY_TYPE_BOXD = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_RECTI
+ */
+const BL_GEOMETRY_TYPE_RECTI = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_RECTD
+ */
+const BL_GEOMETRY_TYPE_RECTD = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_CIRCLE
+ */
+const BL_GEOMETRY_TYPE_CIRCLE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_ELLIPSE
+ */
+const BL_GEOMETRY_TYPE_ELLIPSE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_ROUND_RECT
+ */
+const BL_GEOMETRY_TYPE_ROUND_RECT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_ARC
+ */
+const BL_GEOMETRY_TYPE_ARC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_CHORD
+ */
+const BL_GEOMETRY_TYPE_CHORD = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_PIE
+ */
+const BL_GEOMETRY_TYPE_PIE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_LINE
+ */
+const BL_GEOMETRY_TYPE_LINE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_TRIANGLE
+ */
+const BL_GEOMETRY_TYPE_TRIANGLE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_POLYLINEI
+ */
+const BL_GEOMETRY_TYPE_POLYLINEI = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_POLYLINED
+ */
+const BL_GEOMETRY_TYPE_POLYLINED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_POLYGONI
+ */
+const BL_GEOMETRY_TYPE_POLYGONI = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_POLYGOND
+ */
+const BL_GEOMETRY_TYPE_POLYGOND = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_ARRAY_VIEW_BOXI
+ */
+const BL_GEOMETRY_TYPE_ARRAY_VIEW_BOXI = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_ARRAY_VIEW_BOXD
+ */
+const BL_GEOMETRY_TYPE_ARRAY_VIEW_BOXD = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_ARRAY_VIEW_RECTI
+ */
+const BL_GEOMETRY_TYPE_ARRAY_VIEW_RECTI = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_ARRAY_VIEW_RECTD
+ */
+const BL_GEOMETRY_TYPE_ARRAY_VIEW_RECTD = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_PATH
+ */
+const BL_GEOMETRY_TYPE_PATH = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_MAX_VALUE
+ */
+const BL_GEOMETRY_TYPE_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_SIMPLE_LAST
+ */
+const BL_GEOMETRY_TYPE_SIMPLE_LAST = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GEOMETRY_TYPE_FORCE_UINT
+ */
+const BL_GEOMETRY_TYPE_FORCE_UINT = UNKNOWN;
+
+/* BLGlyphPlacementType */
+
+/**
+ * @var int
+ * @cvalue BL_GLYPH_PLACEMENT_TYPE_NONE
+ */
+const BL_GLYPH_PLACEMENT_TYPE_NONE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GLYPH_PLACEMENT_TYPE_ADVANCE_OFFSET
+ */
+const BL_GLYPH_PLACEMENT_TYPE_ADVANCE_OFFSET = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GLYPH_PLACEMENT_TYPE_DESIGN_UNITS
+ */
+const BL_GLYPH_PLACEMENT_TYPE_DESIGN_UNITS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GLYPH_PLACEMENT_TYPE_USER_UNITS
+ */
+const BL_GLYPH_PLACEMENT_TYPE_USER_UNITS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GLYPH_PLACEMENT_TYPE_ABSOLUTE_UNITS
+ */
+const BL_GLYPH_PLACEMENT_TYPE_ABSOLUTE_UNITS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GLYPH_PLACEMENT_TYPE_MAX_VALUE
+ */
+const BL_GLYPH_PLACEMENT_TYPE_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GLYPH_PLACEMENT_TYPE_FORCE_UINT
+ */
+const BL_GLYPH_PLACEMENT_TYPE_FORCE_UINT = UNKNOWN;
+
+/* BLGlyphRunFlags */
+
+/**
+ * @var int
+ * @cvalue BL_GLYPH_RUN_NO_FLAGS
+ */
+const BL_GLYPH_RUN_NO_FLAGS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GLYPH_RUN_FLAG_UCS4_CONTENT
+ */
+const BL_GLYPH_RUN_FLAG_UCS4_CONTENT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GLYPH_RUN_FLAG_INVALID_TEXT
+ */
+const BL_GLYPH_RUN_FLAG_INVALID_TEXT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GLYPH_RUN_FLAG_UNDEFINED_GLYPHS
+ */
+const BL_GLYPH_RUN_FLAG_UNDEFINED_GLYPHS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GLYPH_RUN_FLAG_INVALID_FONT_DATA
+ */
+const BL_GLYPH_RUN_FLAG_INVALID_FONT_DATA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GLYPH_RUN_FLAG_FORCE_UINT
+ */
+const BL_GLYPH_RUN_FLAG_FORCE_UINT = UNKNOWN;
+
+/* BLGradientQuality */
+
+/**
+ * @var int
+ * @cvalue BL_GRADIENT_QUALITY_NEAREST
+ */
+const BL_GRADIENT_QUALITY_NEAREST = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GRADIENT_QUALITY_SMOOTH
+ */
+const BL_GRADIENT_QUALITY_SMOOTH = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GRADIENT_QUALITY_DITHER
+ */
+const BL_GRADIENT_QUALITY_DITHER = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GRADIENT_QUALITY_MAX_VALUE
+ */
+const BL_GRADIENT_QUALITY_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GRADIENT_QUALITY_FORCE_UINT
+ */
+const BL_GRADIENT_QUALITY_FORCE_UINT = UNKNOWN;
+
+/* BLGradientType */
+
+/**
+ * @var int
+ * @cvalue BL_GRADIENT_TYPE_LINEAR
+ */
+const BL_GRADIENT_TYPE_LINEAR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GRADIENT_TYPE_RADIAL
+ */
+const BL_GRADIENT_TYPE_RADIAL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GRADIENT_TYPE_CONIC
+ */
+const BL_GRADIENT_TYPE_CONIC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GRADIENT_TYPE_MAX_VALUE
+ */
+const BL_GRADIENT_TYPE_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GRADIENT_TYPE_FORCE_UINT
+ */
+const BL_GRADIENT_TYPE_FORCE_UINT = UNKNOWN;
+
+/* BLGradientValue */
+
+/**
+ * @var int
+ * @cvalue BL_GRADIENT_VALUE_COMMON_X0
+ */
+const BL_GRADIENT_VALUE_COMMON_X0 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GRADIENT_VALUE_COMMON_Y0
+ */
+const BL_GRADIENT_VALUE_COMMON_Y0 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GRADIENT_VALUE_COMMON_X1
+ */
+const BL_GRADIENT_VALUE_COMMON_X1 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GRADIENT_VALUE_COMMON_Y1
+ */
+const BL_GRADIENT_VALUE_COMMON_Y1 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GRADIENT_VALUE_RADIAL_R0
+ */
+const BL_GRADIENT_VALUE_RADIAL_R0 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GRADIENT_VALUE_RADIAL_R1
+ */
+const BL_GRADIENT_VALUE_RADIAL_R1 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GRADIENT_VALUE_CONIC_ANGLE
+ */
+const BL_GRADIENT_VALUE_CONIC_ANGLE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GRADIENT_VALUE_CONIC_REPEAT
+ */
+const BL_GRADIENT_VALUE_CONIC_REPEAT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GRADIENT_VALUE_MAX_VALUE
+ */
+const BL_GRADIENT_VALUE_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_GRADIENT_VALUE_FORCE_UINT
+ */
+const BL_GRADIENT_VALUE_FORCE_UINT = UNKNOWN;
+
+/* BLHitTest */
+
+/**
+ * @var int
+ * @cvalue BL_HIT_TEST_IN
+ */
+const BL_HIT_TEST_IN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_HIT_TEST_PART
+ */
+const BL_HIT_TEST_PART = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_HIT_TEST_OUT
+ */
+const BL_HIT_TEST_OUT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_HIT_TEST_INVALID
+ */
+const BL_HIT_TEST_INVALID = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_HIT_TEST_FORCE_UINT
+ */
+const BL_HIT_TEST_FORCE_UINT = UNKNOWN;
+
+/* BLImageCodecFeatures */
+
+/**
+ * @var int
+ * @cvalue BL_IMAGE_CODEC_NO_FEATURES
+ */
+const BL_IMAGE_CODEC_NO_FEATURES = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_IMAGE_CODEC_FEATURE_READ
+ */
+const BL_IMAGE_CODEC_FEATURE_READ = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_IMAGE_CODEC_FEATURE_WRITE
+ */
+const BL_IMAGE_CODEC_FEATURE_WRITE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_IMAGE_CODEC_FEATURE_LOSSLESS
+ */
+const BL_IMAGE_CODEC_FEATURE_LOSSLESS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_IMAGE_CODEC_FEATURE_LOSSY
+ */
+const BL_IMAGE_CODEC_FEATURE_LOSSY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_IMAGE_CODEC_FEATURE_MULTI_FRAME
+ */
+const BL_IMAGE_CODEC_FEATURE_MULTI_FRAME = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_IMAGE_CODEC_FEATURE_IPTC
+ */
+const BL_IMAGE_CODEC_FEATURE_IPTC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_IMAGE_CODEC_FEATURE_EXIF
+ */
+const BL_IMAGE_CODEC_FEATURE_EXIF = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_IMAGE_CODEC_FEATURE_XMP
+ */
+const BL_IMAGE_CODEC_FEATURE_XMP = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_IMAGE_CODEC_FEATURE_FORCE_UINT
+ */
+const BL_IMAGE_CODEC_FEATURE_FORCE_UINT = UNKNOWN;
+
+/* BLImageInfoFlags */
+
+/**
+ * @var int
+ * @cvalue BL_IMAGE_INFO_FLAG_NO_FLAGS
+ */
+const BL_IMAGE_INFO_FLAG_NO_FLAGS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_IMAGE_INFO_FLAG_PROGRESSIVE
+ */
+const BL_IMAGE_INFO_FLAG_PROGRESSIVE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_IMAGE_INFO_FLAG_FORCE_UINT
+ */
+const BL_IMAGE_INFO_FLAG_FORCE_UINT = UNKNOWN;
+
+/* BLImageScaleFilter */
+
+/**
+ * @var int
+ * @cvalue BL_IMAGE_SCALE_FILTER_NONE
+ */
+const BL_IMAGE_SCALE_FILTER_NONE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_IMAGE_SCALE_FILTER_NEAREST
+ */
+const BL_IMAGE_SCALE_FILTER_NEAREST = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_IMAGE_SCALE_FILTER_BILINEAR
+ */
+const BL_IMAGE_SCALE_FILTER_BILINEAR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_IMAGE_SCALE_FILTER_BICUBIC
+ */
+const BL_IMAGE_SCALE_FILTER_BICUBIC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_IMAGE_SCALE_FILTER_LANCZOS
+ */
+const BL_IMAGE_SCALE_FILTER_LANCZOS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_IMAGE_SCALE_FILTER_MAX_VALUE
+ */
+const BL_IMAGE_SCALE_FILTER_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_IMAGE_SCALE_FILTER_FORCE_UINT
+ */
+const BL_IMAGE_SCALE_FILTER_FORCE_UINT = UNKNOWN;
+
+/* BLModifyOp */
+
+/**
+ * @var int
+ * @cvalue BL_MODIFY_OP_ASSIGN_FIT
+ */
+const BL_MODIFY_OP_ASSIGN_FIT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_MODIFY_OP_ASSIGN_GROW
+ */
+const BL_MODIFY_OP_ASSIGN_GROW = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_MODIFY_OP_APPEND_FIT
+ */
+const BL_MODIFY_OP_APPEND_FIT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_MODIFY_OP_APPEND_GROW
+ */
+const BL_MODIFY_OP_APPEND_GROW = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_MODIFY_OP_MAX_VALUE
+ */
+const BL_MODIFY_OP_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_MODIFY_OP_FORCE_UINT
+ */
+const BL_MODIFY_OP_FORCE_UINT = UNKNOWN;
+
+/* BLObjectInfoBits */
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_P_MASK
+ */
+const BL_OBJECT_INFO_P_MASK = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_Q_MASK
+ */
+const BL_OBJECT_INFO_Q_MASK = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_C_MASK
+ */
+const BL_OBJECT_INFO_C_MASK = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_B_MASK
+ */
+const BL_OBJECT_INFO_B_MASK = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_A_MASK
+ */
+const BL_OBJECT_INFO_A_MASK = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_FIELDS_MASK
+ */
+const BL_OBJECT_INFO_FIELDS_MASK = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_TYPE_MASK
+ */
+const BL_OBJECT_INFO_TYPE_MASK = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_R_FLAG
+ */
+const BL_OBJECT_INFO_R_FLAG = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_D_FLAG
+ */
+const BL_OBJECT_INFO_D_FLAG = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_M_FLAG
+ */
+const BL_OBJECT_INFO_M_FLAG = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_MD_FLAGS
+ */
+const BL_OBJECT_INFO_MD_FLAGS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_MDR_FLAGS
+ */
+const BL_OBJECT_INFO_MDR_FLAGS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_BITS_FORCE_UINT
+ */
+const BL_OBJECT_INFO_BITS_FORCE_UINT = UNKNOWN;
+
+/* BLObjectInfoShift */
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_P_SHIFT
+ */
+const BL_OBJECT_INFO_P_SHIFT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_Q_SHIFT
+ */
+const BL_OBJECT_INFO_Q_SHIFT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_C_SHIFT
+ */
+const BL_OBJECT_INFO_C_SHIFT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_B_SHIFT
+ */
+const BL_OBJECT_INFO_B_SHIFT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_A_SHIFT
+ */
+const BL_OBJECT_INFO_A_SHIFT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_TYPE_SHIFT
+ */
+const BL_OBJECT_INFO_TYPE_SHIFT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_R_SHIFT
+ */
+const BL_OBJECT_INFO_R_SHIFT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_D_SHIFT
+ */
+const BL_OBJECT_INFO_D_SHIFT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_M_SHIFT
+ */
+const BL_OBJECT_INFO_M_SHIFT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_INFO_SHIFT_FORCE_UINT
+ */
+const BL_OBJECT_INFO_SHIFT_FORCE_UINT = UNKNOWN;
+
+/* BLObjectType */
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_RGBA
+ */
+const BL_OBJECT_TYPE_RGBA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_RGBA32
+ */
+const BL_OBJECT_TYPE_RGBA32 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_RGBA64
+ */
+const BL_OBJECT_TYPE_RGBA64 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_NULL
+ */
+const BL_OBJECT_TYPE_NULL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_PATTERN
+ */
+const BL_OBJECT_TYPE_PATTERN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_GRADIENT
+ */
+const BL_OBJECT_TYPE_GRADIENT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_IMAGE
+ */
+const BL_OBJECT_TYPE_IMAGE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_PATH
+ */
+const BL_OBJECT_TYPE_PATH = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_FONT
+ */
+const BL_OBJECT_TYPE_FONT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_FONT_FEATURE_SETTINGS
+ */
+const BL_OBJECT_TYPE_FONT_FEATURE_SETTINGS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_FONT_VARIATION_SETTINGS
+ */
+const BL_OBJECT_TYPE_FONT_VARIATION_SETTINGS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_BIT_ARRAY
+ */
+const BL_OBJECT_TYPE_BIT_ARRAY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_BIT_SET
+ */
+const BL_OBJECT_TYPE_BIT_SET = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_BOOL
+ */
+const BL_OBJECT_TYPE_BOOL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_INT64
+ */
+const BL_OBJECT_TYPE_INT64 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_UINT64
+ */
+const BL_OBJECT_TYPE_UINT64 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_DOUBLE
+ */
+const BL_OBJECT_TYPE_DOUBLE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_STRING
+ */
+const BL_OBJECT_TYPE_STRING = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_OBJECT
+ */
+const BL_OBJECT_TYPE_ARRAY_OBJECT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_INT8
+ */
+const BL_OBJECT_TYPE_ARRAY_INT8 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_UINT8
+ */
+const BL_OBJECT_TYPE_ARRAY_UINT8 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_INT16
+ */
+const BL_OBJECT_TYPE_ARRAY_INT16 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_UINT16
+ */
+const BL_OBJECT_TYPE_ARRAY_UINT16 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_INT32
+ */
+const BL_OBJECT_TYPE_ARRAY_INT32 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_UINT32
+ */
+const BL_OBJECT_TYPE_ARRAY_UINT32 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_INT64
+ */
+const BL_OBJECT_TYPE_ARRAY_INT64 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_UINT64
+ */
+const BL_OBJECT_TYPE_ARRAY_UINT64 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_FLOAT32
+ */
+const BL_OBJECT_TYPE_ARRAY_FLOAT32 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_FLOAT64
+ */
+const BL_OBJECT_TYPE_ARRAY_FLOAT64 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_STRUCT_1
+ */
+const BL_OBJECT_TYPE_ARRAY_STRUCT_1 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_STRUCT_2
+ */
+const BL_OBJECT_TYPE_ARRAY_STRUCT_2 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_STRUCT_3
+ */
+const BL_OBJECT_TYPE_ARRAY_STRUCT_3 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_STRUCT_4
+ */
+const BL_OBJECT_TYPE_ARRAY_STRUCT_4 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_STRUCT_6
+ */
+const BL_OBJECT_TYPE_ARRAY_STRUCT_6 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_STRUCT_8
+ */
+const BL_OBJECT_TYPE_ARRAY_STRUCT_8 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_STRUCT_10
+ */
+const BL_OBJECT_TYPE_ARRAY_STRUCT_10 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_STRUCT_12
+ */
+const BL_OBJECT_TYPE_ARRAY_STRUCT_12 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_STRUCT_16
+ */
+const BL_OBJECT_TYPE_ARRAY_STRUCT_16 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_STRUCT_20
+ */
+const BL_OBJECT_TYPE_ARRAY_STRUCT_20 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_STRUCT_24
+ */
+const BL_OBJECT_TYPE_ARRAY_STRUCT_24 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_ARRAY_STRUCT_32
+ */
+const BL_OBJECT_TYPE_ARRAY_STRUCT_32 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_CONTEXT
+ */
+const BL_OBJECT_TYPE_CONTEXT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_IMAGE_CODEC
+ */
+const BL_OBJECT_TYPE_IMAGE_CODEC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_IMAGE_DECODER
+ */
+const BL_OBJECT_TYPE_IMAGE_DECODER = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_IMAGE_ENCODER
+ */
+const BL_OBJECT_TYPE_IMAGE_ENCODER = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_FONT_FACE
+ */
+const BL_OBJECT_TYPE_FONT_FACE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_FONT_DATA
+ */
+const BL_OBJECT_TYPE_FONT_DATA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_FONT_MANAGER
+ */
+const BL_OBJECT_TYPE_FONT_MANAGER = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_MIN_ARRAY
+ */
+const BL_OBJECT_TYPE_MIN_ARRAY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_MAX_ARRAY
+ */
+const BL_OBJECT_TYPE_MAX_ARRAY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_MIN_STYLE
+ */
+const BL_OBJECT_TYPE_MIN_STYLE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_MAX_STYLE
+ */
+const BL_OBJECT_TYPE_MAX_STYLE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_MIN_VIRTUAL
+ */
+const BL_OBJECT_TYPE_MIN_VIRTUAL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_MAX_VIRTUAL
+ */
+const BL_OBJECT_TYPE_MAX_VIRTUAL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_MAX_VALUE
+ */
+const BL_OBJECT_TYPE_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OBJECT_TYPE_FORCE_UINT
+ */
+const BL_OBJECT_TYPE_FORCE_UINT = UNKNOWN;
+
+/* BLOffsetMode */
+
+/**
+ * @var int
+ * @cvalue BL_OFFSET_MODE_DEFAULT
+ */
+const BL_OFFSET_MODE_DEFAULT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OFFSET_MODE_ITERATIVE
+ */
+const BL_OFFSET_MODE_ITERATIVE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OFFSET_MODE_MAX_VALUE
+ */
+const BL_OFFSET_MODE_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_OFFSET_MODE_FORCE_UINT
+ */
+const BL_OFFSET_MODE_FORCE_UINT = UNKNOWN;
+
+/* BLOrientation */
+
+/**
+ * @var int
+ * @cvalue BL_ORIENTATION_HORIZONTAL
+ */
+const BL_ORIENTATION_HORIZONTAL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ORIENTATION_VERTICAL
+ */
+const BL_ORIENTATION_VERTICAL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ORIENTATION_MAX_VALUE
+ */
+const BL_ORIENTATION_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ORIENTATION_FORCE_UINT
+ */
+const BL_ORIENTATION_FORCE_UINT = UNKNOWN;
+
+/* BLPathCmd */
+
+/**
+ * @var int
+ * @cvalue BL_PATH_CMD_MOVE
+ */
+const BL_PATH_CMD_MOVE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATH_CMD_ON
+ */
+const BL_PATH_CMD_ON = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATH_CMD_QUAD
+ */
+const BL_PATH_CMD_QUAD = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATH_CMD_CONIC
+ */
+const BL_PATH_CMD_CONIC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATH_CMD_CUBIC
+ */
+const BL_PATH_CMD_CUBIC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATH_CMD_CLOSE
+ */
+const BL_PATH_CMD_CLOSE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATH_CMD_WEIGHT
+ */
+const BL_PATH_CMD_WEIGHT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATH_CMD_MAX_VALUE
+ */
+const BL_PATH_CMD_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATH_CMD_FORCE_UINT
+ */
+const BL_PATH_CMD_FORCE_UINT = UNKNOWN;
+
+/* BLPathCmdExtra */
+
+/**
+ * @var int
+ * @cvalue BL_PATH_CMD_PRESERVE
+ */
+const BL_PATH_CMD_PRESERVE = UNKNOWN;
+
+/* BLPathFlags */
+
+/**
+ * @var int
+ * @cvalue BL_PATH_NO_FLAGS
+ */
+const BL_PATH_NO_FLAGS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATH_FLAG_EMPTY
+ */
+const BL_PATH_FLAG_EMPTY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATH_FLAG_MULTIPLE
+ */
+const BL_PATH_FLAG_MULTIPLE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATH_FLAG_QUADS
+ */
+const BL_PATH_FLAG_QUADS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATH_FLAG_CONICS
+ */
+const BL_PATH_FLAG_CONICS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATH_FLAG_CUBICS
+ */
+const BL_PATH_FLAG_CUBICS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATH_FLAG_INVALID
+ */
+const BL_PATH_FLAG_INVALID = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATH_FLAG_DIRTY
+ */
+const BL_PATH_FLAG_DIRTY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATH_FLAG_FORCE_UINT
+ */
+const BL_PATH_FLAG_FORCE_UINT = UNKNOWN;
+
+/* BLPathReverseMode */
+
+/**
+ * @var int
+ * @cvalue BL_PATH_REVERSE_MODE_COMPLETE
+ */
+const BL_PATH_REVERSE_MODE_COMPLETE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATH_REVERSE_MODE_SEPARATE
+ */
+const BL_PATH_REVERSE_MODE_SEPARATE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATH_REVERSE_MODE_MAX_VALUE
+ */
+const BL_PATH_REVERSE_MODE_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATH_REVERSE_MODE_FORCE_UINT
+ */
+const BL_PATH_REVERSE_MODE_FORCE_UINT = UNKNOWN;
+
+/* BLPatternQuality */
+
+/**
+ * @var int
+ * @cvalue BL_PATTERN_QUALITY_NEAREST
+ */
+const BL_PATTERN_QUALITY_NEAREST = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATTERN_QUALITY_BILINEAR
+ */
+const BL_PATTERN_QUALITY_BILINEAR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATTERN_QUALITY_MAX_VALUE
+ */
+const BL_PATTERN_QUALITY_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PATTERN_QUALITY_FORCE_UINT
+ */
+const BL_PATTERN_QUALITY_FORCE_UINT = UNKNOWN;
+
+/* BLPixelConverterCreateFlags */
+
+/**
+ * @var int
+ * @cvalue BL_PIXEL_CONVERTER_CREATE_NO_FLAGS
+ */
+const BL_PIXEL_CONVERTER_CREATE_NO_FLAGS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PIXEL_CONVERTER_CREATE_FLAG_DONT_COPY_PALETTE
+ */
+const BL_PIXEL_CONVERTER_CREATE_FLAG_DONT_COPY_PALETTE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PIXEL_CONVERTER_CREATE_FLAG_ALTERABLE_PALETTE
+ */
+const BL_PIXEL_CONVERTER_CREATE_FLAG_ALTERABLE_PALETTE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PIXEL_CONVERTER_CREATE_FLAG_NO_MULTI_STEP
+ */
+const BL_PIXEL_CONVERTER_CREATE_FLAG_NO_MULTI_STEP = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_PIXEL_CONVERTER_CREATE_FLAG_FORCE_UINT
+ */
+const BL_PIXEL_CONVERTER_CREATE_FLAG_FORCE_UINT = UNKNOWN;
+
+/* BLRenderingQuality */
+
+/**
+ * @var int
+ * @cvalue BL_RENDERING_QUALITY_ANTIALIAS
+ */
+const BL_RENDERING_QUALITY_ANTIALIAS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RENDERING_QUALITY_MAX_VALUE
+ */
+const BL_RENDERING_QUALITY_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RENDERING_QUALITY_FORCE_UINT
+ */
+const BL_RENDERING_QUALITY_FORCE_UINT = UNKNOWN;
+
+/* BLResultCode */
+
+/**
+ * @var int
+ * @cvalue BL_SUCCESS
+ */
+const BL_SUCCESS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_START_INDEX
+ */
+const BL_ERROR_START_INDEX = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_OUT_OF_MEMORY
+ */
+const BL_ERROR_OUT_OF_MEMORY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_INVALID_VALUE
+ */
+const BL_ERROR_INVALID_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_INVALID_STATE
+ */
+const BL_ERROR_INVALID_STATE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_INVALID_HANDLE
+ */
+const BL_ERROR_INVALID_HANDLE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_INVALID_CONVERSION
+ */
+const BL_ERROR_INVALID_CONVERSION = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_OVERFLOW
+ */
+const BL_ERROR_OVERFLOW = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_NOT_INITIALIZED
+ */
+const BL_ERROR_NOT_INITIALIZED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_NOT_IMPLEMENTED
+ */
+const BL_ERROR_NOT_IMPLEMENTED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_NOT_PERMITTED
+ */
+const BL_ERROR_NOT_PERMITTED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_IO
+ */
+const BL_ERROR_IO = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_BUSY
+ */
+const BL_ERROR_BUSY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_INTERRUPTED
+ */
+const BL_ERROR_INTERRUPTED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_TRY_AGAIN
+ */
+const BL_ERROR_TRY_AGAIN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_TIMED_OUT
+ */
+const BL_ERROR_TIMED_OUT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_BROKEN_PIPE
+ */
+const BL_ERROR_BROKEN_PIPE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_INVALID_SEEK
+ */
+const BL_ERROR_INVALID_SEEK = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_SYMLINK_LOOP
+ */
+const BL_ERROR_SYMLINK_LOOP = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_FILE_TOO_LARGE
+ */
+const BL_ERROR_FILE_TOO_LARGE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_ALREADY_EXISTS
+ */
+const BL_ERROR_ALREADY_EXISTS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_ACCESS_DENIED
+ */
+const BL_ERROR_ACCESS_DENIED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_MEDIA_CHANGED
+ */
+const BL_ERROR_MEDIA_CHANGED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_READ_ONLY_FS
+ */
+const BL_ERROR_READ_ONLY_FS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_NO_DEVICE
+ */
+const BL_ERROR_NO_DEVICE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_NO_ENTRY
+ */
+const BL_ERROR_NO_ENTRY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_NO_MEDIA
+ */
+const BL_ERROR_NO_MEDIA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_NO_MORE_DATA
+ */
+const BL_ERROR_NO_MORE_DATA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_NO_MORE_FILES
+ */
+const BL_ERROR_NO_MORE_FILES = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_NO_SPACE_LEFT
+ */
+const BL_ERROR_NO_SPACE_LEFT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_NOT_EMPTY
+ */
+const BL_ERROR_NOT_EMPTY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_NOT_FILE
+ */
+const BL_ERROR_NOT_FILE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_NOT_DIRECTORY
+ */
+const BL_ERROR_NOT_DIRECTORY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_NOT_SAME_DEVICE
+ */
+const BL_ERROR_NOT_SAME_DEVICE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_NOT_BLOCK_DEVICE
+ */
+const BL_ERROR_NOT_BLOCK_DEVICE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_INVALID_FILE_NAME
+ */
+const BL_ERROR_INVALID_FILE_NAME = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_FILE_NAME_TOO_LONG
+ */
+const BL_ERROR_FILE_NAME_TOO_LONG = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_TOO_MANY_OPEN_FILES
+ */
+const BL_ERROR_TOO_MANY_OPEN_FILES = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_TOO_MANY_OPEN_FILES_BY_OS
+ */
+const BL_ERROR_TOO_MANY_OPEN_FILES_BY_OS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_TOO_MANY_LINKS
+ */
+const BL_ERROR_TOO_MANY_LINKS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_TOO_MANY_THREADS
+ */
+const BL_ERROR_TOO_MANY_THREADS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_THREAD_POOL_EXHAUSTED
+ */
+const BL_ERROR_THREAD_POOL_EXHAUSTED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_FILE_EMPTY
+ */
+const BL_ERROR_FILE_EMPTY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_OPEN_FAILED
+ */
+const BL_ERROR_OPEN_FAILED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_NOT_ROOT_DEVICE
+ */
+const BL_ERROR_NOT_ROOT_DEVICE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_UNKNOWN_SYSTEM_ERROR
+ */
+const BL_ERROR_UNKNOWN_SYSTEM_ERROR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_INVALID_ALIGNMENT
+ */
+const BL_ERROR_INVALID_ALIGNMENT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_INVALID_SIGNATURE
+ */
+const BL_ERROR_INVALID_SIGNATURE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_INVALID_DATA
+ */
+const BL_ERROR_INVALID_DATA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_INVALID_STRING
+ */
+const BL_ERROR_INVALID_STRING = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_INVALID_KEY
+ */
+const BL_ERROR_INVALID_KEY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_DATA_TRUNCATED
+ */
+const BL_ERROR_DATA_TRUNCATED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_DATA_TOO_LARGE
+ */
+const BL_ERROR_DATA_TOO_LARGE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_DECOMPRESSION_FAILED
+ */
+const BL_ERROR_DECOMPRESSION_FAILED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_INVALID_GEOMETRY
+ */
+const BL_ERROR_INVALID_GEOMETRY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_NO_MATCHING_VERTEX
+ */
+const BL_ERROR_NO_MATCHING_VERTEX = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_INVALID_CREATE_FLAGS
+ */
+const BL_ERROR_INVALID_CREATE_FLAGS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_NO_MATCHING_COOKIE
+ */
+const BL_ERROR_NO_MATCHING_COOKIE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_NO_STATES_TO_RESTORE
+ */
+const BL_ERROR_NO_STATES_TO_RESTORE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_TOO_MANY_SAVED_STATES
+ */
+const BL_ERROR_TOO_MANY_SAVED_STATES = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_IMAGE_TOO_LARGE
+ */
+const BL_ERROR_IMAGE_TOO_LARGE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_IMAGE_NO_MATCHING_CODEC
+ */
+const BL_ERROR_IMAGE_NO_MATCHING_CODEC = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_IMAGE_UNKNOWN_FILE_FORMAT
+ */
+const BL_ERROR_IMAGE_UNKNOWN_FILE_FORMAT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_IMAGE_DECODER_NOT_PROVIDED
+ */
+const BL_ERROR_IMAGE_DECODER_NOT_PROVIDED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_IMAGE_ENCODER_NOT_PROVIDED
+ */
+const BL_ERROR_IMAGE_ENCODER_NOT_PROVIDED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_PNG_MULTIPLE_IHDR
+ */
+const BL_ERROR_PNG_MULTIPLE_IHDR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_PNG_INVALID_IDAT
+ */
+const BL_ERROR_PNG_INVALID_IDAT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_PNG_INVALID_IEND
+ */
+const BL_ERROR_PNG_INVALID_IEND = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_PNG_INVALID_PLTE
+ */
+const BL_ERROR_PNG_INVALID_PLTE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_PNG_INVALID_TRNS
+ */
+const BL_ERROR_PNG_INVALID_TRNS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_PNG_INVALID_FILTER
+ */
+const BL_ERROR_PNG_INVALID_FILTER = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_JPEG_UNSUPPORTED_FEATURE
+ */
+const BL_ERROR_JPEG_UNSUPPORTED_FEATURE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_JPEG_INVALID_SOS
+ */
+const BL_ERROR_JPEG_INVALID_SOS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_JPEG_INVALID_SOF
+ */
+const BL_ERROR_JPEG_INVALID_SOF = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_JPEG_MULTIPLE_SOF
+ */
+const BL_ERROR_JPEG_MULTIPLE_SOF = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_JPEG_UNSUPPORTED_SOF
+ */
+const BL_ERROR_JPEG_UNSUPPORTED_SOF = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_FONT_NOT_INITIALIZED
+ */
+const BL_ERROR_FONT_NOT_INITIALIZED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_FONT_NO_MATCH
+ */
+const BL_ERROR_FONT_NO_MATCH = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_FONT_NO_CHARACTER_MAPPING
+ */
+const BL_ERROR_FONT_NO_CHARACTER_MAPPING = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_FONT_MISSING_IMPORTANT_TABLE
+ */
+const BL_ERROR_FONT_MISSING_IMPORTANT_TABLE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_FONT_FEATURE_NOT_AVAILABLE
+ */
+const BL_ERROR_FONT_FEATURE_NOT_AVAILABLE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_FONT_CFF_INVALID_DATA
+ */
+const BL_ERROR_FONT_CFF_INVALID_DATA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_FONT_PROGRAM_TERMINATED
+ */
+const BL_ERROR_FONT_PROGRAM_TERMINATED = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_GLYPH_SUBSTITUTION_TOO_LARGE
+ */
+const BL_ERROR_GLYPH_SUBSTITUTION_TOO_LARGE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_INVALID_GLYPH
+ */
+const BL_ERROR_INVALID_GLYPH = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_ERROR_FORCE_UINT
+ */
+const BL_ERROR_FORCE_UINT = UNKNOWN;
+
+/* BLRuntimeBuildType */
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_BUILD_TYPE_DEBUG
+ */
+const BL_RUNTIME_BUILD_TYPE_DEBUG = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_BUILD_TYPE_RELEASE
+ */
+const BL_RUNTIME_BUILD_TYPE_RELEASE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_BUILD_TYPE_FORCE_UINT
+ */
+const BL_RUNTIME_BUILD_TYPE_FORCE_UINT = UNKNOWN;
+
+/* BLRuntimeCleanupFlags */
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CLEANUP_NO_FLAGS
+ */
+const BL_RUNTIME_CLEANUP_NO_FLAGS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CLEANUP_OBJECT_POOL
+ */
+const BL_RUNTIME_CLEANUP_OBJECT_POOL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CLEANUP_ZEROED_POOL
+ */
+const BL_RUNTIME_CLEANUP_ZEROED_POOL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CLEANUP_THREAD_POOL
+ */
+const BL_RUNTIME_CLEANUP_THREAD_POOL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CLEANUP_EVERYTHING
+ */
+const BL_RUNTIME_CLEANUP_EVERYTHING = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CLEANUP_FLAG_FORCE_UINT
+ */
+const BL_RUNTIME_CLEANUP_FLAG_FORCE_UINT = UNKNOWN;
+
+/* BLRuntimeCpuArch */
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CPU_ARCH_UNKNOWN
+ */
+const BL_RUNTIME_CPU_ARCH_UNKNOWN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CPU_ARCH_X86
+ */
+const BL_RUNTIME_CPU_ARCH_X86 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CPU_ARCH_ARM
+ */
+const BL_RUNTIME_CPU_ARCH_ARM = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CPU_ARCH_MIPS
+ */
+const BL_RUNTIME_CPU_ARCH_MIPS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CPU_ARCH_FORCE_UINT
+ */
+const BL_RUNTIME_CPU_ARCH_FORCE_UINT = UNKNOWN;
+
+/* BLRuntimeCpuFeatures */
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CPU_FEATURE_X86_SSE2
+ */
+const BL_RUNTIME_CPU_FEATURE_X86_SSE2 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CPU_FEATURE_X86_SSE3
+ */
+const BL_RUNTIME_CPU_FEATURE_X86_SSE3 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CPU_FEATURE_X86_SSSE3
+ */
+const BL_RUNTIME_CPU_FEATURE_X86_SSSE3 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CPU_FEATURE_X86_SSE4_1
+ */
+const BL_RUNTIME_CPU_FEATURE_X86_SSE4_1 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CPU_FEATURE_X86_SSE4_2
+ */
+const BL_RUNTIME_CPU_FEATURE_X86_SSE4_2 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CPU_FEATURE_X86_AVX
+ */
+const BL_RUNTIME_CPU_FEATURE_X86_AVX = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CPU_FEATURE_X86_AVX2
+ */
+const BL_RUNTIME_CPU_FEATURE_X86_AVX2 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CPU_FEATURE_X86_AVX512
+ */
+const BL_RUNTIME_CPU_FEATURE_X86_AVX512 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CPU_FEATURE_ARM_ASIMD
+ */
+const BL_RUNTIME_CPU_FEATURE_ARM_ASIMD = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CPU_FEATURE_ARM_CRC32
+ */
+const BL_RUNTIME_CPU_FEATURE_ARM_CRC32 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CPU_FEATURE_ARM_PMULL
+ */
+const BL_RUNTIME_CPU_FEATURE_ARM_PMULL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_CPU_FEATURE_FORCE_UINT
+ */
+const BL_RUNTIME_CPU_FEATURE_FORCE_UINT = UNKNOWN;
+
+/* BLRuntimeInfoType */
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_INFO_TYPE_BUILD
+ */
+const BL_RUNTIME_INFO_TYPE_BUILD = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_INFO_TYPE_SYSTEM
+ */
+const BL_RUNTIME_INFO_TYPE_SYSTEM = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_INFO_TYPE_RESOURCE
+ */
+const BL_RUNTIME_INFO_TYPE_RESOURCE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_INFO_TYPE_MAX_VALUE
+ */
+const BL_RUNTIME_INFO_TYPE_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_INFO_TYPE_FORCE_UINT
+ */
+const BL_RUNTIME_INFO_TYPE_FORCE_UINT = UNKNOWN;
+
+/* BLRuntimeLimits */
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_MAX_IMAGE_SIZE
+ */
+const BL_RUNTIME_MAX_IMAGE_SIZE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_RUNTIME_MAX_THREAD_COUNT
+ */
+const BL_RUNTIME_MAX_THREAD_COUNT = UNKNOWN;
+
+/* BLStrokeCap */
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_CAP_BUTT
+ */
+const BL_STROKE_CAP_BUTT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_CAP_SQUARE
+ */
+const BL_STROKE_CAP_SQUARE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_CAP_ROUND
+ */
+const BL_STROKE_CAP_ROUND = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_CAP_ROUND_REV
+ */
+const BL_STROKE_CAP_ROUND_REV = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_CAP_TRIANGLE
+ */
+const BL_STROKE_CAP_TRIANGLE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_CAP_TRIANGLE_REV
+ */
+const BL_STROKE_CAP_TRIANGLE_REV = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_CAP_MAX_VALUE
+ */
+const BL_STROKE_CAP_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_CAP_FORCE_UINT
+ */
+const BL_STROKE_CAP_FORCE_UINT = UNKNOWN;
+
+/* BLStrokeCapPosition */
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_CAP_POSITION_START
+ */
+const BL_STROKE_CAP_POSITION_START = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_CAP_POSITION_END
+ */
+const BL_STROKE_CAP_POSITION_END = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_CAP_POSITION_MAX_VALUE
+ */
+const BL_STROKE_CAP_POSITION_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_CAP_POSITION_FORCE_UINT
+ */
+const BL_STROKE_CAP_POSITION_FORCE_UINT = UNKNOWN;
+
+/* BLStrokeJoin */
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_JOIN_MITER_CLIP
+ */
+const BL_STROKE_JOIN_MITER_CLIP = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_JOIN_MITER_BEVEL
+ */
+const BL_STROKE_JOIN_MITER_BEVEL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_JOIN_MITER_ROUND
+ */
+const BL_STROKE_JOIN_MITER_ROUND = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_JOIN_BEVEL
+ */
+const BL_STROKE_JOIN_BEVEL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_JOIN_ROUND
+ */
+const BL_STROKE_JOIN_ROUND = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_JOIN_MAX_VALUE
+ */
+const BL_STROKE_JOIN_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_JOIN_FORCE_UINT
+ */
+const BL_STROKE_JOIN_FORCE_UINT = UNKNOWN;
+
+/* BLStrokeTransformOrder */
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_TRANSFORM_ORDER_AFTER
+ */
+const BL_STROKE_TRANSFORM_ORDER_AFTER = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_TRANSFORM_ORDER_BEFORE
+ */
+const BL_STROKE_TRANSFORM_ORDER_BEFORE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_TRANSFORM_ORDER_MAX_VALUE
+ */
+const BL_STROKE_TRANSFORM_ORDER_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_STROKE_TRANSFORM_ORDER_FORCE_UINT
+ */
+const BL_STROKE_TRANSFORM_ORDER_FORCE_UINT = UNKNOWN;
+
+/* BLTextDirection */
+
+/**
+ * @var int
+ * @cvalue BL_TEXT_DIRECTION_LTR
+ */
+const BL_TEXT_DIRECTION_LTR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TEXT_DIRECTION_RTL
+ */
+const BL_TEXT_DIRECTION_RTL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TEXT_DIRECTION_MAX_VALUE
+ */
+const BL_TEXT_DIRECTION_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TEXT_DIRECTION_FORCE_UINT
+ */
+const BL_TEXT_DIRECTION_FORCE_UINT = UNKNOWN;
+
+/* BLTextEncoding */
+
+/**
+ * @var int
+ * @cvalue BL_TEXT_ENCODING_UTF8
+ */
+const BL_TEXT_ENCODING_UTF8 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TEXT_ENCODING_UTF16
+ */
+const BL_TEXT_ENCODING_UTF16 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TEXT_ENCODING_UTF32
+ */
+const BL_TEXT_ENCODING_UTF32 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TEXT_ENCODING_LATIN1
+ */
+const BL_TEXT_ENCODING_LATIN1 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TEXT_ENCODING_WCHAR
+ */
+const BL_TEXT_ENCODING_WCHAR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TEXT_ENCODING_MAX_VALUE
+ */
+const BL_TEXT_ENCODING_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TEXT_ENCODING_FORCE_UINT
+ */
+const BL_TEXT_ENCODING_FORCE_UINT = UNKNOWN;
+
+/* BLTransformOp */
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_OP_RESET
+ */
+const BL_TRANSFORM_OP_RESET = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_OP_ASSIGN
+ */
+const BL_TRANSFORM_OP_ASSIGN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_OP_TRANSLATE
+ */
+const BL_TRANSFORM_OP_TRANSLATE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_OP_SCALE
+ */
+const BL_TRANSFORM_OP_SCALE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_OP_SKEW
+ */
+const BL_TRANSFORM_OP_SKEW = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_OP_ROTATE
+ */
+const BL_TRANSFORM_OP_ROTATE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_OP_ROTATE_PT
+ */
+const BL_TRANSFORM_OP_ROTATE_PT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_OP_TRANSFORM
+ */
+const BL_TRANSFORM_OP_TRANSFORM = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_OP_POST_TRANSLATE
+ */
+const BL_TRANSFORM_OP_POST_TRANSLATE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_OP_POST_SCALE
+ */
+const BL_TRANSFORM_OP_POST_SCALE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_OP_POST_SKEW
+ */
+const BL_TRANSFORM_OP_POST_SKEW = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_OP_POST_ROTATE
+ */
+const BL_TRANSFORM_OP_POST_ROTATE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_OP_POST_ROTATE_PT
+ */
+const BL_TRANSFORM_OP_POST_ROTATE_PT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_OP_POST_TRANSFORM
+ */
+const BL_TRANSFORM_OP_POST_TRANSFORM = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_OP_MAX_VALUE
+ */
+const BL_TRANSFORM_OP_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_OP_FORCE_UINT
+ */
+const BL_TRANSFORM_OP_FORCE_UINT = UNKNOWN;
+
+/* BLTransformType */
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_TYPE_IDENTITY
+ */
+const BL_TRANSFORM_TYPE_IDENTITY = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_TYPE_TRANSLATE
+ */
+const BL_TRANSFORM_TYPE_TRANSLATE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_TYPE_SCALE
+ */
+const BL_TRANSFORM_TYPE_SCALE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_TYPE_SWAP
+ */
+const BL_TRANSFORM_TYPE_SWAP = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_TYPE_AFFINE
+ */
+const BL_TRANSFORM_TYPE_AFFINE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_TYPE_INVALID
+ */
+const BL_TRANSFORM_TYPE_INVALID = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_TRANSFORM_TYPE_MAX_VALUE
+ */
+const BL_TRANSFORM_TYPE_MAX_VALUE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue BL_MATRIX2D_TYPE_FORCE_UINT
+ */
+const BL_MATRIX2D_TYPE_FORCE_UINT = UNKNOWN;
