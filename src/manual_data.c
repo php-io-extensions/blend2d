@@ -7,6 +7,8 @@
 #include "config.h"
 #endif
 
+#include <math.h>
+
 #include "php.h"
 #include "runtime.h"
 #include "classes.h"
@@ -355,6 +357,114 @@ ZEND_FUNCTION(bl_path_modify_op)
 	ZEND_TRY_ASSIGN_REF_LONG(z_cmd, (zend_long) (uintptr_t) cmd);
 	ZEND_TRY_ASSIGN_REF_LONG(z_vtx, (zend_long) (uintptr_t) vtx);
 	RETURN_LONG((zend_long) r);
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * The extension's own helper: not a Blend2D call (AGENTS.md rule 1, its one exception).
+ * --------------------------------------------------------------------------------------------- */
+
+/* Appends segments held in memory to a path: `segments` kinds at `kinds`, one byte each, the SVG
+   letters M L Q C Z, and their numbers at `numbers`, `count` 64-bit floats in machine order (two
+   for M and L, four for Q, six for C, none for Z). The path gets what the same bl_path_move_to,
+   _line_to, _quad_to, _cubic_to and _close calls would give it, from one bl_path_modify_op: one
+   command and one vertex a point, a quad as QUAD, ON, a cubic as CUBIC, CUBIC, ON, and a close as
+   CLOSE at (NaN, NaN). Both addresses are trusted. The kinds and the count are checked before the
+   path is touched. */
+ZEND_FUNCTION(blphp_path_append_segments)
+{
+	zend_object *o_self;
+	zend_long l_kinds, l_segments, l_numbers, l_count;
+	BLPathCore *self;
+	size_t segments, count, used = 0, vertices = 0, i, k;
+	const uint8_t *kinds;
+	const char *numbers;
+	uint8_t *cmd = NULL;
+	BLPoint *vtx = NULL;
+	BLResult r;
+
+	ZEND_PARSE_PARAMETERS_START(5, 5)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
+		Z_PARAM_LONG(l_kinds)
+		Z_PARAM_LONG(l_segments)
+		Z_PARAM_LONG(l_numbers)
+		Z_PARAM_LONG(l_count)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	if ((self = blphp_core(o_self, 1)) == NULL || !blphp_arg_size(l_segments, 3, &segments)
+			|| !blphp_arg_size(l_count, 5, &count)) {
+		RETURN_THROWS();
+	}
+	if (segments != 0 && l_kinds == 0) {
+		zend_argument_value_error(2, "must be the address of the kinds, not 0");
+		RETURN_THROWS();
+	}
+	if (count != 0 && l_numbers == 0) {
+		zend_argument_value_error(4, "must be the address of the numbers, not 0");
+		RETURN_THROWS();
+	}
+	kinds = (const uint8_t *) (uintptr_t) l_kinds;
+	numbers = (const char *) (uintptr_t) l_numbers;
+
+	for (i = 0; i < segments; i++) {
+		size_t points, takes;
+
+		switch (kinds[i]) {
+			case 'M': case 'L': points = 1; takes = 2; break;
+			case 'Q': points = 2; takes = 4; break;
+			case 'C': points = 3; takes = 6; break;
+			case 'Z': points = 1; takes = 0; break;
+			default:
+				zend_argument_value_error(2, "must hold the kinds M, L, Q, C and Z only, segment %zu is byte %u", i, (unsigned) kinds[i]);
+				RETURN_THROWS();
+		}
+		if (takes > count - used) {
+			zend_argument_value_error(5, "must be the numbers the kinds take: segment %zu needs more than the %zu given", i, count);
+			RETURN_THROWS();
+		}
+		used += takes;
+		vertices += points;
+	}
+	if (used != count) {
+		zend_argument_value_error(5, "must be the numbers the kinds take: they take %zu, %zu given", used, count);
+		RETURN_THROWS();
+	}
+	if (segments == 0) {
+		RETURN_LONG((zend_long) BL_SUCCESS);
+	}
+
+	r = bl_path_modify_op(self, BL_MODIFY_OP_APPEND_GROW, vertices, &cmd, &vtx);
+	if (r != BL_SUCCESS) {
+		RETURN_LONG((zend_long) r);
+	}
+	for (i = 0, k = 0; i < segments; i++) {
+		size_t points = 1;
+		uint8_t first = BL_PATH_CMD_ON;
+
+		switch (kinds[i]) {
+			case 'M': first = BL_PATH_CMD_MOVE; break;
+			case 'Q': first = BL_PATH_CMD_QUAD; points = 2; break;
+			case 'C': first = BL_PATH_CMD_CUBIC; points = 3; break;
+			case 'Z':
+				cmd[k] = BL_PATH_CMD_CLOSE;
+				vtx[k].x = NAN;
+				vtx[k].y = NAN;
+				k++;
+				continue;
+		}
+		/* A BLPoint is two doubles, x then y; memcpy asks nothing of the source's alignment. */
+		memcpy(&vtx[k], numbers, points * sizeof(BLPoint));
+		numbers += points * sizeof(BLPoint);
+		cmd[k] = first;
+		if (points == 2) {
+			cmd[k + 1] = BL_PATH_CMD_ON;
+		} else if (points == 3) {
+			cmd[k + 1] = BL_PATH_CMD_CUBIC;
+			cmd[k + 2] = BL_PATH_CMD_ON;
+		}
+		k += points;
+	}
+	RETURN_LONG((zend_long) BL_SUCCESS);
 }
 
 /* ------------------------------------------------------------------------------------------------

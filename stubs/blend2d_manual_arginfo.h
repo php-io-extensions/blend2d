@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: c53b69c32ea221b51b83bc9b402a4821eb0a865f */
+ * Stub hash: c9d4934e2facf0d853d0d25b6d5f9de6b8f22f5d */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_array_resize, 0, 3, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, self, BLArrayCore, 0)
@@ -143,6 +143,14 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_path_modify_op, 0, 5, IS_LONG
 	ZEND_ARG_TYPE_INFO(0, n, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(1, cmd_data_out, IS_LONG, 1)
 	ZEND_ARG_TYPE_INFO(1, vtx_data_out, IS_LONG, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_blphp_path_append_segments, 0, 5, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO(0, self, BLPathCore, 0)
+	ZEND_ARG_TYPE_INFO(0, kinds, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, segments, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, numbers, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, count, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_image_init_as_from_data, 0, 7, IS_LONG, 0)
@@ -410,6 +418,7 @@ ZEND_FUNCTION(bl_array_modify_op);
 ZEND_FUNCTION(bl_array_insert_op);
 ZEND_FUNCTION(bl_bit_array_replace_op);
 ZEND_FUNCTION(bl_path_modify_op);
+ZEND_FUNCTION(blphp_path_append_segments);
 ZEND_FUNCTION(bl_image_init_as_from_data);
 ZEND_FUNCTION(bl_image_create_from_data);
 ZEND_FUNCTION(bl_font_data_create_from_data);
@@ -482,6 +491,7 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(bl_array_insert_op, arginfo_bl_array_insert_op)
 	ZEND_FE(bl_bit_array_replace_op, arginfo_bl_bit_array_replace_op)
 	ZEND_FE(bl_path_modify_op, arginfo_bl_path_modify_op)
+	ZEND_FE(blphp_path_append_segments, arginfo_blphp_path_append_segments)
 	ZEND_FE(bl_image_init_as_from_data, arginfo_bl_image_init_as_from_data)
 	ZEND_FE(bl_image_create_from_data, arginfo_bl_image_create_from_data)
 	ZEND_FE(bl_font_data_create_from_data, arginfo_bl_font_data_create_from_data)

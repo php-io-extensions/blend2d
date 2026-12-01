@@ -45,7 +45,9 @@ them in debug builds. ext-blend2d stands between PHP and Blend2D:
   string dropped on the PHP thread. Ops that would leave object slots for C code to construct
   (`bl_array_modify_op`/`bl_array_insert_op` on object arrays) are refused, and the command bytes
   `bl_path_modify_op` leaves unset are zeroed. Raw addresses (`*_make_mutable`, `*_modify_op`,
-  `BLImageData::$pixel_data`) are the caller's to use correctly, as any pointer.
+  `BLImageData::$pixel_data`) are the caller's to use correctly, as any pointer. So are the two
+  addresses `blphp_path_append_segments` reads: it checks the kinds and the count of numbers before
+  it touches the path, and cannot check that the memory is there.
 - **Inputs Blend2D would trust.** Insert positions past the end (`bl_array_insert_*`,
   `bl_string_insert_*` move memory from them unchecked), glyph runs with glyphs but no glyph data,
   and paths with NaN or infinite coordinates handed to a fill or stroke (Blend2D's edge builder can

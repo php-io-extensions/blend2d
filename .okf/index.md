@@ -8,7 +8,7 @@ okf_version: "0.2"
 
 # API
 
-* [Bindings](api/bindings.md) — 772 of 780 functions, the 8 left out, core and value-struct classes, constants, the translations.
+* [Bindings](api/bindings.md) — 772 of 780 functions, the extension's one helper, the 8 left out, core and value-struct classes, constants, the translations.
 
 # Architecture
 

@@ -5,7 +5,7 @@ description: Inputs Blend2D 0.21.3 trusts that the binding refuses, how each was
 resource: src/runtime.c
 tags: [blend2d, security]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-11-14T00:00:00Z }
+generated: { by: claude-sonnet/5.5, at: 2026-12-01T00:13:09Z }
 ---
 
 # Safety checks
@@ -13,6 +13,7 @@ generated: { by: claude-opus/5.5, at: 2026-11-14T00:00:00Z }
 - Core state: uninitialised or destroyed cores throw `Error` (Blend2D reads the object detail). `BLUnknown` arguments must be initialised object cores (Blend2D only asserts in debug builds).
 - Sizes and counts ≤ the PHP string/list; `-1` text size = up to the NUL; enums and integer widths range-checked.
 - Typed arrays Blend2D reads unchecked: `codecs` must be an array of codecs; `BLStrokeOptionsCore::$dash_array` an array of doubles.
+- `blphp_path_append_segments`: every kind is one of `M L Q C Z` and the kinds take exactly the count of numbers, checked in one pass before the path changes (`ValueError`); a null address with a size above 0 and a negative size are refused. The two addresses are trusted. Non-finite coordinates are stopped where every path's are, by `blphp_path_finite` at the draws. tools/sweep.php gives its addresses 0.
 - `bl_array_modify_op`/`bl_array_insert_op` refused on object arrays (slots left for C to construct); `bl_path_modify_op`'s new slots zeroed to valid commands.
 - Found by tools/sweep.php (2026-11-14, first run 34 failures in 3,855 calls; rerun 0):
   - insert positions past the end: `bl_array_insert_*`, `bl_string_insert_*` memmove from `index` with no size check (segfault/SIGBUS). `blphp_insert_index`.
@@ -22,7 +23,7 @@ generated: { by: claude-opus/5.5, at: 2026-11-14T00:00:00Z }
   - `bl_var_destroy` on any object left the PHP object "initialised": double release at free. Now marked destroyed (generator).
   - Clone of a kind without a weak copy: `clone_obj` returned NULL after throwing → segfault. Those kinds get handlers with `clone_obj = NULL`.
   - `bl_file_read` with huge `n` allocated `n` up front (PHP OOM fatal). Now reads in ≤1 MiB chunks.
-- Found building venusian-blend2d's rasterizer (2026-11-15): Blend2D 0.21.3's JIT pipeline writes past the last row of an A8 image whose row stride is not a multiple of 4 (measured on AArch64: random ellipse fills into w × 20 images, w ≥ 20, overran for every such stride, never for an aligned one, never with `BL_CONTEXT_CREATE_FLAG_DISABLE_JIT`). Over a PHP string it corrupted the Zend heap. `bl_image_init_as_from_data`/`bl_image_create_from_data` refuse an A8 stride that is not a multiple of 4 (argument 6, `ValueError`), for strings and addresses alike. Images Blend2D allocates are always aligned. Upstream bug, not reported yet.
+- Found by measurement (2026-11-15): Blend2D 0.21.3's JIT pipeline writes past the last row of an A8 image whose row stride is not a multiple of 4 (measured on AArch64: random ellipse fills into w × 20 images, w ≥ 20, overran for every such stride, never for an aligned one, never with `BL_CONTEXT_CREATE_FLAG_DISABLE_JIT`). Over a PHP string it corrupted the Zend heap. `bl_image_init_as_from_data`/`bl_image_create_from_data` refuse an A8 stride that is not a multiple of 4 (argument 6, `ValueError`), for strings and addresses alike. Images Blend2D allocates are always aligned. Upstream bug, not reported yet.
 - Found by the Pest suite: four C-nullable parameters bound non-nullable (from C++ wrappers passing `nullptr`); `bl_runtime_assertion_failure`'s `file` treated as a path; `BLBitSetBuilderCore`/`BLRuntimeScopeCore` unusable (no C init).
 - Files: `file_name` parameters follow `open_basedir` (→ `BL_ERROR_ACCESS_DENIED` + warning).
 - Symbols: only `get_module` exported (`nm -gU`), so another Blend2D/asmjit in the process can't take over calls.

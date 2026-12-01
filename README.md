@@ -108,6 +108,14 @@ JIT pipelines => enabled
 
 772 of the 780 functions Blend2D's C API has on Linux and macOS, under their C names. The 8 left out are the C-variadic and `va_list` message/format functions (a PHP format string could read or write arbitrary memory; format with `sprintf` and use `bl_runtime_message_out` or `bl_string_apply_op_data`) and the four hooks for implementing new object types in C. The full rules are in the [design spec](docs/superpowers/specs/2026-11-14-blend2d-design.md).
 
+### The extension's own helper
+
+`blphp_path_append_segments(BLPathCore $self, int $kinds, int $segments, int $numbers, int $count): int` is not a Blend2D call. Blend2D's C API has no call that takes segments of several kinds at once, and a call from PHP for each segment is slow.
+
+It appends the segments held in memory to a path. `$kinds` is the address of `$segments` bytes, one a segment, the SVG letters `M L Q C Z`. `$numbers` is the address of their `$count` 64-bit floats in machine order: two for `M` and `L`, four for `Q`, six for `C`, none for `Z`. The path gets what the same `bl_path_move_to`, `_line_to`, `_quad_to`, `_cubic_to` and `_close` calls would give it, from one `bl_path_modify_op`. It returns a `BLResult`.
+
+Both addresses are trusted: the caller keeps the memory valid for the call. A kind that is none of the five, or a count the kinds do not take exactly, throws `ValueError` and leaves the path as it was.
+
 ### Translations
 
 - **Constants:** every enum value (`BL_FORMAT_*`, `BL_COMP_OP_*`, `BL_GEOMETRY_TYPE_*`, `BL_ERROR_*`, …) and `BL_VERSION`.

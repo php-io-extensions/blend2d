@@ -93,6 +93,20 @@ function bl_bit_array_replace_op(BLBitArrayCore $self, int $n_bits, ?int &$data_
 function bl_path_modify_op(BLPathCore $self, int $op, int $n, ?int &$cmd_data_out, ?int &$vtx_data_out): int {}
 
 /* ------------------------------------------------------------------------------------------------
+ * The extension's own helper: not a Blend2D call.
+ * --------------------------------------------------------------------------------------------- */
+
+/**
+ * Appends segments held in memory to $self, as the same bl_path_move_to, _line_to, _quad_to,
+ * _cubic_to and _close calls would. $kinds is the address of $segments bytes, one a segment, the
+ * SVG letters M L Q C Z; $numbers the address of their $count 64-bit floats in machine order (two
+ * for M and L, four for Q, six for C, none for Z). The addresses are trusted. A kind that is none
+ * of the five, or a $count the kinds do not take exactly, throws a ValueError and leaves the path
+ * as it was. No segments is no change.
+ */
+function blphp_path_append_segments(BLPathCore $self, int $kinds, int $segments, int $numbers, int $count): int {}
+
+/* ------------------------------------------------------------------------------------------------
  * Borrowed memory (rule 11)
  * --------------------------------------------------------------------------------------------- */
 

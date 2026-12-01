@@ -1,7 +1,7 @@
 <?php
 
 /*
- * Crash sweep: calls every bl_* function with argument sets built from its signature,
+ * Crash sweep: calls every bl_* function and the extension's own helper with argument sets built from its signature,
  * each call in its own child process. A PHP exception or a Blend2D error result is a
  * pass; a signal (segfault, SIGFPE, abort) or a hang is a failure. Run after any change
  * to argument checks:  php -d memory_limit=512M tools/sweep.php [name-prefix]
@@ -71,7 +71,9 @@ function sweep_value(ReflectionParameter $p, int $v): mixed
         }
     }
     $pn = $p->getName();
-    if ($name === 'int' && (str_contains($pn, 'data') || str_contains($pn, 'address')) && ! $p->isPassedByReference()) {
+    $address = str_contains($pn, 'data') || str_contains($pn, 'address')
+        || ($p->getDeclaringFunction()->getName() === 'blphp_path_append_segments' && ($pn === 'kinds' || $pn === 'numbers'));
+    if ($name === 'int' && $address && ! $p->isPassedByReference()) {
         return 0;  // a raw address: trusted by design
     }
 
