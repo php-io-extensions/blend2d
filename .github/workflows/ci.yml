@@ -28,7 +28,7 @@ jobs:
           phpts: ${{ matrix.ts == 'zts' && 'ts' || 'nts' }}
 
       - name: Build
-        # Blend2D 0.21.3 and asmjit are vendored under lib/blend2d/ and compiled into the module (C++20).
+        # Blend2D 0.22.0 (dev) and asmjit are vendored under lib/blend2d/ and compiled into the module (C++20).
         run: |
           phpize
           ./configure --enable-blend2d

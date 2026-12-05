@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: f19630fe635ae1c71b1262da749538f7ae209a4c */
+ * Stub hash: 2f74cc14a6a000bede00484a3bb718f4df5b9ae3 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_array_append_f32, 0, 2, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, self, BLArrayCore, 0)
@@ -81,8 +81,8 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_array_remove_range, 0, 3, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, self, BLArrayCore, 0)
-	ZEND_ARG_TYPE_INFO(0, r_start, IS_LONG, 0)
-	ZEND_ARG_TYPE_INFO(0, r_end, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, start, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, end, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
 #define arginfo_bl_array_replace_f32 arginfo_bl_array_insert_f32
@@ -102,9 +102,16 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_array_reserve, 0, 2, IS_LONG,
 	ZEND_ARG_TYPE_INFO(0, n, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
+#define arginfo_bl_array_reserve_for_append arginfo_bl_array_reserve
+
 #define arginfo_bl_array_reset arginfo_bl_array_clear
 
 #define arginfo_bl_array_shrink arginfo_bl_array_clear
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_array_truncate, 0, 2, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO(0, self, BLArrayCore, 0)
+	ZEND_ARG_TYPE_INFO(0, truncated_size, IS_LONG, 0)
+ZEND_END_ARG_INFO()
 
 ZEND_FUNCTION(bl_array_append_f32);
 ZEND_FUNCTION(bl_array_append_f64);
@@ -139,8 +146,10 @@ ZEND_FUNCTION(bl_array_replace_u32);
 ZEND_FUNCTION(bl_array_replace_u64);
 ZEND_FUNCTION(bl_array_replace_u8);
 ZEND_FUNCTION(bl_array_reserve);
+ZEND_FUNCTION(bl_array_reserve_for_append);
 ZEND_FUNCTION(bl_array_reset);
 ZEND_FUNCTION(bl_array_shrink);
+ZEND_FUNCTION(bl_array_truncate);
 
 static const zend_function_entry ext_functions[] = {
 	ZEND_FE(bl_array_append_f32, arginfo_bl_array_append_f32)
@@ -176,7 +185,9 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(bl_array_replace_u64, arginfo_bl_array_replace_u64)
 	ZEND_FE(bl_array_replace_u8, arginfo_bl_array_replace_u8)
 	ZEND_FE(bl_array_reserve, arginfo_bl_array_reserve)
+	ZEND_FE(bl_array_reserve_for_append, arginfo_bl_array_reserve_for_append)
 	ZEND_FE(bl_array_reset, arginfo_bl_array_reset)
 	ZEND_FE(bl_array_shrink, arginfo_bl_array_shrink)
+	ZEND_FE(bl_array_truncate, arginfo_bl_array_truncate)
 	ZEND_FE_END
 };

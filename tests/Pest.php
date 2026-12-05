@@ -32,7 +32,7 @@ function bl_test_canvas(?string &$buffer, int $w = 16, int $h = 16, ?BLContextCr
 {
     $buffer = str_repeat("\0", $w * $h * 4);
     $image = new BLImageCore();
-    expect(bl_image_init_as_from_data($image, $w, $h, BL_FORMAT_PRGB32, $buffer, $w * 4, BL_DATA_ACCESS_RW))->toBe(BL_SUCCESS);
+    expect(bl_image_init_as_from_data($image, $w, $h, BL_FORMAT_PRGB32, $buffer, $w * 4, BL_DATA_ACCESS_MODE_RW))->toBe(BL_SUCCESS);
     $ctx = new BLContextCore();
     expect(bl_context_init_as($ctx, $image, $info))->toBe(BL_SUCCESS);
 

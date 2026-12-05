@@ -30,6 +30,9 @@ ZEND_FUNCTION(bl_array_append_f32)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
+	if (!blphp_array_item_width(a_self, 4, 1)) {
+		RETURN_THROWS();
+	}
 	r = (zend_long) bl_array_append_f32((BLArrayCore *) a_self, (float) a_value);
 	RETURN_LONG(r);
 }
@@ -49,6 +52,9 @@ ZEND_FUNCTION(bl_array_append_f64)
 	blphp_external_drain();
 	a_self = blphp_core(o_self, 1);
 	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_array_item_width(a_self, 8, 1)) {
 		RETURN_THROWS();
 	}
 	r = (zend_long) bl_array_append_f64((BLArrayCore *) a_self, a_value);
@@ -76,6 +82,9 @@ ZEND_FUNCTION(bl_array_append_u16)
 	if (!blphp_arg_u16(l_value, 2, &a_value)) {
 		RETURN_THROWS();
 	}
+	if (!blphp_array_item_width(a_self, 2, 1)) {
+		RETURN_THROWS();
+	}
 	r = (zend_long) bl_array_append_u16((BLArrayCore *) a_self, (uint16_t) a_value);
 	RETURN_LONG(r);
 }
@@ -101,6 +110,9 @@ ZEND_FUNCTION(bl_array_append_u32)
 	if (!blphp_arg_u32(l_value, 2, &a_value)) {
 		RETURN_THROWS();
 	}
+	if (!blphp_array_item_width(a_self, 4, 1)) {
+		RETURN_THROWS();
+	}
 	r = (zend_long) bl_array_append_u32((BLArrayCore *) a_self, (uint32_t) a_value);
 	RETURN_LONG(r);
 }
@@ -120,6 +132,9 @@ ZEND_FUNCTION(bl_array_append_u64)
 	blphp_external_drain();
 	a_self = blphp_core(o_self, 1);
 	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_array_item_width(a_self, 8, 1)) {
 		RETURN_THROWS();
 	}
 	r = (zend_long) bl_array_append_u64((BLArrayCore *) a_self, (uint64_t) l_value);
@@ -145,6 +160,9 @@ ZEND_FUNCTION(bl_array_append_u8)
 		RETURN_THROWS();
 	}
 	if (!blphp_arg_u8(l_value, 2, &a_value)) {
+		RETURN_THROWS();
+	}
+	if (!blphp_array_item_width(a_self, 1, 1)) {
 		RETURN_THROWS();
 	}
 	r = (zend_long) bl_array_append_u8((BLArrayCore *) a_self, (uint8_t) a_value);
@@ -457,6 +475,9 @@ ZEND_FUNCTION(bl_array_insert_f32)
 	if (!blphp_insert_index(a_index, bl_array_get_size((BLArrayCore *) a_self), 2)) {
 		RETURN_THROWS();
 	}
+	if (!blphp_array_item_width(a_self, 4, 1)) {
+		RETURN_THROWS();
+	}
 	r = (zend_long) bl_array_insert_f32((BLArrayCore *) a_self, (size_t) a_index, (float) a_value);
 	RETURN_LONG(r);
 }
@@ -485,6 +506,9 @@ ZEND_FUNCTION(bl_array_insert_f64)
 		RETURN_THROWS();
 	}
 	if (!blphp_insert_index(a_index, bl_array_get_size((BLArrayCore *) a_self), 2)) {
+		RETURN_THROWS();
+	}
+	if (!blphp_array_item_width(a_self, 8, 1)) {
 		RETURN_THROWS();
 	}
 	r = (zend_long) bl_array_insert_f64((BLArrayCore *) a_self, (size_t) a_index, a_value);
@@ -521,6 +545,9 @@ ZEND_FUNCTION(bl_array_insert_u16)
 	if (!blphp_insert_index(a_index, bl_array_get_size((BLArrayCore *) a_self), 2)) {
 		RETURN_THROWS();
 	}
+	if (!blphp_array_item_width(a_self, 2, 1)) {
+		RETURN_THROWS();
+	}
 	r = (zend_long) bl_array_insert_u16((BLArrayCore *) a_self, (size_t) a_index, (uint16_t) a_value);
 	RETURN_LONG(r);
 }
@@ -555,6 +582,9 @@ ZEND_FUNCTION(bl_array_insert_u32)
 	if (!blphp_insert_index(a_index, bl_array_get_size((BLArrayCore *) a_self), 2)) {
 		RETURN_THROWS();
 	}
+	if (!blphp_array_item_width(a_self, 4, 1)) {
+		RETURN_THROWS();
+	}
 	r = (zend_long) bl_array_insert_u32((BLArrayCore *) a_self, (size_t) a_index, (uint32_t) a_value);
 	RETURN_LONG(r);
 }
@@ -583,6 +613,9 @@ ZEND_FUNCTION(bl_array_insert_u64)
 		RETURN_THROWS();
 	}
 	if (!blphp_insert_index(a_index, bl_array_get_size((BLArrayCore *) a_self), 2)) {
+		RETURN_THROWS();
+	}
+	if (!blphp_array_item_width(a_self, 8, 1)) {
 		RETURN_THROWS();
 	}
 	r = (zend_long) bl_array_insert_u64((BLArrayCore *) a_self, (size_t) a_index, (uint64_t) l_value);
@@ -619,6 +652,9 @@ ZEND_FUNCTION(bl_array_insert_u8)
 	if (!blphp_insert_index(a_index, bl_array_get_size((BLArrayCore *) a_self), 2)) {
 		RETURN_THROWS();
 	}
+	if (!blphp_array_item_width(a_self, 1, 1)) {
+		RETURN_THROWS();
+	}
 	r = (zend_long) bl_array_insert_u8((BLArrayCore *) a_self, (size_t) a_index, (uint8_t) a_value);
 	RETURN_LONG(r);
 }
@@ -652,16 +688,16 @@ ZEND_FUNCTION(bl_array_remove_range)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_long l_r_start;
-	size_t a_r_start;
-	zend_long l_r_end;
-	size_t a_r_end;
+	zend_long l_start;
+	size_t a_start;
+	zend_long l_end;
+	size_t a_end;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLArrayCore)
-		Z_PARAM_LONG(l_r_start)
-		Z_PARAM_LONG(l_r_end)
+		Z_PARAM_LONG(l_start)
+		Z_PARAM_LONG(l_end)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -669,13 +705,13 @@ ZEND_FUNCTION(bl_array_remove_range)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_size(l_r_start, 2, &a_r_start)) {
+	if (!blphp_arg_size(l_start, 2, &a_start)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_size(l_r_end, 3, &a_r_end)) {
+	if (!blphp_arg_size(l_end, 3, &a_end)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_array_remove_range((BLArrayCore *) a_self, (size_t) a_r_start, (size_t) a_r_end);
+	r = (zend_long) bl_array_remove_range((BLArrayCore *) a_self, (size_t) a_start, (size_t) a_end);
 	RETURN_LONG(r);
 }
 
@@ -700,6 +736,9 @@ ZEND_FUNCTION(bl_array_replace_f32)
 		RETURN_THROWS();
 	}
 	if (!blphp_arg_size(l_index, 2, &a_index)) {
+		RETURN_THROWS();
+	}
+	if (!blphp_array_item_width(a_self, 4, 1)) {
 		RETURN_THROWS();
 	}
 	r = (zend_long) bl_array_replace_f32((BLArrayCore *) a_self, (size_t) a_index, (float) a_value);
@@ -727,6 +766,9 @@ ZEND_FUNCTION(bl_array_replace_f64)
 		RETURN_THROWS();
 	}
 	if (!blphp_arg_size(l_index, 2, &a_index)) {
+		RETURN_THROWS();
+	}
+	if (!blphp_array_item_width(a_self, 8, 1)) {
 		RETURN_THROWS();
 	}
 	r = (zend_long) bl_array_replace_f64((BLArrayCore *) a_self, (size_t) a_index, a_value);
@@ -760,6 +802,9 @@ ZEND_FUNCTION(bl_array_replace_u16)
 	if (!blphp_arg_u16(l_value, 3, &a_value)) {
 		RETURN_THROWS();
 	}
+	if (!blphp_array_item_width(a_self, 2, 1)) {
+		RETURN_THROWS();
+	}
 	r = (zend_long) bl_array_replace_u16((BLArrayCore *) a_self, (size_t) a_index, (uint16_t) a_value);
 	RETURN_LONG(r);
 }
@@ -791,6 +836,9 @@ ZEND_FUNCTION(bl_array_replace_u32)
 	if (!blphp_arg_u32(l_value, 3, &a_value)) {
 		RETURN_THROWS();
 	}
+	if (!blphp_array_item_width(a_self, 4, 1)) {
+		RETURN_THROWS();
+	}
 	r = (zend_long) bl_array_replace_u32((BLArrayCore *) a_self, (size_t) a_index, (uint32_t) a_value);
 	RETURN_LONG(r);
 }
@@ -816,6 +864,9 @@ ZEND_FUNCTION(bl_array_replace_u64)
 		RETURN_THROWS();
 	}
 	if (!blphp_arg_size(l_index, 2, &a_index)) {
+		RETURN_THROWS();
+	}
+	if (!blphp_array_item_width(a_self, 8, 1)) {
 		RETURN_THROWS();
 	}
 	r = (zend_long) bl_array_replace_u64((BLArrayCore *) a_self, (size_t) a_index, (uint64_t) l_value);
@@ -849,6 +900,9 @@ ZEND_FUNCTION(bl_array_replace_u8)
 	if (!blphp_arg_u8(l_value, 3, &a_value)) {
 		RETURN_THROWS();
 	}
+	if (!blphp_array_item_width(a_self, 1, 1)) {
+		RETURN_THROWS();
+	}
 	r = (zend_long) bl_array_replace_u8((BLArrayCore *) a_self, (size_t) a_index, (uint8_t) a_value);
 	RETURN_LONG(r);
 }
@@ -875,6 +929,31 @@ ZEND_FUNCTION(bl_array_reserve)
 		RETURN_THROWS();
 	}
 	r = (zend_long) bl_array_reserve((BLArrayCore *) a_self, (size_t) a_n);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_array_reserve_for_append)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long l_n;
+	size_t a_n;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLArrayCore)
+		Z_PARAM_LONG(l_n)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_size(l_n, 2, &a_n)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_array_reserve_for_append((BLArrayCore *) a_self, (size_t) a_n);
 	RETURN_LONG(r);
 }
 
@@ -913,6 +992,31 @@ ZEND_FUNCTION(bl_array_shrink)
 		RETURN_THROWS();
 	}
 	r = (zend_long) bl_array_shrink((BLArrayCore *) a_self);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_array_truncate)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long l_truncated_size;
+	size_t a_truncated_size;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLArrayCore)
+		Z_PARAM_LONG(l_truncated_size)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_size(l_truncated_size, 2, &a_truncated_size)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_array_truncate((BLArrayCore *) a_self, (size_t) a_truncated_size);
 	RETURN_LONG(r);
 }
 

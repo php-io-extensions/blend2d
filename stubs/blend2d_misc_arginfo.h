@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 071819a065a85e09ddfaac78391d7530e9dada2a */
+ * Stub hash: ac247d325923419f1ec2b9d5fc6e8ae7c99f5b3a */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_format_info_query, 0, 2, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(1, self, BLFormatInfo, 1)
@@ -63,6 +63,10 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_random_reset, 0, 2, IS_LONG, 
 	ZEND_ARG_TYPE_INFO(0, seed, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_result_as_string, 0, 1, IS_STRING, 0)
+	ZEND_ARG_TYPE_INFO(0, result, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_result_from_posix_error, 0, 1, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, e, IS_LONG, 0)
 ZEND_END_ARG_INFO()
@@ -112,6 +116,7 @@ ZEND_FUNCTION(bl_random_next_double);
 ZEND_FUNCTION(bl_random_next_uint32);
 ZEND_FUNCTION(bl_random_next_uint64);
 ZEND_FUNCTION(bl_random_reset);
+ZEND_FUNCTION(bl_result_as_string);
 ZEND_FUNCTION(bl_result_from_posix_error);
 ZEND_FUNCTION(bl_runtime_assertion_failure);
 ZEND_FUNCTION(bl_runtime_cleanup);
@@ -139,6 +144,7 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(bl_random_next_uint32, arginfo_bl_random_next_uint32)
 	ZEND_FE(bl_random_next_uint64, arginfo_bl_random_next_uint64)
 	ZEND_FE(bl_random_reset, arginfo_bl_random_reset)
+	ZEND_FE(bl_result_as_string, arginfo_bl_result_as_string)
 	ZEND_FE(bl_result_from_posix_error, arginfo_bl_result_from_posix_error)
 	ZEND_FE(bl_runtime_assertion_failure, arginfo_bl_runtime_assertion_failure)
 	ZEND_FE(bl_runtime_cleanup, arginfo_bl_runtime_cleanup)

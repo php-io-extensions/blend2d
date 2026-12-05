@@ -14,9 +14,9 @@
 
 zend_class_entry *blphp_ce_BLArrayCore;
 zend_class_entry *blphp_ce_BLBitArrayCore;
-zend_class_entry *blphp_ce_BLBitSetBuilderCore;
-zend_class_entry *blphp_ce_BLBitSetCore;
 zend_class_entry *blphp_ce_BLContextCore;
+zend_class_entry *blphp_ce_BLCoverageSetCore;
+zend_class_entry *blphp_ce_BLDirectoryIteratorCore;
 zend_class_entry *blphp_ce_BLFileCore;
 zend_class_entry *blphp_ce_BLFontCore;
 zend_class_entry *blphp_ce_BLFontDataCore;
@@ -40,8 +40,6 @@ zend_class_entry *blphp_ce_BLStrokeOptionsCore;
 zend_class_entry *blphp_ce_BLVarCore;
 zend_class_entry *blphp_ce_BLApproximationOptions;
 zend_class_entry *blphp_ce_BLArc;
-zend_class_entry *blphp_ce_BLBitSetData;
-zend_class_entry *blphp_ce_BLBitSetSegment;
 zend_class_entry *blphp_ce_BLBox;
 zend_class_entry *blphp_ce_BLBoxI;
 zend_class_entry *blphp_ce_BLCircle;
@@ -49,6 +47,7 @@ zend_class_entry *blphp_ce_BLConicGradientValues;
 zend_class_entry *blphp_ce_BLContextCookie;
 zend_class_entry *blphp_ce_BLContextCreateInfo;
 zend_class_entry *blphp_ce_BLContextHints;
+zend_class_entry *blphp_ce_BLCoverageSetRange;
 zend_class_entry *blphp_ce_BLEllipse;
 zend_class_entry *blphp_ce_BLFileInfo;
 zend_class_entry *blphp_ce_BLFontCoverageInfo;
@@ -75,12 +74,13 @@ zend_class_entry *blphp_ce_BLImageInfo;
 zend_class_entry *blphp_ce_BLLine;
 zend_class_entry *blphp_ce_BLLinearGradientValues;
 zend_class_entry *blphp_ce_BLMatrix2D;
+zend_class_entry *blphp_ce_BLPathPosition;
+zend_class_entry *blphp_ce_BLPathRegion;
 zend_class_entry *blphp_ce_BLPixelConverterOptions;
 zend_class_entry *blphp_ce_BLPoint;
 zend_class_entry *blphp_ce_BLPointI;
 zend_class_entry *blphp_ce_BLRadialGradientValues;
 zend_class_entry *blphp_ce_BLRandom;
-zend_class_entry *blphp_ce_BLRange;
 zend_class_entry *blphp_ce_BLRect;
 zend_class_entry *blphp_ce_BLRectI;
 zend_class_entry *blphp_ce_BLRgba;
@@ -92,6 +92,7 @@ zend_class_entry *blphp_ce_BLRuntimeResourceInfo;
 zend_class_entry *blphp_ce_BLRuntimeSystemInfo;
 zend_class_entry *blphp_ce_BLSize;
 zend_class_entry *blphp_ce_BLSizeI;
+zend_class_entry *blphp_ce_BLStringView;
 zend_class_entry *blphp_ce_BLTextMetrics;
 zend_class_entry *blphp_ce_BLTriangle;
 
@@ -119,20 +120,6 @@ static BLResult blphp_weak_BLBitArrayCore(void *self, const void *other)
 
 const blphp_core_kind blphp_kind_BLBitArrayCore = {"BLBitArrayCore", sizeof(BLBitArrayCore), &blphp_ce_BLBitArrayCore, blphp_destroy_BLBitArrayCore, blphp_weak_BLBitArrayCore, true};
 
-const blphp_core_kind blphp_kind_BLBitSetBuilderCore = {"BLBitSetBuilderCore", sizeof(BLBitSetBuilderCore), &blphp_ce_BLBitSetBuilderCore, NULL, NULL, false};
-
-static BLResult blphp_destroy_BLBitSetCore(void *self)
-{
-	return bl_bit_set_destroy((BLBitSetCore *) self);
-}
-
-static BLResult blphp_weak_BLBitSetCore(void *self, const void *other)
-{
-	return bl_bit_set_init_weak((BLBitSetCore *) self, (const BLBitSetCore *) other);
-}
-
-const blphp_core_kind blphp_kind_BLBitSetCore = {"BLBitSetCore", sizeof(BLBitSetCore), &blphp_ce_BLBitSetCore, blphp_destroy_BLBitSetCore, blphp_weak_BLBitSetCore, true};
-
 static BLResult blphp_destroy_BLContextCore(void *self)
 {
 	return bl_context_destroy((BLContextCore *) self);
@@ -144,6 +131,20 @@ static BLResult blphp_weak_BLContextCore(void *self, const void *other)
 }
 
 const blphp_core_kind blphp_kind_BLContextCore = {"BLContextCore", sizeof(BLContextCore), &blphp_ce_BLContextCore, blphp_destroy_BLContextCore, blphp_weak_BLContextCore, true};
+
+static BLResult blphp_destroy_BLCoverageSetCore(void *self)
+{
+	return bl_coverage_set_destroy((BLCoverageSetCore *) self);
+}
+
+static BLResult blphp_weak_BLCoverageSetCore(void *self, const void *other)
+{
+	return bl_coverage_set_init_weak((BLCoverageSetCore *) self, (const BLCoverageSetCore *) other);
+}
+
+const blphp_core_kind blphp_kind_BLCoverageSetCore = {"BLCoverageSetCore", sizeof(BLCoverageSetCore), &blphp_ce_BLCoverageSetCore, blphp_destroy_BLCoverageSetCore, blphp_weak_BLCoverageSetCore, true};
+
+const blphp_core_kind blphp_kind_BLDirectoryIteratorCore = {"BLDirectoryIteratorCore", sizeof(BLDirectoryIteratorCore), &blphp_ce_BLDirectoryIteratorCore, NULL, NULL, false};
 
 const blphp_core_kind blphp_kind_BLFileCore = {"BLFileCore", sizeof(BLFileCore), &blphp_ce_BLFileCore, NULL, NULL, false};
 
@@ -224,7 +225,12 @@ static BLResult blphp_destroy_BLGlyphBufferCore(void *self)
 	return bl_glyph_buffer_destroy((BLGlyphBufferCore *) self);
 }
 
-const blphp_core_kind blphp_kind_BLGlyphBufferCore = {"BLGlyphBufferCore", sizeof(BLGlyphBufferCore), &blphp_ce_BLGlyphBufferCore, blphp_destroy_BLGlyphBufferCore, NULL, false};
+static BLResult blphp_weak_BLGlyphBufferCore(void *self, const void *other)
+{
+	return bl_glyph_buffer_init_weak((BLGlyphBufferCore *) self, (const BLGlyphBufferCore *) other);
+}
+
+const blphp_core_kind blphp_kind_BLGlyphBufferCore = {"BLGlyphBufferCore", sizeof(BLGlyphBufferCore), &blphp_ce_BLGlyphBufferCore, blphp_destroy_BLGlyphBufferCore, blphp_weak_BLGlyphBufferCore, true};
 
 static BLResult blphp_destroy_BLGradientCore(void *self)
 {
@@ -286,12 +292,17 @@ static BLResult blphp_weak_BLImageEncoderCore(void *self, const void *other)
 
 const blphp_core_kind blphp_kind_BLImageEncoderCore = {"BLImageEncoderCore", sizeof(BLImageEncoderCore), &blphp_ce_BLImageEncoderCore, blphp_destroy_BLImageEncoderCore, blphp_weak_BLImageEncoderCore, true};
 
+static BLResult blphp_destroy_BLObjectCore(void *self)
+{
+	return bl_object_destroy((BLObjectCore *) self);
+}
+
 static BLResult blphp_weak_BLObjectCore(void *self, const void *other)
 {
 	return bl_object_init_weak((BLObjectCore *) self, (const BLObjectCore *) other);
 }
 
-const blphp_core_kind blphp_kind_BLObjectCore = {"BLObjectCore", sizeof(BLObjectCore), &blphp_ce_BLObjectCore, NULL, blphp_weak_BLObjectCore, true};
+const blphp_core_kind blphp_kind_BLObjectCore = {"BLObjectCore", sizeof(BLObjectCore), &blphp_ce_BLObjectCore, blphp_destroy_BLObjectCore, blphp_weak_BLObjectCore, true};
 
 static BLResult blphp_destroy_BLPathCore(void *self)
 {
@@ -353,7 +364,7 @@ static BLResult blphp_weak_BLStrokeOptionsCore(void *self, const void *other)
 	return bl_stroke_options_init_weak((BLStrokeOptionsCore *) self, (const BLStrokeOptionsCore *) other);
 }
 
-const blphp_core_kind blphp_kind_BLStrokeOptionsCore = {"BLStrokeOptionsCore", sizeof(BLStrokeOptionsCore), &blphp_ce_BLStrokeOptionsCore, blphp_destroy_BLStrokeOptionsCore, blphp_weak_BLStrokeOptionsCore, false};
+const blphp_core_kind blphp_kind_BLStrokeOptionsCore = {"BLStrokeOptionsCore", sizeof(BLStrokeOptionsCore), &blphp_ce_BLStrokeOptionsCore, blphp_destroy_BLStrokeOptionsCore, blphp_weak_BLStrokeOptionsCore, true};
 
 static BLResult blphp_destroy_BLVarCore(void *self)
 {
@@ -367,16 +378,14 @@ static BLResult blphp_weak_BLVarCore(void *self, const void *other)
 
 const blphp_core_kind blphp_kind_BLVarCore = {"BLVarCore", sizeof(BLVarCore), &blphp_ce_BLVarCore, blphp_destroy_BLVarCore, blphp_weak_BLVarCore, true};
 
-#define BLPHP_BIT_SET_BUILDER_SHIFT 9  /* log2(512): BLBitSetBuilder's area size in bits */
-_Static_assert(BLPHP_CORE_MAX >= sizeof(BLBitSetBuilderCore) + (1u << BLPHP_BIT_SET_BUILDER_SHIFT) / 8, "BLBitSetBuilderCore's area words do not fit blphp_core_obj");
-_Static_assert(BLPHP_CORE_MAX >= sizeof(BLArrayCore) && BLPHP_CORE_MAX >= sizeof(BLBitArrayCore) && BLPHP_CORE_MAX >= sizeof(BLBitSetBuilderCore) && BLPHP_CORE_MAX >= sizeof(BLBitSetCore) && BLPHP_CORE_MAX >= sizeof(BLContextCore) && BLPHP_CORE_MAX >= sizeof(BLFileCore) && BLPHP_CORE_MAX >= sizeof(BLFontCore) && BLPHP_CORE_MAX >= sizeof(BLFontDataCore) && BLPHP_CORE_MAX >= sizeof(BLFontFaceCore) && BLPHP_CORE_MAX >= sizeof(BLFontFeatureSettingsCore) && BLPHP_CORE_MAX >= sizeof(BLFontManagerCore) && BLPHP_CORE_MAX >= sizeof(BLFontVariationSettingsCore) && BLPHP_CORE_MAX >= sizeof(BLGlyphBufferCore) && BLPHP_CORE_MAX >= sizeof(BLGradientCore) && BLPHP_CORE_MAX >= sizeof(BLImageCodecCore) && BLPHP_CORE_MAX >= sizeof(BLImageCore) && BLPHP_CORE_MAX >= sizeof(BLImageDecoderCore) && BLPHP_CORE_MAX >= sizeof(BLImageEncoderCore) && BLPHP_CORE_MAX >= sizeof(BLObjectCore) && BLPHP_CORE_MAX >= sizeof(BLPathCore) && BLPHP_CORE_MAX >= sizeof(BLPatternCore) && BLPHP_CORE_MAX >= sizeof(BLPixelConverterCore) && BLPHP_CORE_MAX >= sizeof(BLRuntimeScopeCore) && BLPHP_CORE_MAX >= sizeof(BLStringCore) && BLPHP_CORE_MAX >= sizeof(BLStrokeOptionsCore) && BLPHP_CORE_MAX >= sizeof(BLVarCore), "a core does not fit blphp_core_obj");
+_Static_assert(BLPHP_CORE_MAX >= sizeof(BLArrayCore) && BLPHP_CORE_MAX >= sizeof(BLBitArrayCore) && BLPHP_CORE_MAX >= sizeof(BLContextCore) && BLPHP_CORE_MAX >= sizeof(BLCoverageSetCore) && BLPHP_CORE_MAX >= sizeof(BLDirectoryIteratorCore) && BLPHP_CORE_MAX >= sizeof(BLFileCore) && BLPHP_CORE_MAX >= sizeof(BLFontCore) && BLPHP_CORE_MAX >= sizeof(BLFontDataCore) && BLPHP_CORE_MAX >= sizeof(BLFontFaceCore) && BLPHP_CORE_MAX >= sizeof(BLFontFeatureSettingsCore) && BLPHP_CORE_MAX >= sizeof(BLFontManagerCore) && BLPHP_CORE_MAX >= sizeof(BLFontVariationSettingsCore) && BLPHP_CORE_MAX >= sizeof(BLGlyphBufferCore) && BLPHP_CORE_MAX >= sizeof(BLGradientCore) && BLPHP_CORE_MAX >= sizeof(BLImageCodecCore) && BLPHP_CORE_MAX >= sizeof(BLImageCore) && BLPHP_CORE_MAX >= sizeof(BLImageDecoderCore) && BLPHP_CORE_MAX >= sizeof(BLImageEncoderCore) && BLPHP_CORE_MAX >= sizeof(BLObjectCore) && BLPHP_CORE_MAX >= sizeof(BLPathCore) && BLPHP_CORE_MAX >= sizeof(BLPatternCore) && BLPHP_CORE_MAX >= sizeof(BLPixelConverterCore) && BLPHP_CORE_MAX >= sizeof(BLRuntimeScopeCore) && BLPHP_CORE_MAX >= sizeof(BLStringCore) && BLPHP_CORE_MAX >= sizeof(BLStrokeOptionsCore) && BLPHP_CORE_MAX >= sizeof(BLVarCore), "a core does not fit blphp_core_obj");
 
 static const blphp_core_kind *blphp_core_kinds[] = {
 	&blphp_kind_BLArrayCore,
 	&blphp_kind_BLBitArrayCore,
-	&blphp_kind_BLBitSetBuilderCore,
-	&blphp_kind_BLBitSetCore,
 	&blphp_kind_BLContextCore,
+	&blphp_kind_BLCoverageSetCore,
+	&blphp_kind_BLDirectoryIteratorCore,
 	&blphp_kind_BLFileCore,
 	&blphp_kind_BLFontCore,
 	&blphp_kind_BLFontDataCore,
@@ -430,20 +439,9 @@ static zend_object *blphp_core_create(zend_class_entry *ce)
 	ZVAL_UNDEF(&o->keep);
 	memset(&o->keep_fcc, 0, sizeof(o->keep_fcc));
 	memset(o->core, 0, sizeof(o->core));
-	/* BLBitSetBuilderCore has no init function: C++'s BLBitSetBuilder (BLBitSetBuilderT<512>)
-	   constructs it, and so does `new` here. Its 512 bits of area words follow the 8-byte
-	   header inside core[] (bitset.h: area_words()), which the static assert below sizes. */
-	if (o->kind == &blphp_kind_BLBitSetBuilderCore) {
-		BLBitSetBuilderCore *builder = (BLBitSetBuilderCore *) o->core;
-		builder->_area_shift = BLPHP_BIT_SET_BUILDER_SHIFT;
-		builder->_area_index = 0xFFFFFFFFu;  /* kInvalidAreaIndex: no area yet */
-		o->initialized = true;
-	}
 	zend_object_std_init(&o->std, ce);
 	object_properties_init(&o->std, ce);
-	/* BLStrokeOptionsCore exposes its fields as properties (src/stroke_options.c). */
-	o->std.handlers = o->kind == &blphp_kind_BLStrokeOptionsCore ? &blphp_stroke_handlers
-		: o->kind->init_weak == NULL ? &blphp_uncloneable_handlers : &blphp_core_handlers;
+	o->std.handlers = o->kind->init_weak == NULL ? &blphp_uncloneable_handlers : &blphp_core_handlers;
 	return &o->std;
 }
 
@@ -496,17 +494,16 @@ void blphp_classes_minit(int module_number)
 	blphp_core_handlers.get_gc = blphp_core_gc;
 	memcpy(&blphp_uncloneable_handlers, &blphp_core_handlers, sizeof(zend_object_handlers));
 	blphp_uncloneable_handlers.clone_obj = NULL;
-	blphp_stroke_handlers_init(&blphp_core_handlers);
 	blphp_ce_BLArrayCore = register_class_BLArrayCore();
 	blphp_ce_BLArrayCore->create_object = blphp_core_create;
 	blphp_ce_BLBitArrayCore = register_class_BLBitArrayCore();
 	blphp_ce_BLBitArrayCore->create_object = blphp_core_create;
-	blphp_ce_BLBitSetBuilderCore = register_class_BLBitSetBuilderCore();
-	blphp_ce_BLBitSetBuilderCore->create_object = blphp_core_create;
-	blphp_ce_BLBitSetCore = register_class_BLBitSetCore();
-	blphp_ce_BLBitSetCore->create_object = blphp_core_create;
 	blphp_ce_BLContextCore = register_class_BLContextCore();
 	blphp_ce_BLContextCore->create_object = blphp_core_create;
+	blphp_ce_BLCoverageSetCore = register_class_BLCoverageSetCore();
+	blphp_ce_BLCoverageSetCore->create_object = blphp_core_create;
+	blphp_ce_BLDirectoryIteratorCore = register_class_BLDirectoryIteratorCore();
+	blphp_ce_BLDirectoryIteratorCore->create_object = blphp_core_create;
 	blphp_ce_BLFileCore = register_class_BLFileCore();
 	blphp_ce_BLFileCore->create_object = blphp_core_create;
 	blphp_ce_BLFontCore = register_class_BLFontCore();
@@ -551,8 +548,6 @@ void blphp_classes_minit(int module_number)
 	blphp_ce_BLVarCore->create_object = blphp_core_create;
 	blphp_ce_BLApproximationOptions = register_class_BLApproximationOptions();
 	blphp_ce_BLArc = register_class_BLArc();
-	blphp_ce_BLBitSetData = register_class_BLBitSetData();
-	blphp_ce_BLBitSetSegment = register_class_BLBitSetSegment();
 	blphp_ce_BLBox = register_class_BLBox();
 	blphp_ce_BLBoxI = register_class_BLBoxI();
 	blphp_ce_BLCircle = register_class_BLCircle();
@@ -560,6 +555,7 @@ void blphp_classes_minit(int module_number)
 	blphp_ce_BLContextCookie = register_class_BLContextCookie();
 	blphp_ce_BLContextCreateInfo = register_class_BLContextCreateInfo();
 	blphp_ce_BLContextHints = register_class_BLContextHints();
+	blphp_ce_BLCoverageSetRange = register_class_BLCoverageSetRange();
 	blphp_ce_BLEllipse = register_class_BLEllipse();
 	blphp_ce_BLFileInfo = register_class_BLFileInfo();
 	blphp_ce_BLFontCoverageInfo = register_class_BLFontCoverageInfo();
@@ -586,12 +582,13 @@ void blphp_classes_minit(int module_number)
 	blphp_ce_BLLine = register_class_BLLine();
 	blphp_ce_BLLinearGradientValues = register_class_BLLinearGradientValues();
 	blphp_ce_BLMatrix2D = register_class_BLMatrix2D();
+	blphp_ce_BLPathPosition = register_class_BLPathPosition();
+	blphp_ce_BLPathRegion = register_class_BLPathRegion();
 	blphp_ce_BLPixelConverterOptions = register_class_BLPixelConverterOptions();
 	blphp_ce_BLPoint = register_class_BLPoint();
 	blphp_ce_BLPointI = register_class_BLPointI();
 	blphp_ce_BLRadialGradientValues = register_class_BLRadialGradientValues();
 	blphp_ce_BLRandom = register_class_BLRandom();
-	blphp_ce_BLRange = register_class_BLRange();
 	blphp_ce_BLRect = register_class_BLRect();
 	blphp_ce_BLRectI = register_class_BLRectI();
 	blphp_ce_BLRgba = register_class_BLRgba();
@@ -603,6 +600,7 @@ void blphp_classes_minit(int module_number)
 	blphp_ce_BLRuntimeSystemInfo = register_class_BLRuntimeSystemInfo();
 	blphp_ce_BLSize = register_class_BLSize();
 	blphp_ce_BLSizeI = register_class_BLSizeI();
+	blphp_ce_BLStringView = register_class_BLStringView();
 	blphp_ce_BLTextMetrics = register_class_BLTextMetrics();
 	blphp_ce_BLTriangle = register_class_BLTriangle();
 	register_blend2d_constants_symbols(module_number);

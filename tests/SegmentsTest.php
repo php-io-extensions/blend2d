@@ -34,7 +34,7 @@ function bl_test_segments(string $kinds, array $numbers): array
 function bl_test_stored(BLPathCore $path): array
 {
     return [
-        bin2hex(bl_path_get_command_data($path)),
+        bin2hex(bl_path_get_control_data_rev($path)),
         array_map(fn (BLPoint $v): array => [is_nan($v->x) ? 'nan' : $v->x, is_nan($v->y) ? 'nan' : $v->y], bl_path_get_vertex_data($path)),
     ];
 }
@@ -59,12 +59,12 @@ it('builds what the path calls build, for every kind of segment', function (): v
 
 it('appends after what the path holds, and forgets what was worked out about it', function (): void {
     $path = bl_test_path([[0, 0], [1, 1]]);
-    bl_path_get_bounding_box($path, $before);
+    bl_path_get_vertex_bounding_box($path, $before);
     [$kinds, $segments, $numbers, $count, $hold] = bl_test_segments('L', [20, 30]);
 
     expect(blphp_path_append_segments($path, $kinds, $segments, $numbers, $count))->toBe(BL_SUCCESS)
-        ->and(bl_path_get_size($path))->toBe(3);
-    bl_path_get_bounding_box($path, $after);
+        ->and(bl_path_get_vertex_count($path))->toBe(3);
+    bl_path_get_vertex_bounding_box($path, $after);
     expect([$after->x1, $after->y1])->toBe([20.0, 30.0]);
 });
 
@@ -75,7 +75,7 @@ it('leaves a copy of the path as it was', function (): void {
     [$kinds, $segments, $numbers, $count, $hold] = bl_test_segments('L', [2, 2]);
     blphp_path_append_segments($path, $kinds, $segments, $numbers, $count);
 
-    expect(bl_path_get_size($path))->toBe(3)->and(bl_path_get_size($copy))->toBe(2);
+    expect(bl_path_get_vertex_count($path))->toBe(3)->and(bl_path_get_vertex_count($copy))->toBe(2);
 });
 
 it('grows a path past its capacity', function (): void {
@@ -88,8 +88,8 @@ it('grows a path past its capacity', function (): void {
     [$kinds, $segments, $address, $count, $hold] = bl_test_segments('M'.str_repeat('C', 5000), [0, 0, ...$numbers]);
 
     expect(blphp_path_append_segments($path, $kinds, $segments, $address, $count))->toBe(BL_SUCCESS)
-        ->and(bl_path_get_size($path))->toBe(15001);
-    bl_path_get_bounding_box($path, $box);
+        ->and(bl_path_get_vertex_count($path))->toBe(15001);
+    bl_path_get_vertex_bounding_box($path, $box);
     expect([$box->x0, $box->x1])->toBe([0.0, 5000.0]);
 });
 
@@ -97,7 +97,7 @@ it('does nothing with no segment', function (): void {
     $path = bl_test_path([[1, 1]]);
 
     expect(blphp_path_append_segments($path, 0, 0, 0, 0))->toBe(BL_SUCCESS)
-        ->and(bl_path_get_size($path))->toBe(1);
+        ->and(bl_path_get_vertex_count($path))->toBe(1);
 });
 
 it('refuses what it cannot read, and leaves the path as it was', function (string $letters, array $given, string $says): void {
@@ -105,7 +105,7 @@ it('refuses what it cannot read, and leaves the path as it was', function (strin
     [$kinds, $segments, $numbers, $count, $hold] = bl_test_segments($letters, $given);
 
     expect(fn () => blphp_path_append_segments($path, $kinds, $segments, $numbers, $count))->toThrow(ValueError::class, $says)
-        ->and(bl_path_get_size($path))->toBe(1);
+        ->and(bl_path_get_vertex_count($path))->toBe(1);
 })->with([
     'a kind that is none of the five' => ['LA', [1, 2], 'segment 1 is byte 65'],
     'too few numbers' => ['LC', [1, 2, 3, 4], 'segment 1 needs more than the 4 given'],
@@ -121,7 +121,7 @@ it('refuses a null address and a negative size', function (): void {
         ->and(fn () => blphp_path_append_segments($path, $kinds, 1, 0, 2))->toThrow(ValueError::class)
         ->and(fn () => blphp_path_append_segments($path, $kinds, -1, $numbers, 2))->toThrow(ValueError::class)
         ->and(fn () => blphp_path_append_segments($path, $kinds, 1, $numbers, -2))->toThrow(ValueError::class)
-        ->and(bl_path_get_size($path))->toBe(1);
+        ->and(bl_path_get_vertex_count($path))->toBe(1);
 });
 
 it('keeps a coordinate that is not finite out of a draw', function (): void {

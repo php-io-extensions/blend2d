@@ -52,7 +52,7 @@ function bl_array_insert_u8(BLArrayCore $self, int $index, int $value): int {}
 
 function bl_array_remove_index(BLArrayCore $self, int $index): int {}
 
-function bl_array_remove_range(BLArrayCore $self, int $r_start, int $r_end): int {}
+function bl_array_remove_range(BLArrayCore $self, int $start, int $end): int {}
 
 function bl_array_replace_f32(BLArrayCore $self, int $index, float $value): int {}
 
@@ -68,6 +68,10 @@ function bl_array_replace_u8(BLArrayCore $self, int $index, int $value): int {}
 
 function bl_array_reserve(BLArrayCore $self, int $n): int {}
 
+function bl_array_reserve_for_append(BLArrayCore $self, int $n): int {}
+
 function bl_array_reset(BLArrayCore $self): int {}
 
 function bl_array_shrink(BLArrayCore $self): int {}
+
+function bl_array_truncate(BLArrayCore $self, int $truncated_size): int {}

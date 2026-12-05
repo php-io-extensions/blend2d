@@ -38,8 +38,12 @@ function bl_pattern_reset_area(BLPatternCore $self): int {}
 
 function bl_pattern_reset_image(BLPatternCore $self): int {}
 
+function bl_pattern_reset_transform(BLPatternCore $self): int {}
+
 function bl_pattern_set_area(BLPatternCore $self, BLRectI $area): int {}
 
 function bl_pattern_set_extend_mode(BLPatternCore $self, int $extend_mode): int {}
 
 function bl_pattern_set_image(BLPatternCore $self, ?BLImageCore $image, ?BLRectI $area): int {}
+
+function bl_pattern_set_transform(BLPatternCore $self, BLMatrix2D $transform): int {}

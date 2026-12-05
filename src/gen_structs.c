@@ -14,8 +14,6 @@
 
 extern const blphp_struct blphp_struct_BLApproximationOptions;
 extern const blphp_struct blphp_struct_BLArc;
-extern const blphp_struct blphp_struct_BLBitSetData;
-extern const blphp_struct blphp_struct_BLBitSetSegment;
 extern const blphp_struct blphp_struct_BLBox;
 extern const blphp_struct blphp_struct_BLBoxI;
 extern const blphp_struct blphp_struct_BLCircle;
@@ -23,6 +21,7 @@ extern const blphp_struct blphp_struct_BLConicGradientValues;
 extern const blphp_struct blphp_struct_BLContextCookie;
 extern const blphp_struct blphp_struct_BLContextCreateInfo;
 extern const blphp_struct blphp_struct_BLContextHints;
+extern const blphp_struct blphp_struct_BLCoverageSetRange;
 extern const blphp_struct blphp_struct_BLEllipse;
 extern const blphp_struct blphp_struct_BLFileInfo;
 extern const blphp_struct blphp_struct_BLFontCoverageInfo;
@@ -49,12 +48,13 @@ extern const blphp_struct blphp_struct_BLImageInfo;
 extern const blphp_struct blphp_struct_BLLine;
 extern const blphp_struct blphp_struct_BLLinearGradientValues;
 extern const blphp_struct blphp_struct_BLMatrix2D;
+extern const blphp_struct blphp_struct_BLPathPosition;
+extern const blphp_struct blphp_struct_BLPathRegion;
 extern const blphp_struct blphp_struct_BLPixelConverterOptions;
 extern const blphp_struct blphp_struct_BLPoint;
 extern const blphp_struct blphp_struct_BLPointI;
 extern const blphp_struct blphp_struct_BLRadialGradientValues;
 extern const blphp_struct blphp_struct_BLRandom;
-extern const blphp_struct blphp_struct_BLRange;
 extern const blphp_struct blphp_struct_BLRect;
 extern const blphp_struct blphp_struct_BLRectI;
 extern const blphp_struct blphp_struct_BLRgba;
@@ -66,16 +66,17 @@ extern const blphp_struct blphp_struct_BLRuntimeResourceInfo;
 extern const blphp_struct blphp_struct_BLRuntimeSystemInfo;
 extern const blphp_struct blphp_struct_BLSize;
 extern const blphp_struct blphp_struct_BLSizeI;
+extern const blphp_struct blphp_struct_BLStringView;
 extern const blphp_struct blphp_struct_BLTextMetrics;
 extern const blphp_struct blphp_struct_BLTriangle;
 
 static const blphp_field blphp_fields_BLApproximationOptions[] = {
 	{"flatten_mode", offsetof(BLApproximationOptions, flatten_mode), BLPHP_F_U8, 0, 0, NULL},
 	{"offset_mode", offsetof(BLApproximationOptions, offset_mode), BLPHP_F_U8, 0, 0, NULL},
-	{"reserved_flags", offsetof(BLApproximationOptions, reserved_flags), BLPHP_F_ARRAY, BLPHP_F_U8, 6, NULL},
-	{"flatten_tolerance", offsetof(BLApproximationOptions, flatten_tolerance), BLPHP_F_DOUBLE, 0, 0, NULL},
-	{"simplify_tolerance", offsetof(BLApproximationOptions, simplify_tolerance), BLPHP_F_DOUBLE, 0, 0, NULL},
-	{"offset_parameter", offsetof(BLApproximationOptions, offset_parameter), BLPHP_F_DOUBLE, 0, 0, NULL},
+	{"reserved_flags", offsetof(BLApproximationOptions, reserved_flags), BLPHP_F_ARRAY, BLPHP_F_U8, 2, NULL},
+	{"flatten_tolerance", offsetof(BLApproximationOptions, flatten_tolerance), BLPHP_F_FLOAT, 0, 0, NULL},
+	{"simplify_tolerance", offsetof(BLApproximationOptions, simplify_tolerance), BLPHP_F_FLOAT, 0, 0, NULL},
+	{"offset_parameter", offsetof(BLApproximationOptions, offset_parameter), BLPHP_F_FLOAT, 0, 0, NULL},
 	{NULL, 0, BLPHP_F_END, 0, 0, NULL},
 };
 const blphp_struct blphp_struct_BLApproximationOptions = {"BLApproximationOptions", sizeof(BLApproximationOptions), &blphp_ce_BLApproximationOptions, blphp_fields_BLApproximationOptions};
@@ -99,31 +100,6 @@ const blphp_struct blphp_struct_BLArc = {"BLArc", sizeof(BLArc), &blphp_ce_BLArc
 ZEND_METHOD(BLArc, __construct)
 {
 	blphp_struct_construct(&blphp_struct_BLArc, Z_OBJ_P(ZEND_THIS), execute_data);
-}
-
-static const blphp_field blphp_fields_BLBitSetData[] = {
-	{"segment_data", offsetof(BLBitSetData, segment_data), BLPHP_F_ADDR, 0, 0, NULL},
-	{"segment_count", offsetof(BLBitSetData, segment_count), BLPHP_F_U32, 0, 0, NULL},
-	{"sso_segments", offsetof(BLBitSetData, sso_segments), BLPHP_F_STRUCTS, 0, 3, &blphp_struct_BLBitSetSegment},
-	{NULL, 0, BLPHP_F_END, 0, 0, NULL},
-};
-const blphp_struct blphp_struct_BLBitSetData = {"BLBitSetData", sizeof(BLBitSetData), &blphp_ce_BLBitSetData, blphp_fields_BLBitSetData};
-
-ZEND_METHOD(BLBitSetData, __construct)
-{
-	blphp_struct_construct(&blphp_struct_BLBitSetData, Z_OBJ_P(ZEND_THIS), execute_data);
-}
-
-static const blphp_field blphp_fields_BLBitSetSegment[] = {
-	{"_start_word", offsetof(BLBitSetSegment, _start_word), BLPHP_F_U32, 0, 0, NULL},
-	{"_data", offsetof(BLBitSetSegment, _data), BLPHP_F_ARRAY, BLPHP_F_U32, 4, NULL},
-	{NULL, 0, BLPHP_F_END, 0, 0, NULL},
-};
-const blphp_struct blphp_struct_BLBitSetSegment = {"BLBitSetSegment", sizeof(BLBitSetSegment), &blphp_ce_BLBitSetSegment, blphp_fields_BLBitSetSegment};
-
-ZEND_METHOD(BLBitSetSegment, __construct)
-{
-	blphp_struct_construct(&blphp_struct_BLBitSetSegment, Z_OBJ_P(ZEND_THIS), execute_data);
 }
 
 static const blphp_field blphp_fields_BLBox[] = {
@@ -220,6 +196,18 @@ ZEND_METHOD(BLContextHints, __construct)
 	blphp_struct_construct(&blphp_struct_BLContextHints, Z_OBJ_P(ZEND_THIS), execute_data);
 }
 
+static const blphp_field blphp_fields_BLCoverageSetRange[] = {
+	{"start", offsetof(BLCoverageSetRange, start), BLPHP_F_U32, 0, 0, NULL},
+	{"end", offsetof(BLCoverageSetRange, end), BLPHP_F_U32, 0, 0, NULL},
+	{NULL, 0, BLPHP_F_END, 0, 0, NULL},
+};
+const blphp_struct blphp_struct_BLCoverageSetRange = {"BLCoverageSetRange", sizeof(BLCoverageSetRange), &blphp_ce_BLCoverageSetRange, blphp_fields_BLCoverageSetRange};
+
+ZEND_METHOD(BLCoverageSetRange, __construct)
+{
+	blphp_struct_construct(&blphp_struct_BLCoverageSetRange, Z_OBJ_P(ZEND_THIS), execute_data);
+}
+
 static const blphp_field blphp_fields_BLEllipse[] = {
 	{"cx", offsetof(BLEllipse, cx), BLPHP_F_DOUBLE, 0, 0, NULL},
 	{"cy", offsetof(BLEllipse, cy), BLPHP_F_DOUBLE, 0, 0, NULL},
@@ -237,10 +225,11 @@ ZEND_METHOD(BLEllipse, __construct)
 static const blphp_field blphp_fields_BLFileInfo[] = {
 	{"size", offsetof(BLFileInfo, size), BLPHP_F_U64, 0, 0, NULL},
 	{"modified_time", offsetof(BLFileInfo, modified_time), BLPHP_F_I64, 0, 0, NULL},
+	{"permissions", offsetof(BLFileInfo, permissions), BLPHP_F_U32, 0, 0, NULL},
 	{"flags", offsetof(BLFileInfo, flags), BLPHP_F_U32, 0, 0, NULL},
 	{"uid", offsetof(BLFileInfo, uid), BLPHP_F_U32, 0, 0, NULL},
 	{"gid", offsetof(BLFileInfo, gid), BLPHP_F_U32, 0, 0, NULL},
-	{"reserved", offsetof(BLFileInfo, reserved), BLPHP_F_ARRAY, BLPHP_F_U32, 5, NULL},
+	{"reserved", offsetof(BLFileInfo, reserved), BLPHP_F_ARRAY, BLPHP_F_U32, 4, NULL},
 	{NULL, 0, BLPHP_F_END, 0, 0, NULL},
 };
 const blphp_struct blphp_struct_BLFileInfo = {"BLFileInfo", sizeof(BLFileInfo), &blphp_ce_BLFileInfo, blphp_fields_BLFileInfo};
@@ -325,7 +314,7 @@ ZEND_METHOD(BLFontFeatureItem, __construct)
 static const blphp_field blphp_fields_BLFontFeatureSettingsView[] = {
 	{"data", offsetof(BLFontFeatureSettingsView, data), BLPHP_F_ADDR, 0, 0, NULL},
 	{"size", offsetof(BLFontFeatureSettingsView, size), BLPHP_F_SIZE, 0, 0, NULL},
-	{"sso_data", offsetof(BLFontFeatureSettingsView, sso_data), BLPHP_F_STRUCTS, 0, 36, &blphp_struct_BLFontFeatureItem},
+	{"_decomposed_sso_data", offsetof(BLFontFeatureSettingsView, _decomposed_sso_data), BLPHP_F_STRUCTS, 0, 80, &blphp_struct_BLFontFeatureItem},
 	{NULL, 0, BLPHP_F_END, 0, 0, NULL},
 };
 const blphp_struct blphp_struct_BLFontFeatureSettingsView = {"BLFontFeatureSettingsView", sizeof(BLFontFeatureSettingsView), &blphp_ce_BLFontFeatureSettingsView, blphp_fields_BLFontFeatureSettingsView};
@@ -426,7 +415,7 @@ ZEND_METHOD(BLFontVariationItem, __construct)
 static const blphp_field blphp_fields_BLFontVariationSettingsView[] = {
 	{"data", offsetof(BLFontVariationSettingsView, data), BLPHP_F_ADDR, 0, 0, NULL},
 	{"size", offsetof(BLFontVariationSettingsView, size), BLPHP_F_SIZE, 0, 0, NULL},
-	{"sso_data", offsetof(BLFontVariationSettingsView, sso_data), BLPHP_F_STRUCTS, 0, 3, &blphp_struct_BLFontVariationItem},
+	{"_decomposed_sso_data", offsetof(BLFontVariationSettingsView, _decomposed_sso_data), BLPHP_F_STRUCTS, 0, 6, &blphp_struct_BLFontVariationItem},
 	{NULL, 0, BLPHP_F_END, 0, 0, NULL},
 };
 const blphp_struct blphp_struct_BLFontVariationSettingsView = {"BLFontVariationSettingsView", sizeof(BLFontVariationSettingsView), &blphp_ce_BLFontVariationSettingsView, blphp_fields_BLFontVariationSettingsView};
@@ -614,6 +603,30 @@ ZEND_METHOD(BLMatrix2D, __construct)
 	blphp_struct_construct(&blphp_struct_BLMatrix2D, Z_OBJ_P(ZEND_THIS), execute_data);
 }
 
+static const blphp_field blphp_fields_BLPathPosition[] = {
+	{"vertex_offset", offsetof(BLPathPosition, vertex_offset), BLPHP_F_SIZE, 0, 0, NULL},
+	{"control_offset", offsetof(BLPathPosition, control_offset), BLPHP_F_SIZE, 0, 0, NULL},
+	{NULL, 0, BLPHP_F_END, 0, 0, NULL},
+};
+const blphp_struct blphp_struct_BLPathPosition = {"BLPathPosition", sizeof(BLPathPosition), &blphp_ce_BLPathPosition, blphp_fields_BLPathPosition};
+
+ZEND_METHOD(BLPathPosition, __construct)
+{
+	blphp_struct_construct(&blphp_struct_BLPathPosition, Z_OBJ_P(ZEND_THIS), execute_data);
+}
+
+static const blphp_field blphp_fields_BLPathRegion[] = {
+	{"start", offsetof(BLPathRegion, start), BLPHP_F_STRUCT, 0, 0, &blphp_struct_BLPathPosition},
+	{"end", offsetof(BLPathRegion, end), BLPHP_F_STRUCT, 0, 0, &blphp_struct_BLPathPosition},
+	{NULL, 0, BLPHP_F_END, 0, 0, NULL},
+};
+const blphp_struct blphp_struct_BLPathRegion = {"BLPathRegion", sizeof(BLPathRegion), &blphp_ce_BLPathRegion, blphp_fields_BLPathRegion};
+
+ZEND_METHOD(BLPathRegion, __construct)
+{
+	blphp_struct_construct(&blphp_struct_BLPathRegion, Z_OBJ_P(ZEND_THIS), execute_data);
+}
+
 static const blphp_field blphp_fields_BLPixelConverterOptions[] = {
 	{"origin", offsetof(BLPixelConverterOptions, origin), BLPHP_F_STRUCT, 0, 0, &blphp_struct_BLPointI},
 	{"gap", offsetof(BLPixelConverterOptions, gap), BLPHP_F_SIZE, 0, 0, NULL},
@@ -675,18 +688,6 @@ const blphp_struct blphp_struct_BLRandom = {"BLRandom", sizeof(BLRandom), &blphp
 ZEND_METHOD(BLRandom, __construct)
 {
 	blphp_struct_construct(&blphp_struct_BLRandom, Z_OBJ_P(ZEND_THIS), execute_data);
-}
-
-static const blphp_field blphp_fields_BLRange[] = {
-	{"start", offsetof(BLRange, start), BLPHP_F_SIZE, 0, 0, NULL},
-	{"end", offsetof(BLRange, end), BLPHP_F_SIZE, 0, 0, NULL},
-	{NULL, 0, BLPHP_F_END, 0, 0, NULL},
-};
-const blphp_struct blphp_struct_BLRange = {"BLRange", sizeof(BLRange), &blphp_ce_BLRange, blphp_fields_BLRange};
-
-ZEND_METHOD(BLRange, __construct)
-{
-	blphp_struct_construct(&blphp_struct_BLRange, Z_OBJ_P(ZEND_THIS), execute_data);
 }
 
 static const blphp_field blphp_fields_BLRect[] = {
@@ -851,6 +852,18 @@ const blphp_struct blphp_struct_BLSizeI = {"BLSizeI", sizeof(BLSizeI), &blphp_ce
 ZEND_METHOD(BLSizeI, __construct)
 {
 	blphp_struct_construct(&blphp_struct_BLSizeI, Z_OBJ_P(ZEND_THIS), execute_data);
+}
+
+static const blphp_field blphp_fields_BLStringView[] = {
+	{"_data", offsetof(BLStringView, _data), BLPHP_F_ADDR, 0, 0, NULL},
+	{"_size", offsetof(BLStringView, _size), BLPHP_F_SIZE, 0, 0, NULL},
+	{NULL, 0, BLPHP_F_END, 0, 0, NULL},
+};
+const blphp_struct blphp_struct_BLStringView = {"BLStringView", sizeof(BLStringView), &blphp_ce_BLStringView, blphp_fields_BLStringView};
+
+ZEND_METHOD(BLStringView, __construct)
+{
+	blphp_struct_construct(&blphp_struct_BLStringView, Z_OBJ_P(ZEND_THIS), execute_data);
 }
 
 static const blphp_field blphp_fields_BLTextMetrics[] = {

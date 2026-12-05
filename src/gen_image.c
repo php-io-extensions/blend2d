@@ -276,6 +276,32 @@ ZEND_FUNCTION(bl_image_codec_destroy)
 	RETURN_LONG(r);
 }
 
+ZEND_FUNCTION(bl_image_codec_equals)
+{
+	zend_object *o_a;
+	void *a_a;
+	zend_object *o_b;
+	void *a_b;
+	bool r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_a, blphp_ce_BLImageCodecCore)
+		Z_PARAM_OBJ_OF_CLASS(o_b, blphp_ce_BLImageCodecCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_a = blphp_core(o_a, 1);
+	if (a_a == NULL) {
+		RETURN_THROWS();
+	}
+	a_b = blphp_core(o_b, 2);
+	if (a_b == NULL) {
+		RETURN_THROWS();
+	}
+	r = bl_image_codec_equals((const BLImageCodecCore *) a_a, (const BLImageCodecCore *) a_b);
+	RETURN_BOOL(r);
+}
+
 ZEND_FUNCTION(bl_image_codec_find_by_data)
 {
 	zend_object *o_self;
@@ -315,21 +341,18 @@ ZEND_FUNCTION(bl_image_codec_find_by_data)
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_image_codec_find_by_extension)
+ZEND_FUNCTION(bl_image_codec_find_by_extension_cstr)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_string *s_name;
-	zend_long l_size;
-	size_t c_size;
+	zend_string *s_extension;
 	zend_object *o_codecs = NULL;
 	void *a_codecs = NULL;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(4, 4)
+	ZEND_PARSE_PARAMETERS_START(3, 3)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLImageCodecCore)
-		Z_PARAM_STR(s_name)
-		Z_PARAM_LONG(l_size)
+		Z_PARAM_STR(s_extension)
 		Z_PARAM_OBJ_OF_CLASS_OR_NULL(o_codecs, blphp_ce_BLArrayCore)
 	ZEND_PARSE_PARAMETERS_END();
 
@@ -338,25 +361,100 @@ ZEND_FUNCTION(bl_image_codec_find_by_extension)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (l_size == -1) {
-		c_size = SIZE_MAX;
-	} else if (!blphp_arg_size(l_size, 3, &c_size) || !blphp_arg_bytes(s_name, 2, c_size, 1)) {
+	if (!blphp_arg_cstr(s_extension, 2)) {
 		RETURN_THROWS();
 	}
 	if (o_codecs != NULL) {
-	a_codecs = blphp_core(o_codecs, 4);
+	a_codecs = blphp_core(o_codecs, 3);
 		if (a_codecs == NULL) {
 			RETURN_THROWS();
 		}
-		if (!blphp_object_array(a_codecs, BL_OBJECT_TYPE_IMAGE_CODEC, 4)) {
+		if (!blphp_object_array(a_codecs, BL_OBJECT_TYPE_IMAGE_CODEC, 3)) {
 			RETURN_THROWS();
 		}
 	}
-	r = (zend_long) bl_image_codec_find_by_extension((BLImageCodecCore *) a_self, (const char *) ZSTR_VAL(s_name), c_size, (const BLArrayCore *) a_codecs);
+	r = (zend_long) bl_image_codec_find_by_extension_cstr((BLImageCodecCore *) a_self, (const char *) ZSTR_VAL(s_extension), (const BLArrayCore *) a_codecs);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_image_codec_find_by_name)
+ZEND_FUNCTION(bl_image_codec_find_by_extension_view)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_string *s_extension;
+	zend_long l_size;
+	size_t c_size;
+	zend_object *o_codecs = NULL;
+	void *a_codecs = NULL;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(4, 4)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLImageCodecCore)
+		Z_PARAM_STR(s_extension)
+		Z_PARAM_LONG(l_size)
+		Z_PARAM_OBJ_OF_CLASS_OR_NULL(o_codecs, blphp_ce_BLArrayCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (l_size == -1) {
+		c_size = SIZE_MAX;
+	} else if (!blphp_arg_size(l_size, 3, &c_size) || !blphp_arg_bytes(s_extension, 2, c_size, 1)) {
+		RETURN_THROWS();
+	}
+	if (o_codecs != NULL) {
+	a_codecs = blphp_core(o_codecs, 4);
+		if (a_codecs == NULL) {
+			RETURN_THROWS();
+		}
+		if (!blphp_object_array(a_codecs, BL_OBJECT_TYPE_IMAGE_CODEC, 4)) {
+			RETURN_THROWS();
+		}
+	}
+	r = (zend_long) bl_image_codec_find_by_extension_view((BLImageCodecCore *) a_self, (const char *) ZSTR_VAL(s_extension), c_size, (const BLArrayCore *) a_codecs);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_image_codec_find_by_name_cstr)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_string *s_name;
+	zend_object *o_codecs = NULL;
+	void *a_codecs = NULL;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLImageCodecCore)
+		Z_PARAM_STR(s_name)
+		Z_PARAM_OBJ_OF_CLASS_OR_NULL(o_codecs, blphp_ce_BLArrayCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_cstr(s_name, 2)) {
+		RETURN_THROWS();
+	}
+	if (o_codecs != NULL) {
+	a_codecs = blphp_core(o_codecs, 3);
+		if (a_codecs == NULL) {
+			RETURN_THROWS();
+		}
+		if (!blphp_object_array(a_codecs, BL_OBJECT_TYPE_IMAGE_CODEC, 3)) {
+			RETURN_THROWS();
+		}
+	}
+	r = (zend_long) bl_image_codec_find_by_name_cstr((BLImageCodecCore *) a_self, (const char *) ZSTR_VAL(s_name), (const BLArrayCore *) a_codecs);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_image_codec_find_by_name_view)
 {
 	zend_object *o_self;
 	void *a_self;
@@ -393,7 +491,7 @@ ZEND_FUNCTION(bl_image_codec_find_by_name)
 			RETURN_THROWS();
 		}
 	}
-	r = (zend_long) bl_image_codec_find_by_name((BLImageCodecCore *) a_self, (const char *) ZSTR_VAL(s_name), c_size, (const BLArrayCore *) a_codecs);
+	r = (zend_long) bl_image_codec_find_by_name_view((BLImageCodecCore *) a_self, (const char *) ZSTR_VAL(s_name), c_size, (const BLArrayCore *) a_codecs);
 	RETURN_LONG(r);
 }
 
@@ -414,7 +512,41 @@ ZEND_FUNCTION(bl_image_codec_init)
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_image_codec_init_by_name)
+ZEND_FUNCTION(bl_image_codec_init_by_name_cstr)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_string *s_name;
+	zend_object *o_codecs = NULL;
+	void *a_codecs = NULL;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLImageCodecCore)
+		Z_PARAM_STR(s_name)
+		Z_PARAM_OBJ_OF_CLASS_OR_NULL(o_codecs, blphp_ce_BLArrayCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	if (!blphp_arg_cstr(s_name, 2)) {
+		RETURN_THROWS();
+	}
+	if (o_codecs != NULL) {
+	a_codecs = blphp_core(o_codecs, 3);
+		if (a_codecs == NULL) {
+			RETURN_THROWS();
+		}
+		if (!blphp_object_array(a_codecs, BL_OBJECT_TYPE_IMAGE_CODEC, 3)) {
+			RETURN_THROWS();
+		}
+	}
+	a_self = blphp_core_for_init(o_self);
+	r = (zend_long) bl_image_codec_init_by_name_cstr((BLImageCodecCore *) a_self, (const char *) ZSTR_VAL(s_name), (const BLArrayCore *) a_codecs);
+	blphp_core_initialized(o_self);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_image_codec_init_by_name_view)
 {
 	zend_object *o_self;
 	void *a_self;
@@ -448,7 +580,7 @@ ZEND_FUNCTION(bl_image_codec_init_by_name)
 		}
 	}
 	a_self = blphp_core_for_init(o_self);
-	r = (zend_long) bl_image_codec_init_by_name((BLImageCodecCore *) a_self, (const char *) ZSTR_VAL(s_name), c_size, (const BLArrayCore *) a_codecs);
+	r = (zend_long) bl_image_codec_init_by_name_view((BLImageCodecCore *) a_self, (const char *) ZSTR_VAL(s_name), c_size, (const BLArrayCore *) a_codecs);
 	blphp_core_initialized(o_self);
 	RETURN_LONG(r);
 }
@@ -1121,6 +1253,9 @@ ZEND_FUNCTION(bl_image_encoder_write_frame)
 	if (a_image == NULL) {
 		RETURN_THROWS();
 	}
+	if (!blphp_array_type(a_dst, BL_OBJECT_TYPE_ARRAY_UINT8, 2)) {
+		RETURN_THROWS();
+	}
 	r = (zend_long) bl_image_encoder_write_frame((BLImageEncoderCore *) a_self, (BLArrayCore *) a_dst, (const BLImageCore *) a_image);
 	RETURN_LONG(r);
 }
@@ -1352,6 +1487,52 @@ ZEND_FUNCTION(bl_image_read_from_data)
 	RETURN_LONG(r);
 }
 
+ZEND_FUNCTION(bl_image_read_from_data_with_info)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_string *s_data;
+	zend_long l_size;
+	size_t c_size;
+	zend_object *o_codecs;
+	void *a_codecs;
+	zval *z_info_out;
+	BLImageInfo a_info_out;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(5, 5)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLImageCore)
+		Z_PARAM_STR(s_data)
+		Z_PARAM_LONG(l_size)
+		Z_PARAM_OBJ_OF_CLASS(o_codecs, blphp_ce_BLArrayCore)
+		Z_PARAM_ZVAL(z_info_out)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_size(l_size, 3, &c_size) || !blphp_arg_bytes(s_data, 2, c_size, 1)) {
+		RETURN_THROWS();
+	}
+	a_codecs = blphp_core(o_codecs, 4);
+	if (a_codecs == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_object_array(a_codecs, BL_OBJECT_TYPE_IMAGE_CODEC, 4)) {
+		RETURN_THROWS();
+	}
+	memset(&a_info_out, 0, sizeof(a_info_out));
+	if (Z_TYPE_P(Z_REFVAL_P(z_info_out)) == IS_OBJECT && Z_OBJCE_P(Z_REFVAL_P(z_info_out)) == blphp_ce_BLImageInfo
+		&& !blphp_struct_from_object(&blphp_struct_BLImageInfo, Z_OBJ_P(Z_REFVAL_P(z_info_out)), &a_info_out, 5)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_image_read_from_data_with_info((BLImageCore *) a_self, (const void *) ZSTR_VAL(s_data), c_size, (const BLArrayCore *) a_codecs, &a_info_out);
+	blphp_struct_assign_ref(&blphp_struct_BLImageInfo, &a_info_out, z_info_out);
+	RETURN_LONG(r);
+}
+
 ZEND_FUNCTION(bl_image_read_from_file)
 {
 	zend_object *o_self;
@@ -1385,6 +1566,49 @@ ZEND_FUNCTION(bl_image_read_from_file)
 		}
 	}
 	r = (zend_long) bl_image_read_from_file((BLImageCore *) a_self, (const char *) ZSTR_VAL(s_file_name), (const BLArrayCore *) a_codecs);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_image_read_from_file_with_info)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_string *s_file_name;
+	zend_object *o_codecs;
+	void *a_codecs;
+	zval *z_info_out;
+	BLImageInfo a_info_out;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(4, 4)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLImageCore)
+		Z_PARAM_PATH_STR(s_file_name)
+		Z_PARAM_OBJ_OF_CLASS(o_codecs, blphp_ce_BLArrayCore)
+		Z_PARAM_ZVAL(z_info_out)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (php_check_open_basedir(ZSTR_VAL(s_file_name))) {
+		RETURN_LONG(BL_ERROR_ACCESS_DENIED);
+	}
+	a_codecs = blphp_core(o_codecs, 3);
+	if (a_codecs == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_object_array(a_codecs, BL_OBJECT_TYPE_IMAGE_CODEC, 3)) {
+		RETURN_THROWS();
+	}
+	memset(&a_info_out, 0, sizeof(a_info_out));
+	if (Z_TYPE_P(Z_REFVAL_P(z_info_out)) == IS_OBJECT && Z_OBJCE_P(Z_REFVAL_P(z_info_out)) == blphp_ce_BLImageInfo
+		&& !blphp_struct_from_object(&blphp_struct_BLImageInfo, Z_OBJ_P(Z_REFVAL_P(z_info_out)), &a_info_out, 4)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_image_read_from_file_with_info((BLImageCore *) a_self, (const char *) ZSTR_VAL(s_file_name), (const BLArrayCore *) a_codecs, &a_info_out);
+	blphp_struct_assign_ref(&blphp_struct_BLImageInfo, &a_info_out, z_info_out);
 	RETURN_LONG(r);
 }
 
@@ -1472,6 +1696,9 @@ ZEND_FUNCTION(bl_image_write_to_data)
 	}
 	a_codec = blphp_core(o_codec, 3);
 	if (a_codec == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_array_type(a_dst, BL_OBJECT_TYPE_ARRAY_UINT8, 2)) {
 		RETURN_THROWS();
 	}
 	r = (zend_long) bl_image_write_to_data((const BLImageCore *) a_self, (BLArrayCore *) a_dst, (const BLImageCodecCore *) a_codec);

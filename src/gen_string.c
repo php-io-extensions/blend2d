@@ -13,23 +13,20 @@
 #include "classes.h"
 #include "../stubs/blend2d_string_arginfo.h"
 
-ZEND_FUNCTION(bl_string_apply_op_char)
+ZEND_FUNCTION(bl_string_append_char)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_long l_op;
-	uint32_t a_op;
 	zend_long l_c;
 	uint8_t a_c;
-	zend_long l_n;
-	size_t a_n;
+	zend_long l_count;
+	size_t a_count;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(4, 4)
+	ZEND_PARSE_PARAMETERS_START(3, 3)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
-		Z_PARAM_LONG(l_op)
 		Z_PARAM_LONG(l_c)
-		Z_PARAM_LONG(l_n)
+		Z_PARAM_LONG(l_count)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -37,35 +34,26 @@ ZEND_FUNCTION(bl_string_apply_op_char)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_op, 2, &a_op)) {
+	if (!blphp_arg_u8(l_c, 2, &a_c)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u8(l_c, 3, &a_c)) {
+	if (!blphp_arg_size(l_count, 3, &a_count)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_size(l_n, 4, &a_n)) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_string_apply_op_char((BLStringCore *) a_self, (BLModifyOp) a_op, (char) a_c, (size_t) a_n);
+	r = (zend_long) bl_string_append_char((BLStringCore *) a_self, (char) a_c, (size_t) a_count);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_string_apply_op_data)
+ZEND_FUNCTION(bl_string_append_cstr)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_long l_op;
-	uint32_t a_op;
-	zend_string *s_str;
-	zend_long l_n;
-	size_t c_n;
+	zend_string *s_cstr;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(4, 4)
+	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
-		Z_PARAM_LONG(l_op)
-		Z_PARAM_STR(s_str)
-		Z_PARAM_LONG(l_n)
+		Z_PARAM_STR(s_cstr)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -73,32 +61,26 @@ ZEND_FUNCTION(bl_string_apply_op_data)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_op, 2, &a_op)) {
+	if (!blphp_arg_cstr(s_cstr, 2)) {
 		RETURN_THROWS();
 	}
-	if (l_n == -1) {
-		c_n = SIZE_MAX;
-	} else if (!blphp_arg_size(l_n, 4, &c_n) || !blphp_arg_bytes(s_str, 3, c_n, 1)) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_string_apply_op_data((BLStringCore *) a_self, (BLModifyOp) a_op, (const char *) ZSTR_VAL(s_str), c_n);
+	r = (zend_long) bl_string_append_cstr((BLStringCore *) a_self, (const char *) ZSTR_VAL(s_cstr));
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_string_apply_op_string)
+ZEND_FUNCTION(bl_string_append_data)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_long l_op;
-	uint32_t a_op;
-	zend_object *o_other;
-	void *a_other;
+	zend_string *s_data;
+	zend_long l_data_size;
+	size_t c_data_size;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
-		Z_PARAM_LONG(l_op)
-		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLStringCore)
+		Z_PARAM_STR(s_data)
+		Z_PARAM_LONG(l_data_size)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -106,47 +88,16 @@ ZEND_FUNCTION(bl_string_apply_op_string)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_op, 2, &a_op)) {
+	if (l_data_size == -1) {
+		c_data_size = SIZE_MAX;
+	} else if (!blphp_arg_size(l_data_size, 3, &c_data_size) || !blphp_arg_bytes(s_data, 2, c_data_size, 1)) {
 		RETURN_THROWS();
 	}
-	a_other = blphp_core(o_other, 3);
-	if (a_other == NULL) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_string_apply_op_string((BLStringCore *) a_self, (BLModifyOp) a_op, (const BLStringCore *) a_other);
+	r = (zend_long) bl_string_append_data((BLStringCore *) a_self, (const char *) ZSTR_VAL(s_data), c_data_size);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_string_assign_data)
-{
-	zend_object *o_self;
-	void *a_self;
-	zend_string *s_str;
-	zend_long l_n;
-	size_t c_n;
-	zend_long r;
-
-	ZEND_PARSE_PARAMETERS_START(3, 3)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
-		Z_PARAM_STR(s_str)
-		Z_PARAM_LONG(l_n)
-	ZEND_PARSE_PARAMETERS_END();
-
-	blphp_external_drain();
-	a_self = blphp_core(o_self, 1);
-	if (a_self == NULL) {
-		RETURN_THROWS();
-	}
-	if (l_n == -1) {
-		c_n = SIZE_MAX;
-	} else if (!blphp_arg_size(l_n, 3, &c_n) || !blphp_arg_bytes(s_str, 2, c_n, 1)) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_string_assign_data((BLStringCore *) a_self, (const char *) ZSTR_VAL(s_str), c_n);
-	RETURN_LONG(r);
-}
-
-ZEND_FUNCTION(bl_string_assign_deep)
+ZEND_FUNCTION(bl_string_append_string)
 {
 	zend_object *o_self;
 	void *a_self;
@@ -168,7 +119,120 @@ ZEND_FUNCTION(bl_string_assign_deep)
 	if (a_other == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_string_assign_deep((BLStringCore *) a_self, (const BLStringCore *) a_other);
+	r = (zend_long) bl_string_append_string((BLStringCore *) a_self, (const BLStringCore *) a_other);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_string_append_uninitialized)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long l_data_size;
+	size_t a_data_size;
+	zval *z_data_out;
+	char *a_data_out = NULL;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
+		Z_PARAM_LONG(l_data_size)
+		Z_PARAM_ZVAL(z_data_out)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_size(l_data_size, 2, &a_data_size)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_string_append_uninitialized((BLStringCore *) a_self, (size_t) a_data_size, &a_data_out);
+	ZEND_TRY_ASSIGN_REF_LONG(z_data_out, (zend_long) (uintptr_t) a_data_out);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_string_assign_char)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long l_c;
+	uint8_t a_c;
+	zend_long l_count;
+	size_t a_count;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
+		Z_PARAM_LONG(l_c)
+		Z_PARAM_LONG(l_count)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_u8(l_c, 2, &a_c)) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_size(l_count, 3, &a_count)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_string_assign_char((BLStringCore *) a_self, (char) a_c, (size_t) a_count);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_string_assign_cstr)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_string *s_cstr;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
+		Z_PARAM_STR(s_cstr)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_cstr(s_cstr, 2)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_string_assign_cstr((BLStringCore *) a_self, (const char *) ZSTR_VAL(s_cstr));
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_string_assign_data)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_string *s_data;
+	zend_long l_data_size;
+	size_t c_data_size;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
+		Z_PARAM_STR(s_data)
+		Z_PARAM_LONG(l_data_size)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (l_data_size == -1) {
+		c_data_size = SIZE_MAX;
+	} else if (!blphp_arg_size(l_data_size, 3, &c_data_size) || !blphp_arg_bytes(s_data, 2, c_data_size, 1)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_string_assign_data((BLStringCore *) a_self, (const char *) ZSTR_VAL(s_data), c_data_size);
 	RETURN_LONG(r);
 }
 
@@ -198,6 +262,35 @@ ZEND_FUNCTION(bl_string_assign_move)
 		RETURN_THROWS();
 	}
 	r = (zend_long) bl_string_assign_move((BLStringCore *) a_self, (BLStringCore *) a_other);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_string_assign_uninitialized)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long l_data_size;
+	size_t a_data_size;
+	zval *z_data_out;
+	char *a_data_out = NULL;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
+		Z_PARAM_LONG(l_data_size)
+		Z_PARAM_ZVAL(z_data_out)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_size(l_data_size, 2, &a_data_size)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_string_assign_uninitialized((BLStringCore *) a_self, (size_t) a_data_size, &a_data_out);
+	ZEND_TRY_ASSIGN_REF_LONG(z_data_out, (zend_long) (uintptr_t) a_data_out);
 	RETURN_LONG(r);
 }
 
@@ -272,19 +365,16 @@ ZEND_FUNCTION(bl_string_compare)
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_string_compare_data)
+ZEND_FUNCTION(bl_string_compare_cstr)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_string *s_str;
-	zend_long l_n;
-	size_t c_n;
+	zend_string *s_cstr;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(3, 3)
+	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
-		Z_PARAM_STR(s_str)
-		Z_PARAM_LONG(l_n)
+		Z_PARAM_STR(s_cstr)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -292,12 +382,39 @@ ZEND_FUNCTION(bl_string_compare_data)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (l_n == -1) {
-		c_n = SIZE_MAX;
-	} else if (!blphp_arg_size(l_n, 3, &c_n) || !blphp_arg_bytes(s_str, 2, c_n, 1)) {
+	if (!blphp_arg_cstr(s_cstr, 2)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_string_compare_data((const BLStringCore *) a_self, (const char *) ZSTR_VAL(s_str), c_n);
+	r = (zend_long) bl_string_compare_cstr((const BLStringCore *) a_self, (const char *) ZSTR_VAL(s_cstr));
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_string_compare_data)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_string *s_data;
+	zend_long l_data_size;
+	size_t c_data_size;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
+		Z_PARAM_STR(s_data)
+		Z_PARAM_LONG(l_data_size)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (l_data_size == -1) {
+		c_data_size = SIZE_MAX;
+	} else if (!blphp_arg_size(l_data_size, 3, &c_data_size) || !blphp_arg_bytes(s_data, 2, c_data_size, 1)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_string_compare_data((const BLStringCore *) a_self, (const char *) ZSTR_VAL(s_data), c_data_size);
 	RETURN_LONG(r);
 }
 
@@ -347,19 +464,16 @@ ZEND_FUNCTION(bl_string_equals)
 	RETURN_BOOL(r);
 }
 
-ZEND_FUNCTION(bl_string_equals_data)
+ZEND_FUNCTION(bl_string_equals_cstr)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_string *s_str;
-	zend_long l_n;
-	size_t c_n;
+	zend_string *s_cstr;
 	bool r;
 
-	ZEND_PARSE_PARAMETERS_START(3, 3)
+	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
-		Z_PARAM_STR(s_str)
-		Z_PARAM_LONG(l_n)
+		Z_PARAM_STR(s_cstr)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -367,12 +481,39 @@ ZEND_FUNCTION(bl_string_equals_data)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (l_n == -1) {
-		c_n = SIZE_MAX;
-	} else if (!blphp_arg_size(l_n, 3, &c_n) || !blphp_arg_bytes(s_str, 2, c_n, 1)) {
+	if (!blphp_arg_cstr(s_cstr, 2)) {
 		RETURN_THROWS();
 	}
-	r = bl_string_equals_data((const BLStringCore *) a_self, (const char *) ZSTR_VAL(s_str), c_n);
+	r = bl_string_equals_cstr((const BLStringCore *) a_self, (const char *) ZSTR_VAL(s_cstr));
+	RETURN_BOOL(r);
+}
+
+ZEND_FUNCTION(bl_string_equals_data)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_string *s_data;
+	zend_long l_data_size;
+	size_t c_data_size;
+	bool r;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
+		Z_PARAM_STR(s_data)
+		Z_PARAM_LONG(l_data_size)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (l_data_size == -1) {
+		c_data_size = SIZE_MAX;
+	} else if (!blphp_arg_size(l_data_size, 3, &c_data_size) || !blphp_arg_bytes(s_data, 2, c_data_size, 1)) {
+		RETURN_THROWS();
+	}
+	r = bl_string_equals_data((const BLStringCore *) a_self, (const char *) ZSTR_VAL(s_data), c_data_size);
 	RETURN_BOOL(r);
 }
 
@@ -485,31 +626,91 @@ ZEND_FUNCTION(bl_string_init_weak)
 	RETURN_LONG(r);
 }
 
+ZEND_FUNCTION(bl_string_init_with_cstr)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_string *s_cstr;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
+		Z_PARAM_STR(s_cstr)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	if (!blphp_arg_cstr(s_cstr, 2)) {
+		RETURN_THROWS();
+	}
+	a_self = blphp_core_for_init(o_self);
+	r = (zend_long) bl_string_init_with_cstr((BLStringCore *) a_self, (const char *) ZSTR_VAL(s_cstr));
+	blphp_core_initialized(o_self);
+	RETURN_LONG(r);
+}
+
 ZEND_FUNCTION(bl_string_init_with_data)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_string *s_str;
-	zend_long l_size;
-	size_t c_size;
+	zend_string *s_data;
+	zend_long l_data_size;
+	size_t c_data_size;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
-		Z_PARAM_STR(s_str)
-		Z_PARAM_LONG(l_size)
+		Z_PARAM_STR(s_data)
+		Z_PARAM_LONG(l_data_size)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
-	if (l_size == -1) {
-		c_size = SIZE_MAX;
-	} else if (!blphp_arg_size(l_size, 3, &c_size) || !blphp_arg_bytes(s_str, 2, c_size, 1)) {
+	if (l_data_size == -1) {
+		c_data_size = SIZE_MAX;
+	} else if (!blphp_arg_size(l_data_size, 3, &c_data_size) || !blphp_arg_bytes(s_data, 2, c_data_size, 1)) {
 		RETURN_THROWS();
 	}
 	a_self = blphp_core_for_init(o_self);
-	r = (zend_long) bl_string_init_with_data((BLStringCore *) a_self, (const char *) ZSTR_VAL(s_str), c_size);
+	r = (zend_long) bl_string_init_with_data((BLStringCore *) a_self, (const char *) ZSTR_VAL(s_data), c_data_size);
 	blphp_core_initialized(o_self);
 	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_string_init_with_spans)
+{
+	zend_object *o_self;
+	void *a_self;
+	HashTable *h_spans;
+	zend_long l_count;
+	size_t c_count;
+	void *a_spans = NULL;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
+		Z_PARAM_ARRAY_HT(h_spans)
+		Z_PARAM_LONG(l_count)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	if (!blphp_arg_size(l_count, 3, &c_count)) {
+		goto fail;
+	}
+	if (!blphp_struct_array(&blphp_struct_BLStringView, h_spans, c_count, 2, &a_spans)) {
+		goto fail;
+	}
+	a_self = blphp_core_for_init(o_self);
+	r = (zend_long) bl_string_init_with_spans((BLStringCore *) a_self, (const BLStringView *) a_spans, c_count);
+	blphp_core_initialized(o_self);
+	if (a_spans != NULL) {
+		efree(a_spans);
+	}
+	RETURN_LONG(r);
+
+fail:
+	if (a_spans != NULL) {
+		efree(a_spans);
+	}
+	RETURN_THROWS();
 }
 
 ZEND_FUNCTION(bl_string_insert_char)
@@ -520,15 +721,15 @@ ZEND_FUNCTION(bl_string_insert_char)
 	size_t a_index;
 	zend_long l_c;
 	uint8_t a_c;
-	zend_long l_n;
-	size_t a_n;
+	zend_long l_count;
+	size_t a_count;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(4, 4)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
 		Z_PARAM_LONG(l_index)
 		Z_PARAM_LONG(l_c)
-		Z_PARAM_LONG(l_n)
+		Z_PARAM_LONG(l_count)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -542,32 +743,29 @@ ZEND_FUNCTION(bl_string_insert_char)
 	if (!blphp_arg_u8(l_c, 3, &a_c)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_size(l_n, 4, &a_n)) {
+	if (!blphp_arg_size(l_count, 4, &a_count)) {
 		RETURN_THROWS();
 	}
 	if (!blphp_insert_index(a_index, bl_string_get_size((BLStringCore *) a_self), 2)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_string_insert_char((BLStringCore *) a_self, (size_t) a_index, (char) a_c, (size_t) a_n);
+	r = (zend_long) bl_string_insert_char((BLStringCore *) a_self, (size_t) a_index, (char) a_c, (size_t) a_count);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_string_insert_data)
+ZEND_FUNCTION(bl_string_insert_cstr)
 {
 	zend_object *o_self;
 	void *a_self;
 	zend_long l_index;
 	size_t a_index;
-	zend_string *s_str;
-	zend_long l_n;
-	size_t c_n;
+	zend_string *s_cstr;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(4, 4)
+	ZEND_PARSE_PARAMETERS_START(3, 3)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
 		Z_PARAM_LONG(l_index)
-		Z_PARAM_STR(s_str)
-		Z_PARAM_LONG(l_n)
+		Z_PARAM_STR(s_cstr)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -578,15 +776,51 @@ ZEND_FUNCTION(bl_string_insert_data)
 	if (!blphp_arg_size(l_index, 2, &a_index)) {
 		RETURN_THROWS();
 	}
-	if (l_n == -1) {
-		c_n = SIZE_MAX;
-	} else if (!blphp_arg_size(l_n, 4, &c_n) || !blphp_arg_bytes(s_str, 3, c_n, 1)) {
+	if (!blphp_arg_cstr(s_cstr, 3)) {
 		RETURN_THROWS();
 	}
 	if (!blphp_insert_index(a_index, bl_string_get_size((BLStringCore *) a_self), 2)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_string_insert_data((BLStringCore *) a_self, (size_t) a_index, (const char *) ZSTR_VAL(s_str), c_n);
+	r = (zend_long) bl_string_insert_cstr((BLStringCore *) a_self, (size_t) a_index, (const char *) ZSTR_VAL(s_cstr));
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_string_insert_data)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long l_index;
+	size_t a_index;
+	zend_string *s_data;
+	zend_long l_data_size;
+	size_t c_data_size;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(4, 4)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
+		Z_PARAM_LONG(l_index)
+		Z_PARAM_STR(s_data)
+		Z_PARAM_LONG(l_data_size)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_size(l_index, 2, &a_index)) {
+		RETURN_THROWS();
+	}
+	if (l_data_size == -1) {
+		c_data_size = SIZE_MAX;
+	} else if (!blphp_arg_size(l_data_size, 4, &c_data_size) || !blphp_arg_bytes(s_data, 3, c_data_size, 1)) {
+		RETURN_THROWS();
+	}
+	if (!blphp_insert_index(a_index, bl_string_get_size((BLStringCore *) a_self), 2)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_string_insert_data((BLStringCore *) a_self, (size_t) a_index, (const char *) ZSTR_VAL(s_data), c_data_size);
 	RETURN_LONG(r);
 }
 
@@ -625,6 +859,67 @@ ZEND_FUNCTION(bl_string_insert_string)
 	RETURN_LONG(r);
 }
 
+ZEND_FUNCTION(bl_string_insert_uninitialized)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long l_index;
+	size_t a_index;
+	zend_long l_data_size;
+	size_t a_data_size;
+	zval *z_data_out;
+	char *a_data_out = NULL;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(4, 4)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
+		Z_PARAM_LONG(l_index)
+		Z_PARAM_LONG(l_data_size)
+		Z_PARAM_ZVAL(z_data_out)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_size(l_index, 2, &a_index)) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_size(l_data_size, 3, &a_data_size)) {
+		RETURN_THROWS();
+	}
+	if (!blphp_insert_index(a_index, bl_string_get_size((BLStringCore *) a_self), 2)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_string_insert_uninitialized((BLStringCore *) a_self, (size_t) a_index, (size_t) a_data_size, &a_data_out);
+	ZEND_TRY_ASSIGN_REF_LONG(z_data_out, (zend_long) (uintptr_t) a_data_out);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_string_make_mutable)
+{
+	zend_object *o_self;
+	void *a_self;
+	zval *z_data_out;
+	char *a_data_out = NULL;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
+		Z_PARAM_ZVAL(z_data_out)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_string_make_mutable((BLStringCore *) a_self, &a_data_out);
+	ZEND_TRY_ASSIGN_REF_LONG(z_data_out, (zend_long) (uintptr_t) a_data_out);
+	RETURN_LONG(r);
+}
+
 ZEND_FUNCTION(bl_string_remove_index)
 {
 	zend_object *o_self;
@@ -654,16 +949,16 @@ ZEND_FUNCTION(bl_string_remove_range)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_long l_r_start;
-	size_t a_r_start;
-	zend_long l_r_end;
-	size_t a_r_end;
+	zend_long l_start;
+	size_t a_start;
+	zend_long l_end;
+	size_t a_end;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
-		Z_PARAM_LONG(l_r_start)
-		Z_PARAM_LONG(l_r_end)
+		Z_PARAM_LONG(l_start)
+		Z_PARAM_LONG(l_end)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -671,13 +966,13 @@ ZEND_FUNCTION(bl_string_remove_range)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_size(l_r_start, 2, &a_r_start)) {
+	if (!blphp_arg_size(l_start, 2, &a_start)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_size(l_r_end, 3, &a_r_end)) {
+	if (!blphp_arg_size(l_end, 3, &a_end)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_string_remove_range((BLStringCore *) a_self, (size_t) a_r_start, (size_t) a_r_end);
+	r = (zend_long) bl_string_remove_range((BLStringCore *) a_self, (size_t) a_start, (size_t) a_end);
 	RETURN_LONG(r);
 }
 
@@ -685,13 +980,13 @@ ZEND_FUNCTION(bl_string_reserve)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_long l_n;
-	size_t a_n;
+	zend_long l_capacity;
+	size_t a_capacity;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
-		Z_PARAM_LONG(l_n)
+		Z_PARAM_LONG(l_capacity)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -699,10 +994,10 @@ ZEND_FUNCTION(bl_string_reserve)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_size(l_n, 2, &a_n)) {
+	if (!blphp_arg_size(l_capacity, 2, &a_capacity)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_string_reserve((BLStringCore *) a_self, (size_t) a_n);
+	r = (zend_long) bl_string_reserve((BLStringCore *) a_self, (size_t) a_capacity);
 	RETURN_LONG(r);
 }
 
@@ -729,15 +1024,15 @@ ZEND_FUNCTION(bl_string_resize)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_long l_n;
-	size_t a_n;
+	zend_long l_new_size;
+	size_t a_new_size;
 	zend_long l_fill;
 	uint8_t a_fill;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
-		Z_PARAM_LONG(l_n)
+		Z_PARAM_LONG(l_new_size)
 		Z_PARAM_LONG(l_fill)
 	ZEND_PARSE_PARAMETERS_END();
 
@@ -746,13 +1041,13 @@ ZEND_FUNCTION(bl_string_resize)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_size(l_n, 2, &a_n)) {
+	if (!blphp_arg_size(l_new_size, 2, &a_new_size)) {
 		RETURN_THROWS();
 	}
 	if (!blphp_arg_u8(l_fill, 3, &a_fill)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_string_resize((BLStringCore *) a_self, (size_t) a_n, (char) a_fill);
+	r = (zend_long) bl_string_resize((BLStringCore *) a_self, (size_t) a_new_size, (char) a_fill);
 	RETURN_LONG(r);
 }
 
@@ -772,6 +1067,31 @@ ZEND_FUNCTION(bl_string_shrink)
 		RETURN_THROWS();
 	}
 	r = (zend_long) bl_string_shrink((BLStringCore *) a_self);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_string_truncate)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long l_truncate_size;
+	size_t a_truncate_size;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
+		Z_PARAM_LONG(l_truncate_size)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_size(l_truncate_size, 2, &a_truncate_size)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_string_truncate((BLStringCore *) a_self, (size_t) a_truncate_size);
 	RETURN_LONG(r);
 }
 

@@ -404,6 +404,47 @@ bool blphp_object_array(const void *array, BLObjectType type, uint32_t arg_num)
 	return true;
 }
 
+bool blphp_array_type(const void *array, BLObjectType type, uint32_t arg_num)
+{
+	if (bl_var_get_type(array) != type) {
+		zend_argument_value_error(arg_num, "must be a Blend2D array of the item type this argument takes");
+		return false;
+	}
+	return true;
+}
+
+bool blphp_array_item_width(const void *array, size_t width, uint32_t arg_num)
+{
+	size_t have = bl_array_get_item_size(array);
+
+	if (have != width) {
+		zend_argument_value_error(arg_num, "must hold %zu-byte items, this array's items are %zu bytes", width, have);
+		return false;
+	}
+	return true;
+}
+
+bool blphp_font_ready(const void *font, uint32_t arg_num)
+{
+	BLFontFaceCore face;
+	BLFontFaceInfo info;
+
+	bl_font_face_init(&face);
+	if (bl_font_get_face(font, &face) != BL_SUCCESS) {
+		bl_font_face_destroy(&face);
+		zend_argument_value_error(arg_num, "must be created from a font face");
+		return false;
+	}
+	memset(&info, 0, sizeof(info));
+	bl_font_face_get_face_info(&face, &info);
+	bl_font_face_destroy(&face);
+	if (info.face_type == BL_FONT_FACE_TYPE_NONE) {
+		zend_argument_value_error(arg_num, "must be created from a font face");
+		return false;
+	}
+	return true;
+}
+
 bool blphp_distinct(zend_object *a, zend_object *b, uint32_t arg_num)
 {
 	if (a == b) {
@@ -434,10 +475,12 @@ void blphp_box_object(const BLObjectCore *object, zval *out)
 			case BL_OBJECT_TYPE_IMAGE: kind = &blphp_kind_BLImageCore; break;
 			case BL_OBJECT_TYPE_PATH: kind = &blphp_kind_BLPathCore; break;
 			case BL_OBJECT_TYPE_FONT: kind = &blphp_kind_BLFontCore; break;
+			case BL_OBJECT_TYPE_GLYPH_BUFFER: kind = &blphp_kind_BLGlyphBufferCore; break;
 			case BL_OBJECT_TYPE_FONT_FEATURE_SETTINGS: kind = &blphp_kind_BLFontFeatureSettingsCore; break;
 			case BL_OBJECT_TYPE_FONT_VARIATION_SETTINGS: kind = &blphp_kind_BLFontVariationSettingsCore; break;
 			case BL_OBJECT_TYPE_BIT_ARRAY: kind = &blphp_kind_BLBitArrayCore; break;
-			case BL_OBJECT_TYPE_BIT_SET: kind = &blphp_kind_BLBitSetCore; break;
+			case BL_OBJECT_TYPE_COVERAGE_SET: kind = &blphp_kind_BLCoverageSetCore; break;
+			case BL_OBJECT_TYPE_STROKE_OPTIONS: kind = &blphp_kind_BLStrokeOptionsCore; break;
 			case BL_OBJECT_TYPE_STRING: kind = &blphp_kind_BLStringCore; break;
 			case BL_OBJECT_TYPE_CONTEXT: kind = &blphp_kind_BLContextCore; break;
 			case BL_OBJECT_TYPE_IMAGE_CODEC: kind = &blphp_kind_BLImageCodecCore; break;
@@ -503,14 +546,9 @@ bool blphp_insert_index(size_t index, size_t size, uint32_t arg_num)
 bool blphp_path_finite(const BLPathCore *path, uint32_t arg_num)
 {
 	const BLPoint *v = bl_path_get_vertex_data(path);
-	const uint8_t *cmd = bl_path_get_command_data(path);
-	size_t n = bl_path_get_size(path);
+	size_t n = bl_path_get_vertex_count(path);
 
 	for (size_t i = 0; i < n; i++) {
-		/* Blend2D stores a close command's vertex as NaN, NaN (core/path.cpp) and never reads it. */
-		if (cmd[i] == BL_PATH_CMD_CLOSE) {
-			continue;
-		}
 		if (!isfinite(v[i].x) || !isfinite(v[i].y)) {
 			zend_argument_value_error(arg_num, "must have finite coordinates, vertex %zu is not", i);
 			return false;
@@ -609,6 +647,38 @@ bool blphp_arg_doubles(HashTable *ht, size_t count, uint32_t arg_num, double **o
 			return false;
 		}
 		items[k++] = d;
+	} ZEND_HASH_FOREACH_END();
+	*out = items;
+	return true;
+}
+
+bool blphp_arg_floats(HashTable *ht, size_t count, uint32_t arg_num, float **out)
+{
+	size_t k = 0;
+	zval *e;
+	float *items;
+
+	*out = NULL;
+	if (zend_hash_num_elements(ht) < count) {
+		zend_argument_value_error(arg_num, "must hold at least %zu floats", count);
+		return false;
+	}
+	if (count == 0) {
+		return true;
+	}
+	items = safe_emalloc(count, sizeof(float), 0);
+	ZEND_HASH_FOREACH_VAL(ht, e) {
+		double d;
+		zend_long l;
+		if (k == count) {
+			break;
+		}
+		if (!blphp_number(e, &d, &l)) {
+			zend_argument_value_error(arg_num, "element %zu must be a float", k);
+			efree(items);
+			return false;
+		}
+		items[k++] = (float) d;
 	} ZEND_HASH_FOREACH_END();
 	*out = items;
 	return true;

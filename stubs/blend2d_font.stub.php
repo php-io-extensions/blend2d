@@ -62,7 +62,7 @@ function bl_font_face_destroy(BLFontFaceCore $self): int {}
 
 function bl_font_face_equals(BLFontFaceCore $a, BLFontFaceCore $b): bool {}
 
-function bl_font_face_get_character_coverage(BLFontFaceCore $self, BLBitSetCore $out): int {}
+function bl_font_face_get_cmap_coverage(BLFontFaceCore $self, BLCoverageSetCore $out): int {}
 
 function bl_font_face_get_coverage_info(BLFontFaceCore $self, ?BLFontCoverageInfo &$out): int {}
 
@@ -182,9 +182,13 @@ function bl_font_manager_init_new(BLFontManagerCore $self): int {}
 
 function bl_font_manager_init_weak(BLFontManagerCore $self, BLFontManagerCore $other): int {}
 
-function bl_font_manager_query_face(BLFontManagerCore $self, string $name, int $name_size, ?BLFontQueryProperties $properties, BLFontFaceCore $out): int {}
+function bl_font_manager_query_face_cstr(BLFontManagerCore $self, string $name, BLFontQueryProperties $properties, BLFontFaceCore $out): int {}
 
-function bl_font_manager_query_faces_by_family_name(BLFontManagerCore $self, string $name, int $name_size, BLArrayCore $out): int {}
+function bl_font_manager_query_face_view(BLFontManagerCore $self, string $name, int $size, BLFontQueryProperties $properties, BLFontFaceCore $out): int {}
+
+function bl_font_manager_query_faces_by_family_name_cstr(BLFontManagerCore $self, string $name, BLArrayCore $out): int {}
+
+function bl_font_manager_query_faces_by_family_name_view(BLFontManagerCore $self, string $name, int $size, BLArrayCore $out): int {}
 
 function bl_font_manager_reset(BLFontManagerCore $self): int {}
 
@@ -236,9 +240,13 @@ function bl_font_variation_settings_remove_value(BLFontVariationSettingsCore $se
 
 function bl_font_variation_settings_reset(BLFontVariationSettingsCore $self): int {}
 
-function bl_font_variation_settings_set_value(BLFontVariationSettingsCore $self, int $variation_tag, float $value): int {}
+function bl_font_variation_settings_set_value(BLFontVariationSettingsCore $self, int $variation_tag, float $variation_value): int {}
 
 function bl_font_variation_settings_shrink(BLFontVariationSettingsCore $self): int {}
+
+function bl_glyph_buffer_assign_move(BLGlyphBufferCore $self, BLGlyphBufferCore $other): int {}
+
+function bl_glyph_buffer_assign_weak(BLGlyphBufferCore $self, BLGlyphBufferCore $other): int {}
 
 function bl_glyph_buffer_clear(BLGlyphBufferCore $self): int {}
 
@@ -252,8 +260,10 @@ function bl_glyph_buffer_init(BLGlyphBufferCore $self): int {}
 
 function bl_glyph_buffer_init_move(BLGlyphBufferCore $self, BLGlyphBufferCore $other): int {}
 
-function bl_glyph_buffer_reset(BLGlyphBufferCore $self): int {}
+function bl_glyph_buffer_init_weak(BLGlyphBufferCore $self, BLGlyphBufferCore $other): int {}
 
-function bl_glyph_buffer_reset_debug_sink(BLGlyphBufferCore $self): int {}
+function bl_glyph_buffer_make_mutable(BLGlyphBufferCore $self, ?int &$content_out, ?int &$info_data_out, ?int &$placement_data_out): int {}
+
+function bl_glyph_buffer_reset(BLGlyphBufferCore $self): int {}
 
 function bl_glyph_buffer_set_glyphs(BLGlyphBufferCore $self, array $glyph_data, int $size): int {}

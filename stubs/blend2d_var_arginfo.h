@@ -1,5 +1,9 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: cdae6fd0021f1555eea693064e58421685274782 */
+ * Stub hash: ff9b7f6360e995ef5047b7b077868d4d81e2ed80 */
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_object_destroy, 0, 1, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, self, IS_OBJECT, 0)
+ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_object_get_property_bool, 0, 4, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, self, IS_OBJECT, 0)
@@ -28,9 +32,11 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_bl_object_get_property_uint64 arginfo_bl_object_get_property_int32
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_object_reset, 0, 1, IS_LONG, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_object_is_external, 0, 1, _IS_BOOL, 0)
 	ZEND_ARG_TYPE_INFO(0, self, IS_OBJECT, 0)
 ZEND_END_ARG_INFO()
+
+#define arginfo_bl_object_reset arginfo_bl_object_destroy
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_object_set_property_bool, 0, 4, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, self, IS_OBJECT, 0)
@@ -104,7 +110,7 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_bl_var_assign_uint64 arginfo_bl_var_assign_int32
 
-#define arginfo_bl_var_destroy arginfo_bl_object_reset
+#define arginfo_bl_var_destroy arginfo_bl_object_destroy
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_var_equals, 0, 2, _IS_BOOL, 0)
 	ZEND_ARG_TYPE_INFO(0, a, IS_OBJECT, 0)
@@ -126,9 +132,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_var_equals_int64, 0, 2, _IS_B
 	ZEND_ARG_TYPE_INFO(0, value, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_var_equals_null, 0, 1, _IS_BOOL, 0)
-	ZEND_ARG_TYPE_INFO(0, self, IS_OBJECT, 0)
-ZEND_END_ARG_INFO()
+#define arginfo_bl_var_equals_null arginfo_bl_object_is_external
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_var_equals_rgba, 0, 2, _IS_BOOL, 0)
 	ZEND_ARG_TYPE_INFO(0, self, IS_OBJECT, 0)
@@ -147,7 +151,7 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_bl_var_equals_uint64 arginfo_bl_var_equals_int64
 
-#define arginfo_bl_var_get_type arginfo_bl_object_reset
+#define arginfo_bl_var_get_type arginfo_bl_object_destroy
 
 #define arginfo_bl_var_init_bool arginfo_bl_var_assign_bool
 
@@ -210,12 +214,14 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_bl_var_to_uint64 arginfo_bl_var_to_int32
 
+ZEND_FUNCTION(bl_object_destroy);
 ZEND_FUNCTION(bl_object_get_property_bool);
 ZEND_FUNCTION(bl_object_get_property_double);
 ZEND_FUNCTION(bl_object_get_property_int32);
 ZEND_FUNCTION(bl_object_get_property_int64);
 ZEND_FUNCTION(bl_object_get_property_uint32);
 ZEND_FUNCTION(bl_object_get_property_uint64);
+ZEND_FUNCTION(bl_object_is_external);
 ZEND_FUNCTION(bl_object_reset);
 ZEND_FUNCTION(bl_object_set_property_bool);
 ZEND_FUNCTION(bl_object_set_property_double);
@@ -270,12 +276,14 @@ ZEND_FUNCTION(bl_var_to_uint32);
 ZEND_FUNCTION(bl_var_to_uint64);
 
 static const zend_function_entry ext_functions[] = {
+	ZEND_FE(bl_object_destroy, arginfo_bl_object_destroy)
 	ZEND_FE(bl_object_get_property_bool, arginfo_bl_object_get_property_bool)
 	ZEND_FE(bl_object_get_property_double, arginfo_bl_object_get_property_double)
 	ZEND_FE(bl_object_get_property_int32, arginfo_bl_object_get_property_int32)
 	ZEND_FE(bl_object_get_property_int64, arginfo_bl_object_get_property_int64)
 	ZEND_FE(bl_object_get_property_uint32, arginfo_bl_object_get_property_uint32)
 	ZEND_FE(bl_object_get_property_uint64, arginfo_bl_object_get_property_uint64)
+	ZEND_FE(bl_object_is_external, arginfo_bl_object_is_external)
 	ZEND_FE(bl_object_reset, arginfo_bl_object_reset)
 	ZEND_FE(bl_object_set_property_bool, arginfo_bl_object_set_property_bool)
 	ZEND_FE(bl_object_set_property_double, arginfo_bl_object_set_property_double)

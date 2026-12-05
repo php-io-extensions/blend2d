@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 419972862310dec39917ac3831348961c7a59079 */
+ * Stub hash: cb59b4610e3514a9d30edd9e671f31389d124a88 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_gradient_add_stop_rgba32, 0, 3, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, self, BLGradientCore, 0)
@@ -74,7 +74,7 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_gradient_remove_stop_by_offset, 0, 3, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, self, BLGradientCore, 0)
 	ZEND_ARG_TYPE_INFO(0, offset, IS_DOUBLE, 0)
-	ZEND_ARG_TYPE_INFO(0, all, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, policy, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_gradient_remove_stops_by_index, 0, 3, IS_LONG, 0)
@@ -112,9 +112,16 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_bl_gradient_reset_stops arginfo_bl_gradient_destroy
 
+#define arginfo_bl_gradient_reset_transform arginfo_bl_gradient_destroy
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_gradient_set_extend_mode, 0, 2, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, self, BLGradientCore, 0)
 	ZEND_ARG_TYPE_INFO(0, extend_mode, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_gradient_set_transform, 0, 2, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO(0, self, BLGradientCore, 0)
+	ZEND_ARG_OBJ_INFO(0, transform, BLMatrix2D, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_gradient_set_type, 0, 2, IS_LONG, 0)
@@ -157,7 +164,9 @@ ZEND_FUNCTION(bl_gradient_replace_stop_rgba64);
 ZEND_FUNCTION(bl_gradient_reserve);
 ZEND_FUNCTION(bl_gradient_reset);
 ZEND_FUNCTION(bl_gradient_reset_stops);
+ZEND_FUNCTION(bl_gradient_reset_transform);
 ZEND_FUNCTION(bl_gradient_set_extend_mode);
+ZEND_FUNCTION(bl_gradient_set_transform);
 ZEND_FUNCTION(bl_gradient_set_type);
 ZEND_FUNCTION(bl_gradient_set_value);
 ZEND_FUNCTION(bl_gradient_shrink);
@@ -190,7 +199,9 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(bl_gradient_reserve, arginfo_bl_gradient_reserve)
 	ZEND_FE(bl_gradient_reset, arginfo_bl_gradient_reset)
 	ZEND_FE(bl_gradient_reset_stops, arginfo_bl_gradient_reset_stops)
+	ZEND_FE(bl_gradient_reset_transform, arginfo_bl_gradient_reset_transform)
 	ZEND_FE(bl_gradient_set_extend_mode, arginfo_bl_gradient_set_extend_mode)
+	ZEND_FE(bl_gradient_set_transform, arginfo_bl_gradient_set_transform)
 	ZEND_FE(bl_gradient_set_type, arginfo_bl_gradient_set_type)
 	ZEND_FE(bl_gradient_set_value, arginfo_bl_gradient_set_value)
 	ZEND_FE(bl_gradient_shrink, arginfo_bl_gradient_shrink)

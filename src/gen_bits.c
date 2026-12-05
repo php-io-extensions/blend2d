@@ -39,7 +39,6 @@ ZEND_FUNCTION(bl_bit_array_append_word)
 	zend_object *o_self;
 	void *a_self;
 	zend_long l_word_value;
-	uint32_t a_word_value;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
@@ -52,10 +51,7 @@ ZEND_FUNCTION(bl_bit_array_append_word)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_word_value, 2, &a_word_value)) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_bit_array_append_word((BLBitArrayCore *) a_self, (uint32_t) a_word_value);
+	r = (zend_long) bl_bit_array_append_word((BLBitArrayCore *) a_self, (BLBitWord) l_word_value);
 	RETURN_LONG(r);
 }
 
@@ -65,7 +61,7 @@ ZEND_FUNCTION(bl_bit_array_append_words)
 	void *a_self;
 	HashTable *h_word_data;
 	zend_long l_word_count;
-	uint32_t c_word_count;
+	size_t c_word_count;
 	void *a_word_data = NULL;
 	zend_long r;
 
@@ -80,10 +76,10 @@ ZEND_FUNCTION(bl_bit_array_append_words)
 	if (a_self == NULL) {
 		goto fail;
 	}
-	if (!blphp_arg_u32(l_word_count, 3, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 2, 4, false, &a_word_data)) {
+	if (!blphp_arg_size(l_word_count, 3, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 2, 8, false, &a_word_data)) {
 		goto fail;
 	}
-	r = (zend_long) bl_bit_array_append_words((BLBitArrayCore *) a_self, (const uint32_t *) a_word_data, c_word_count);
+	r = (zend_long) bl_bit_array_append_words((BLBitArrayCore *) a_self, (const BLBitWord *) a_word_data, c_word_count);
 	if (a_word_data != NULL) {
 		efree(a_word_data);
 	}
@@ -157,7 +153,7 @@ ZEND_FUNCTION(bl_bit_array_assign_words)
 	void *a_self;
 	HashTable *h_word_data;
 	zend_long l_word_count;
-	uint32_t c_word_count;
+	size_t c_word_count;
 	void *a_word_data = NULL;
 	zend_long r;
 
@@ -172,10 +168,10 @@ ZEND_FUNCTION(bl_bit_array_assign_words)
 	if (a_self == NULL) {
 		goto fail;
 	}
-	if (!blphp_arg_u32(l_word_count, 3, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 2, 4, false, &a_word_data)) {
+	if (!blphp_arg_size(l_word_count, 3, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 2, 8, false, &a_word_data)) {
 		goto fail;
 	}
-	r = (zend_long) bl_bit_array_assign_words((BLBitArrayCore *) a_self, (const uint32_t *) a_word_data, c_word_count);
+	r = (zend_long) bl_bit_array_assign_words((BLBitArrayCore *) a_self, (const BLBitWord *) a_word_data, c_word_count);
 	if (a_word_data != NULL) {
 		efree(a_word_data);
 	}
@@ -186,6 +182,35 @@ fail:
 		efree(a_word_data);
 	}
 	RETURN_THROWS();
+}
+
+ZEND_FUNCTION(bl_bit_array_assign_zeroed)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long l_n_bits;
+	size_t a_n_bits;
+	zval *z_data_out;
+	BLBitWord *a_data_out = NULL;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitArrayCore)
+		Z_PARAM_LONG(l_n_bits)
+		Z_PARAM_ZVAL(z_data_out)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_size(l_n_bits, 2, &a_n_bits)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_bit_array_assign_zeroed((BLBitArrayCore *) a_self, (size_t) a_n_bits, &a_data_out);
+	ZEND_TRY_ASSIGN_REF_LONG(z_data_out, (zend_long) (uintptr_t) a_data_out);
+	RETURN_LONG(r);
 }
 
 ZEND_FUNCTION(bl_bit_array_clear)
@@ -212,7 +237,7 @@ ZEND_FUNCTION(bl_bit_array_clear_bit)
 	zend_object *o_self;
 	void *a_self;
 	zend_long l_bit_index;
-	uint32_t a_bit_index;
+	size_t a_bit_index;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
@@ -225,10 +250,10 @@ ZEND_FUNCTION(bl_bit_array_clear_bit)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_bit_index, 2, &a_bit_index)) {
+	if (!blphp_arg_size(l_bit_index, 2, &a_bit_index)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_array_clear_bit((BLBitArrayCore *) a_self, (uint32_t) a_bit_index);
+	r = (zend_long) bl_bit_array_clear_bit((BLBitArrayCore *) a_self, (size_t) a_bit_index);
 	RETURN_LONG(r);
 }
 
@@ -237,9 +262,9 @@ ZEND_FUNCTION(bl_bit_array_clear_range)
 	zend_object *o_self;
 	void *a_self;
 	zend_long l_start_bit;
-	uint32_t a_start_bit;
+	size_t a_start_bit;
 	zend_long l_end_bit;
-	uint32_t a_end_bit;
+	size_t a_end_bit;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
@@ -253,13 +278,13 @@ ZEND_FUNCTION(bl_bit_array_clear_range)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_start_bit, 2, &a_start_bit)) {
+	if (!blphp_arg_size(l_start_bit, 2, &a_start_bit)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_end_bit, 3, &a_end_bit)) {
+	if (!blphp_arg_size(l_end_bit, 3, &a_end_bit)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_array_clear_range((BLBitArrayCore *) a_self, (uint32_t) a_start_bit, (uint32_t) a_end_bit);
+	r = (zend_long) bl_bit_array_clear_range((BLBitArrayCore *) a_self, (size_t) a_start_bit, (size_t) a_end_bit);
 	RETURN_LONG(r);
 }
 
@@ -268,9 +293,8 @@ ZEND_FUNCTION(bl_bit_array_clear_word)
 	zend_object *o_self;
 	void *a_self;
 	zend_long l_bit_index;
-	uint32_t a_bit_index;
+	size_t a_bit_index;
 	zend_long l_word_value;
-	uint32_t a_word_value;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
@@ -284,13 +308,10 @@ ZEND_FUNCTION(bl_bit_array_clear_word)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_bit_index, 2, &a_bit_index)) {
+	if (!blphp_arg_size(l_bit_index, 2, &a_bit_index)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_word_value, 3, &a_word_value)) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_bit_array_clear_word((BLBitArrayCore *) a_self, (uint32_t) a_bit_index, (uint32_t) a_word_value);
+	r = (zend_long) bl_bit_array_clear_word((BLBitArrayCore *) a_self, (size_t) a_bit_index, (BLBitWord) l_word_value);
 	RETURN_LONG(r);
 }
 
@@ -299,10 +320,10 @@ ZEND_FUNCTION(bl_bit_array_clear_words)
 	zend_object *o_self;
 	void *a_self;
 	zend_long l_bit_index;
-	uint32_t a_bit_index;
+	size_t a_bit_index;
 	HashTable *h_word_data;
 	zend_long l_word_count;
-	uint32_t c_word_count;
+	size_t c_word_count;
 	void *a_word_data = NULL;
 	zend_long r;
 
@@ -318,13 +339,13 @@ ZEND_FUNCTION(bl_bit_array_clear_words)
 	if (a_self == NULL) {
 		goto fail;
 	}
-	if (!blphp_arg_u32(l_bit_index, 2, &a_bit_index)) {
+	if (!blphp_arg_size(l_bit_index, 2, &a_bit_index)) {
 		goto fail;
 	}
-	if (!blphp_arg_u32(l_word_count, 4, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 3, 4, false, &a_word_data)) {
+	if (!blphp_arg_size(l_word_count, 4, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 3, 8, false, &a_word_data)) {
 		goto fail;
 	}
-	r = (zend_long) bl_bit_array_clear_words((BLBitArrayCore *) a_self, (uint32_t) a_bit_index, (const uint32_t *) a_word_data, c_word_count);
+	r = (zend_long) bl_bit_array_clear_words((BLBitArrayCore *) a_self, (size_t) a_bit_index, (const BLBitWord *) a_word_data, c_word_count);
 	if (a_word_data != NULL) {
 		efree(a_word_data);
 	}
@@ -409,14 +430,39 @@ ZEND_FUNCTION(bl_bit_array_equals)
 	RETURN_BOOL(r);
 }
 
+ZEND_FUNCTION(bl_bit_array_fill_bit)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long l_bit_index;
+	size_t a_bit_index;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitArrayCore)
+		Z_PARAM_LONG(l_bit_index)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_size(l_bit_index, 2, &a_bit_index)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_bit_array_fill_bit((BLBitArrayCore *) a_self, (size_t) a_bit_index);
+	RETURN_LONG(r);
+}
+
 ZEND_FUNCTION(bl_bit_array_fill_range)
 {
 	zend_object *o_self;
 	void *a_self;
 	zend_long l_start_bit;
-	uint32_t a_start_bit;
+	size_t a_start_bit;
 	zend_long l_end_bit;
-	uint32_t a_end_bit;
+	size_t a_end_bit;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
@@ -430,13 +476,40 @@ ZEND_FUNCTION(bl_bit_array_fill_range)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_start_bit, 2, &a_start_bit)) {
+	if (!blphp_arg_size(l_start_bit, 2, &a_start_bit)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_end_bit, 3, &a_end_bit)) {
+	if (!blphp_arg_size(l_end_bit, 3, &a_end_bit)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_array_fill_range((BLBitArrayCore *) a_self, (uint32_t) a_start_bit, (uint32_t) a_end_bit);
+	r = (zend_long) bl_bit_array_fill_range((BLBitArrayCore *) a_self, (size_t) a_start_bit, (size_t) a_end_bit);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_bit_array_fill_word)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long l_bit_index;
+	size_t a_bit_index;
+	zend_long l_word_value;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitArrayCore)
+		Z_PARAM_LONG(l_bit_index)
+		Z_PARAM_LONG(l_word_value)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_size(l_bit_index, 2, &a_bit_index)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_bit_array_fill_word((BLBitArrayCore *) a_self, (size_t) a_bit_index, (BLBitWord) l_word_value);
 	RETURN_LONG(r);
 }
 
@@ -445,10 +518,10 @@ ZEND_FUNCTION(bl_bit_array_fill_words)
 	zend_object *o_self;
 	void *a_self;
 	zend_long l_bit_index;
-	uint32_t a_bit_index;
+	size_t a_bit_index;
 	HashTable *h_word_data;
 	zend_long l_word_count;
-	uint32_t c_word_count;
+	size_t c_word_count;
 	void *a_word_data = NULL;
 	zend_long r;
 
@@ -464,13 +537,13 @@ ZEND_FUNCTION(bl_bit_array_fill_words)
 	if (a_self == NULL) {
 		goto fail;
 	}
-	if (!blphp_arg_u32(l_bit_index, 2, &a_bit_index)) {
+	if (!blphp_arg_size(l_bit_index, 2, &a_bit_index)) {
 		goto fail;
 	}
-	if (!blphp_arg_u32(l_word_count, 4, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 3, 4, false, &a_word_data)) {
+	if (!blphp_arg_size(l_word_count, 4, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 3, 8, false, &a_word_data)) {
 		goto fail;
 	}
-	r = (zend_long) bl_bit_array_fill_words((BLBitArrayCore *) a_self, (uint32_t) a_bit_index, (const uint32_t *) a_word_data, c_word_count);
+	r = (zend_long) bl_bit_array_fill_words((BLBitArrayCore *) a_self, (size_t) a_bit_index, (const BLBitWord *) a_word_data, c_word_count);
 	if (a_word_data != NULL) {
 		efree(a_word_data);
 	}
@@ -502,6 +575,25 @@ ZEND_FUNCTION(bl_bit_array_get_capacity)
 	RETURN_LONG(r);
 }
 
+ZEND_FUNCTION(bl_bit_array_get_capacity_in_words)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitArrayCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_bit_array_get_capacity_in_words((const BLBitArrayCore *) a_self);
+	RETURN_LONG(r);
+}
+
 ZEND_FUNCTION(bl_bit_array_get_cardinality)
 {
 	zend_object *o_self;
@@ -526,9 +618,9 @@ ZEND_FUNCTION(bl_bit_array_get_cardinality_in_range)
 	zend_object *o_self;
 	void *a_self;
 	zend_long l_start_bit;
-	uint32_t a_start_bit;
+	size_t a_start_bit;
 	zend_long l_end_bit;
-	uint32_t a_end_bit;
+	size_t a_end_bit;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
@@ -542,13 +634,13 @@ ZEND_FUNCTION(bl_bit_array_get_cardinality_in_range)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_start_bit, 2, &a_start_bit)) {
+	if (!blphp_arg_size(l_start_bit, 2, &a_start_bit)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_end_bit, 3, &a_end_bit)) {
+	if (!blphp_arg_size(l_end_bit, 3, &a_end_bit)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_array_get_cardinality_in_range((const BLBitArrayCore *) a_self, (uint32_t) a_start_bit, (uint32_t) a_end_bit);
+	r = (zend_long) bl_bit_array_get_cardinality_in_range((const BLBitArrayCore *) a_self, (size_t) a_start_bit, (size_t) a_end_bit);
 	RETURN_LONG(r);
 }
 
@@ -557,9 +649,9 @@ ZEND_FUNCTION(bl_bit_array_get_range)
 	zend_object *o_self;
 	void *a_self;
 	zval *z_start_out;
-	uint32_t a_start_out = 0;
+	size_t a_start_out = 0;
 	zval *z_end_out;
-	uint32_t a_end_out = 0;
+	size_t a_end_out = 0;
 	bool r;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
@@ -598,7 +690,7 @@ ZEND_FUNCTION(bl_bit_array_get_size)
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_bit_array_get_word_count)
+ZEND_FUNCTION(bl_bit_array_get_size_in_words)
 {
 	zend_object *o_self;
 	void *a_self;
@@ -613,7 +705,7 @@ ZEND_FUNCTION(bl_bit_array_get_word_count)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_array_get_word_count((const BLBitArrayCore *) a_self);
+	r = (zend_long) bl_bit_array_get_size_in_words((const BLBitArrayCore *) a_self);
 	RETURN_LONG(r);
 }
 
@@ -622,7 +714,7 @@ ZEND_FUNCTION(bl_bit_array_has_bit)
 	zend_object *o_self;
 	void *a_self;
 	zend_long l_bit_index;
-	uint32_t a_bit_index;
+	size_t a_bit_index;
 	bool r;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
@@ -635,10 +727,10 @@ ZEND_FUNCTION(bl_bit_array_has_bit)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_bit_index, 2, &a_bit_index)) {
+	if (!blphp_arg_size(l_bit_index, 2, &a_bit_index)) {
 		RETURN_THROWS();
 	}
-	r = bl_bit_array_has_bit((const BLBitArrayCore *) a_self, (uint32_t) a_bit_index);
+	r = bl_bit_array_has_bit((const BLBitArrayCore *) a_self, (size_t) a_bit_index);
 	RETURN_BOOL(r);
 }
 
@@ -647,9 +739,9 @@ ZEND_FUNCTION(bl_bit_array_has_bits_in_range)
 	zend_object *o_self;
 	void *a_self;
 	zend_long l_start_bit;
-	uint32_t a_start_bit;
+	size_t a_start_bit;
 	zend_long l_end_bit;
-	uint32_t a_end_bit;
+	size_t a_end_bit;
 	bool r;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
@@ -663,13 +755,13 @@ ZEND_FUNCTION(bl_bit_array_has_bits_in_range)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_start_bit, 2, &a_start_bit)) {
+	if (!blphp_arg_size(l_start_bit, 2, &a_start_bit)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_end_bit, 3, &a_end_bit)) {
+	if (!blphp_arg_size(l_end_bit, 3, &a_end_bit)) {
 		RETURN_THROWS();
 	}
-	r = bl_bit_array_has_bits_in_range((const BLBitArrayCore *) a_self, (uint32_t) a_start_bit, (uint32_t) a_end_bit);
+	r = bl_bit_array_has_bits_in_range((const BLBitArrayCore *) a_self, (size_t) a_start_bit, (size_t) a_end_bit);
 	RETURN_BOOL(r);
 }
 
@@ -794,7 +886,7 @@ ZEND_FUNCTION(bl_bit_array_replace_bit)
 	zend_object *o_self;
 	void *a_self;
 	zend_long l_bit_index;
-	uint32_t a_bit_index;
+	size_t a_bit_index;
 	bool a_bit_value;
 	zend_long r;
 
@@ -809,10 +901,10 @@ ZEND_FUNCTION(bl_bit_array_replace_bit)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_bit_index, 2, &a_bit_index)) {
+	if (!blphp_arg_size(l_bit_index, 2, &a_bit_index)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_array_replace_bit((BLBitArrayCore *) a_self, (uint32_t) a_bit_index, a_bit_value);
+	r = (zend_long) bl_bit_array_replace_bit((BLBitArrayCore *) a_self, (size_t) a_bit_index, a_bit_value);
 	RETURN_LONG(r);
 }
 
@@ -821,9 +913,8 @@ ZEND_FUNCTION(bl_bit_array_replace_word)
 	zend_object *o_self;
 	void *a_self;
 	zend_long l_bit_index;
-	uint32_t a_bit_index;
+	size_t a_bit_index;
 	zend_long l_word_value;
-	uint32_t a_word_value;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
@@ -837,13 +928,10 @@ ZEND_FUNCTION(bl_bit_array_replace_word)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_bit_index, 2, &a_bit_index)) {
+	if (!blphp_arg_size(l_bit_index, 2, &a_bit_index)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_word_value, 3, &a_word_value)) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_bit_array_replace_word((BLBitArrayCore *) a_self, (uint32_t) a_bit_index, (uint32_t) a_word_value);
+	r = (zend_long) bl_bit_array_replace_word((BLBitArrayCore *) a_self, (size_t) a_bit_index, (BLBitWord) l_word_value);
 	RETURN_LONG(r);
 }
 
@@ -852,10 +940,10 @@ ZEND_FUNCTION(bl_bit_array_replace_words)
 	zend_object *o_self;
 	void *a_self;
 	zend_long l_bit_index;
-	uint32_t a_bit_index;
+	size_t a_bit_index;
 	HashTable *h_word_data;
 	zend_long l_word_count;
-	uint32_t c_word_count;
+	size_t c_word_count;
 	void *a_word_data = NULL;
 	zend_long r;
 
@@ -871,13 +959,13 @@ ZEND_FUNCTION(bl_bit_array_replace_words)
 	if (a_self == NULL) {
 		goto fail;
 	}
-	if (!blphp_arg_u32(l_bit_index, 2, &a_bit_index)) {
+	if (!blphp_arg_size(l_bit_index, 2, &a_bit_index)) {
 		goto fail;
 	}
-	if (!blphp_arg_u32(l_word_count, 4, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 3, 4, false, &a_word_data)) {
+	if (!blphp_arg_size(l_word_count, 4, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 3, 8, false, &a_word_data)) {
 		goto fail;
 	}
-	r = (zend_long) bl_bit_array_replace_words((BLBitArrayCore *) a_self, (uint32_t) a_bit_index, (const uint32_t *) a_word_data, c_word_count);
+	r = (zend_long) bl_bit_array_replace_words((BLBitArrayCore *) a_self, (size_t) a_bit_index, (const BLBitWord *) a_word_data, c_word_count);
 	if (a_word_data != NULL) {
 		efree(a_word_data);
 	}
@@ -894,13 +982,13 @@ ZEND_FUNCTION(bl_bit_array_reserve)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_long l_n_bits;
-	uint32_t a_n_bits;
+	zend_long l_min_size;
+	size_t a_min_size;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitArrayCore)
-		Z_PARAM_LONG(l_n_bits)
+		Z_PARAM_LONG(l_min_size)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -908,10 +996,10 @@ ZEND_FUNCTION(bl_bit_array_reserve)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_n_bits, 2, &a_n_bits)) {
+	if (!blphp_arg_size(l_min_size, 2, &a_min_size)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_array_reserve((BLBitArrayCore *) a_self, (uint32_t) a_n_bits);
+	r = (zend_long) bl_bit_array_reserve((BLBitArrayCore *) a_self, (size_t) a_min_size);
 	RETURN_LONG(r);
 }
 
@@ -939,7 +1027,7 @@ ZEND_FUNCTION(bl_bit_array_resize)
 	zend_object *o_self;
 	void *a_self;
 	zend_long l_n_bits;
-	uint32_t a_n_bits;
+	size_t a_n_bits;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
@@ -952,35 +1040,10 @@ ZEND_FUNCTION(bl_bit_array_resize)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_n_bits, 2, &a_n_bits)) {
+	if (!blphp_arg_size(l_n_bits, 2, &a_n_bits)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_array_resize((BLBitArrayCore *) a_self, (uint32_t) a_n_bits);
-	RETURN_LONG(r);
-}
-
-ZEND_FUNCTION(bl_bit_array_set_bit)
-{
-	zend_object *o_self;
-	void *a_self;
-	zend_long l_bit_index;
-	uint32_t a_bit_index;
-	zend_long r;
-
-	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitArrayCore)
-		Z_PARAM_LONG(l_bit_index)
-	ZEND_PARSE_PARAMETERS_END();
-
-	blphp_external_drain();
-	a_self = blphp_core(o_self, 1);
-	if (a_self == NULL) {
-		RETURN_THROWS();
-	}
-	if (!blphp_arg_u32(l_bit_index, 2, &a_bit_index)) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_bit_array_set_bit((BLBitArrayCore *) a_self, (uint32_t) a_bit_index);
+	r = (zend_long) bl_bit_array_resize((BLBitArrayCore *) a_self, (size_t) a_n_bits);
 	RETURN_LONG(r);
 }
 
@@ -1029,17 +1092,17 @@ ZEND_FUNCTION(bl_bit_array_subsumes)
 	RETURN_BOOL(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_add_bit)
+ZEND_FUNCTION(bl_coverage_set_add)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_long l_bit_index;
-	uint32_t a_bit_index;
+	zend_long l_index;
+	uint32_t a_index;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-		Z_PARAM_LONG(l_bit_index)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_LONG(l_index)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1047,27 +1110,27 @@ ZEND_FUNCTION(bl_bit_set_add_bit)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_bit_index, 2, &a_bit_index)) {
+	if (!blphp_arg_u32(l_index, 2, &a_index)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_set_add_bit((BLBitSetCore *) a_self, (uint32_t) a_bit_index);
+	r = (zend_long) bl_coverage_set_add((BLCoverageSetCore *) a_self, (uint32_t) a_index);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_add_range)
+ZEND_FUNCTION(bl_coverage_set_add_range)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_long l_range_start_bit;
-	uint32_t a_range_start_bit;
-	zend_long l_range_end_bit;
-	uint32_t a_range_end_bit;
+	zend_long l_range_start;
+	uint32_t a_range_start;
+	zend_long l_range_end;
+	uint32_t a_range_end;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-		Z_PARAM_LONG(l_range_start_bit)
-		Z_PARAM_LONG(l_range_end_bit)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_LONG(l_range_start)
+		Z_PARAM_LONG(l_range_end)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1075,33 +1138,30 @@ ZEND_FUNCTION(bl_bit_set_add_range)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_range_start_bit, 2, &a_range_start_bit)) {
+	if (!blphp_arg_u32(l_range_start, 2, &a_range_start)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_range_end_bit, 3, &a_range_end_bit)) {
+	if (!blphp_arg_u32(l_range_end, 3, &a_range_end)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_set_add_range((BLBitSetCore *) a_self, (uint32_t) a_range_start_bit, (uint32_t) a_range_end_bit);
+	r = (zend_long) bl_coverage_set_add_range((BLCoverageSetCore *) a_self, (uint32_t) a_range_start, (uint32_t) a_range_end);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_add_words)
+ZEND_FUNCTION(bl_coverage_set_add_ranges)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_long l_start_word;
-	uint32_t a_start_word;
-	HashTable *h_word_data;
-	zend_long l_word_count;
-	uint32_t c_word_count;
-	void *a_word_data = NULL;
+	HashTable *h_range_data;
+	zend_long l_range_count;
+	size_t c_range_count;
+	void *a_range_data = NULL;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(4, 4)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-		Z_PARAM_LONG(l_start_word)
-		Z_PARAM_ARRAY_HT(h_word_data)
-		Z_PARAM_LONG(l_word_count)
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_ARRAY_HT(h_range_data)
+		Z_PARAM_LONG(l_range_count)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1109,26 +1169,26 @@ ZEND_FUNCTION(bl_bit_set_add_words)
 	if (a_self == NULL) {
 		goto fail;
 	}
-	if (!blphp_arg_u32(l_start_word, 2, &a_start_word)) {
+	if (!blphp_arg_size(l_range_count, 3, &c_range_count)) {
 		goto fail;
 	}
-	if (!blphp_arg_u32(l_word_count, 4, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 3, 4, false, &a_word_data)) {
+	if (!blphp_struct_array(&blphp_struct_BLCoverageSetRange, h_range_data, c_range_count, 2, &a_range_data)) {
 		goto fail;
 	}
-	r = (zend_long) bl_bit_set_add_words((BLBitSetCore *) a_self, (uint32_t) a_start_word, (const uint32_t *) a_word_data, c_word_count);
-	if (a_word_data != NULL) {
-		efree(a_word_data);
+	r = (zend_long) bl_coverage_set_add_ranges((BLCoverageSetCore *) a_self, (const BLCoverageSetRange *) a_range_data, c_range_count);
+	if (a_range_data != NULL) {
+		efree(a_range_data);
 	}
 	RETURN_LONG(r);
 
 fail:
-	if (a_word_data != NULL) {
-		efree(a_word_data);
+	if (a_range_data != NULL) {
+		efree(a_range_data);
 	}
 	RETURN_THROWS();
 }
 
-ZEND_FUNCTION(bl_bit_set_assign_deep)
+ZEND_FUNCTION(bl_coverage_set_assign_deep)
 {
 	zend_object *o_self;
 	void *a_self;
@@ -1137,8 +1197,8 @@ ZEND_FUNCTION(bl_bit_set_assign_deep)
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLBitSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLCoverageSetCore)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1150,11 +1210,11 @@ ZEND_FUNCTION(bl_bit_set_assign_deep)
 	if (a_other == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_set_assign_deep((BLBitSetCore *) a_self, (const BLBitSetCore *) a_other);
+	r = (zend_long) bl_coverage_set_assign_deep((BLCoverageSetCore *) a_self, (const BLCoverageSetCore *) a_other);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_assign_move)
+ZEND_FUNCTION(bl_coverage_set_assign_move)
 {
 	zend_object *o_self;
 	void *a_self;
@@ -1163,8 +1223,8 @@ ZEND_FUNCTION(bl_bit_set_assign_move)
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLBitSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLCoverageSetCore)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1179,24 +1239,24 @@ ZEND_FUNCTION(bl_bit_set_assign_move)
 	if (!blphp_distinct(o_self, o_other, 2)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_set_assign_move((BLBitSetCore *) a_self, (BLBitSetCore *) a_other);
+	r = (zend_long) bl_coverage_set_assign_move((BLCoverageSetCore *) a_self, (BLCoverageSetCore *) a_other);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_assign_range)
+ZEND_FUNCTION(bl_coverage_set_assign_range)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_long l_start_bit;
-	uint32_t a_start_bit;
-	zend_long l_end_bit;
-	uint32_t a_end_bit;
+	zend_long l_range_start;
+	uint32_t a_range_start;
+	zend_long l_range_end;
+	uint32_t a_range_end;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-		Z_PARAM_LONG(l_start_bit)
-		Z_PARAM_LONG(l_end_bit)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_LONG(l_range_start)
+		Z_PARAM_LONG(l_range_end)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1204,17 +1264,17 @@ ZEND_FUNCTION(bl_bit_set_assign_range)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_start_bit, 2, &a_start_bit)) {
+	if (!blphp_arg_u32(l_range_start, 2, &a_range_start)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_end_bit, 3, &a_end_bit)) {
+	if (!blphp_arg_u32(l_range_end, 3, &a_range_end)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_set_assign_range((BLBitSetCore *) a_self, (uint32_t) a_start_bit, (uint32_t) a_end_bit);
+	r = (zend_long) bl_coverage_set_assign_range((BLCoverageSetCore *) a_self, (uint32_t) a_range_start, (uint32_t) a_range_end);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_assign_weak)
+ZEND_FUNCTION(bl_coverage_set_assign_weak)
 {
 	zend_object *o_self;
 	void *a_self;
@@ -1223,8 +1283,8 @@ ZEND_FUNCTION(bl_bit_set_assign_weak)
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLBitSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLCoverageSetCore)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1236,105 +1296,24 @@ ZEND_FUNCTION(bl_bit_set_assign_weak)
 	if (a_other == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_set_assign_weak((BLBitSetCore *) a_self, (const BLBitSetCore *) a_other);
+	r = (zend_long) bl_coverage_set_assign_weak((BLCoverageSetCore *) a_self, (const BLCoverageSetCore *) a_other);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_assign_words)
+ZEND_FUNCTION(bl_coverage_set_chop)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_long l_start_word;
-	uint32_t a_start_word;
-	HashTable *h_word_data;
-	zend_long l_word_count;
-	uint32_t c_word_count;
-	void *a_word_data = NULL;
-	zend_long r;
-
-	ZEND_PARSE_PARAMETERS_START(4, 4)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-		Z_PARAM_LONG(l_start_word)
-		Z_PARAM_ARRAY_HT(h_word_data)
-		Z_PARAM_LONG(l_word_count)
-	ZEND_PARSE_PARAMETERS_END();
-
-	blphp_external_drain();
-	a_self = blphp_core(o_self, 1);
-	if (a_self == NULL) {
-		goto fail;
-	}
-	if (!blphp_arg_u32(l_start_word, 2, &a_start_word)) {
-		goto fail;
-	}
-	if (!blphp_arg_u32(l_word_count, 4, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 3, 4, false, &a_word_data)) {
-		goto fail;
-	}
-	r = (zend_long) bl_bit_set_assign_words((BLBitSetCore *) a_self, (uint32_t) a_start_word, (const uint32_t *) a_word_data, c_word_count);
-	if (a_word_data != NULL) {
-		efree(a_word_data);
-	}
-	RETURN_LONG(r);
-
-fail:
-	if (a_word_data != NULL) {
-		efree(a_word_data);
-	}
-	RETURN_THROWS();
-}
-
-ZEND_FUNCTION(bl_bit_set_builder_add_range)
-{
-	zend_object *o_self;
-	void *a_self;
-	zend_object *o_builder;
-	void *a_builder;
-	zend_long l_start_bit;
-	uint32_t a_start_bit;
-	zend_long l_end_bit;
-	uint32_t a_end_bit;
-	zend_long r;
-
-	ZEND_PARSE_PARAMETERS_START(4, 4)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-		Z_PARAM_OBJ_OF_CLASS(o_builder, blphp_ce_BLBitSetBuilderCore)
-		Z_PARAM_LONG(l_start_bit)
-		Z_PARAM_LONG(l_end_bit)
-	ZEND_PARSE_PARAMETERS_END();
-
-	blphp_external_drain();
-	a_self = blphp_core(o_self, 1);
-	if (a_self == NULL) {
-		RETURN_THROWS();
-	}
-	a_builder = blphp_core(o_builder, 2);
-	if (a_builder == NULL) {
-		RETURN_THROWS();
-	}
-	if (!blphp_arg_u32(l_start_bit, 3, &a_start_bit)) {
-		RETURN_THROWS();
-	}
-	if (!blphp_arg_u32(l_end_bit, 4, &a_end_bit)) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_bit_set_builder_add_range((BLBitSetCore *) a_self, (BLBitSetBuilderCore *) a_builder, (uint32_t) a_start_bit, (uint32_t) a_end_bit);
-	RETURN_LONG(r);
-}
-
-ZEND_FUNCTION(bl_bit_set_builder_commit)
-{
-	zend_object *o_self;
-	void *a_self;
-	zend_object *o_builder;
-	void *a_builder;
-	zend_long l_new_area_index;
-	uint32_t a_new_area_index;
+	zend_long l_range_start;
+	uint32_t a_range_start;
+	zend_long l_range_end;
+	uint32_t a_range_end;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-		Z_PARAM_OBJ_OF_CLASS(o_builder, blphp_ce_BLBitSetBuilderCore)
-		Z_PARAM_LONG(l_new_area_index)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_LONG(l_range_start)
+		Z_PARAM_LONG(l_range_end)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1342,56 +1321,24 @@ ZEND_FUNCTION(bl_bit_set_builder_commit)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	a_builder = blphp_core(o_builder, 2);
-	if (a_builder == NULL) {
+	if (!blphp_arg_u32(l_range_start, 2, &a_range_start)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_new_area_index, 3, &a_new_area_index)) {
+	if (!blphp_arg_u32(l_range_end, 3, &a_range_end)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_set_builder_commit((BLBitSetCore *) a_self, (BLBitSetBuilderCore *) a_builder, (uint32_t) a_new_area_index);
+	r = (zend_long) bl_coverage_set_chop((BLCoverageSetCore *) a_self, (uint32_t) a_range_start, (uint32_t) a_range_end);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_chop)
-{
-	zend_object *o_self;
-	void *a_self;
-	zend_long l_start_bit;
-	uint32_t a_start_bit;
-	zend_long l_end_bit;
-	uint32_t a_end_bit;
-	zend_long r;
-
-	ZEND_PARSE_PARAMETERS_START(3, 3)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-		Z_PARAM_LONG(l_start_bit)
-		Z_PARAM_LONG(l_end_bit)
-	ZEND_PARSE_PARAMETERS_END();
-
-	blphp_external_drain();
-	a_self = blphp_core(o_self, 1);
-	if (a_self == NULL) {
-		RETURN_THROWS();
-	}
-	if (!blphp_arg_u32(l_start_bit, 2, &a_start_bit)) {
-		RETURN_THROWS();
-	}
-	if (!blphp_arg_u32(l_end_bit, 3, &a_end_bit)) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_bit_set_chop((BLBitSetCore *) a_self, (uint32_t) a_start_bit, (uint32_t) a_end_bit);
-	RETURN_LONG(r);
-}
-
-ZEND_FUNCTION(bl_bit_set_clear)
+ZEND_FUNCTION(bl_coverage_set_clear)
 {
 	zend_object *o_self;
 	void *a_self;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1399,100 +1346,60 @@ ZEND_FUNCTION(bl_bit_set_clear)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_set_clear((BLBitSetCore *) a_self);
+	r = (zend_long) bl_coverage_set_clear((BLCoverageSetCore *) a_self);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_clear_bit)
+ZEND_FUNCTION(bl_coverage_set_combine)
 {
-	zend_object *o_self;
-	void *a_self;
-	zend_long l_bit_index;
-	uint32_t a_bit_index;
-	zend_long r;
-
-	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-		Z_PARAM_LONG(l_bit_index)
-	ZEND_PARSE_PARAMETERS_END();
-
-	blphp_external_drain();
-	a_self = blphp_core(o_self, 1);
-	if (a_self == NULL) {
-		RETURN_THROWS();
-	}
-	if (!blphp_arg_u32(l_bit_index, 2, &a_bit_index)) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_bit_set_clear_bit((BLBitSetCore *) a_self, (uint32_t) a_bit_index);
-	RETURN_LONG(r);
-}
-
-ZEND_FUNCTION(bl_bit_set_clear_range)
-{
-	zend_object *o_self;
-	void *a_self;
-	zend_long l_range_start_bit;
-	uint32_t a_range_start_bit;
-	zend_long l_range_end_bit;
-	uint32_t a_range_end_bit;
-	zend_long r;
-
-	ZEND_PARSE_PARAMETERS_START(3, 3)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-		Z_PARAM_LONG(l_range_start_bit)
-		Z_PARAM_LONG(l_range_end_bit)
-	ZEND_PARSE_PARAMETERS_END();
-
-	blphp_external_drain();
-	a_self = blphp_core(o_self, 1);
-	if (a_self == NULL) {
-		RETURN_THROWS();
-	}
-	if (!blphp_arg_u32(l_range_start_bit, 2, &a_range_start_bit)) {
-		RETURN_THROWS();
-	}
-	if (!blphp_arg_u32(l_range_end_bit, 3, &a_range_end_bit)) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_bit_set_clear_range((BLBitSetCore *) a_self, (uint32_t) a_range_start_bit, (uint32_t) a_range_end_bit);
-	RETURN_LONG(r);
-}
-
-ZEND_FUNCTION(bl_bit_set_compare)
-{
+	zend_object *o_dst;
+	void *a_dst;
 	zend_object *o_a;
 	void *a_a;
 	zend_object *o_b;
 	void *a_b;
+	zend_long l_op;
+	uint32_t a_op;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_OBJ_OF_CLASS(o_a, blphp_ce_BLBitSetCore)
-		Z_PARAM_OBJ_OF_CLASS(o_b, blphp_ce_BLBitSetCore)
+	ZEND_PARSE_PARAMETERS_START(4, 4)
+		Z_PARAM_OBJ_OF_CLASS(o_dst, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_a, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_b, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_LONG(l_op)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
-	a_a = blphp_core(o_a, 1);
+	a_dst = blphp_core(o_dst, 1);
+	if (a_dst == NULL) {
+		RETURN_THROWS();
+	}
+	a_a = blphp_core(o_a, 2);
 	if (a_a == NULL) {
 		RETURN_THROWS();
 	}
-	a_b = blphp_core(o_b, 2);
+	a_b = blphp_core(o_b, 3);
 	if (a_b == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_set_compare((const BLBitSetCore *) a_a, (const BLBitSetCore *) a_b);
+	if (!blphp_arg_u32(l_op, 4, &a_op)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_coverage_set_combine((BLCoverageSetCore *) a_dst, (const BLCoverageSetCore *) a_a, (const BLCoverageSetCore *) a_b, (BLBooleanOp) a_op);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_destroy)
+ZEND_FUNCTION(bl_coverage_set_contains)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_long r;
+	zend_long l_index;
+	uint32_t a_index;
+	bool r;
 
-	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_LONG(l_index)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1500,12 +1407,65 @@ ZEND_FUNCTION(bl_bit_set_destroy)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_set_destroy((BLBitSetCore *) a_self);
+	if (!blphp_arg_u32(l_index, 2, &a_index)) {
+		RETURN_THROWS();
+	}
+	r = bl_coverage_set_contains((const BLCoverageSetCore *) a_self, (uint32_t) a_index);
+	RETURN_BOOL(r);
+}
+
+ZEND_FUNCTION(bl_coverage_set_contains_in_range)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long l_range_start;
+	uint32_t a_range_start;
+	zend_long l_range_end;
+	uint32_t a_range_end;
+	bool r;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_LONG(l_range_start)
+		Z_PARAM_LONG(l_range_end)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_u32(l_range_start, 2, &a_range_start)) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_u32(l_range_end, 3, &a_range_end)) {
+		RETURN_THROWS();
+	}
+	r = bl_coverage_set_contains_in_range((const BLCoverageSetCore *) a_self, (uint32_t) a_range_start, (uint32_t) a_range_end);
+	RETURN_BOOL(r);
+}
+
+ZEND_FUNCTION(bl_coverage_set_destroy)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_coverage_set_destroy((BLCoverageSetCore *) a_self);
 	blphp_core_destroyed(o_self);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_equals)
+ZEND_FUNCTION(bl_coverage_set_equals)
 {
 	zend_object *o_a;
 	void *a_a;
@@ -1514,8 +1474,8 @@ ZEND_FUNCTION(bl_bit_set_equals)
 	bool r;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_OBJ_OF_CLASS(o_a, blphp_ce_BLBitSetCore)
-		Z_PARAM_OBJ_OF_CLASS(o_b, blphp_ce_BLBitSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_a, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_b, blphp_ce_BLCoverageSetCore)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1527,18 +1487,18 @@ ZEND_FUNCTION(bl_bit_set_equals)
 	if (a_b == NULL) {
 		RETURN_THROWS();
 	}
-	r = bl_bit_set_equals((const BLBitSetCore *) a_a, (const BLBitSetCore *) a_b);
+	r = bl_coverage_set_equals((const BLCoverageSetCore *) a_a, (const BLCoverageSetCore *) a_b);
 	RETURN_BOOL(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_get_cardinality)
+ZEND_FUNCTION(bl_coverage_set_get_cardinality)
 {
 	zend_object *o_self;
 	void *a_self;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1546,24 +1506,24 @@ ZEND_FUNCTION(bl_bit_set_get_cardinality)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_set_get_cardinality((const BLBitSetCore *) a_self);
+	r = (zend_long) bl_coverage_set_get_cardinality((const BLCoverageSetCore *) a_self);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_get_cardinality_in_range)
+ZEND_FUNCTION(bl_coverage_set_get_cardinality_in_range)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_long l_start_bit;
-	uint32_t a_start_bit;
-	zend_long l_end_bit;
-	uint32_t a_end_bit;
+	zend_long l_range_start;
+	uint32_t a_range_start;
+	zend_long l_range_end;
+	uint32_t a_range_end;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-		Z_PARAM_LONG(l_start_bit)
-		Z_PARAM_LONG(l_end_bit)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_LONG(l_range_start)
+		Z_PARAM_LONG(l_range_end)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1571,27 +1531,24 @@ ZEND_FUNCTION(bl_bit_set_get_cardinality_in_range)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_start_bit, 2, &a_start_bit)) {
+	if (!blphp_arg_u32(l_range_start, 2, &a_range_start)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_end_bit, 3, &a_end_bit)) {
+	if (!blphp_arg_u32(l_range_end, 3, &a_range_end)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_set_get_cardinality_in_range((const BLBitSetCore *) a_self, (uint32_t) a_start_bit, (uint32_t) a_end_bit);
+	r = (zend_long) bl_coverage_set_get_cardinality_in_range((const BLCoverageSetCore *) a_self, (uint32_t) a_range_start, (uint32_t) a_range_end);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_get_data)
+ZEND_FUNCTION(bl_coverage_set_get_page_capacity)
 {
 	zend_object *o_self;
 	void *a_self;
-	zval *z_out;
-	BLBitSetData a_out;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-		Z_PARAM_ZVAL(z_out)
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1599,30 +1556,43 @@ ZEND_FUNCTION(bl_bit_set_get_data)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	memset(&a_out, 0, sizeof(a_out));
-	if (Z_TYPE_P(Z_REFVAL_P(z_out)) == IS_OBJECT && Z_OBJCE_P(Z_REFVAL_P(z_out)) == blphp_ce_BLBitSetData
-		&& !blphp_struct_from_object(&blphp_struct_BLBitSetData, Z_OBJ_P(Z_REFVAL_P(z_out)), &a_out, 2)) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_bit_set_get_data((const BLBitSetCore *) a_self, &a_out);
-	blphp_struct_assign_ref(&blphp_struct_BLBitSetData, &a_out, z_out);
+	r = (zend_long) bl_coverage_set_get_page_capacity((const BLCoverageSetCore *) a_self);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_get_range)
+ZEND_FUNCTION(bl_coverage_set_get_page_count)
 {
 	zend_object *o_self;
 	void *a_self;
-	zval *z_start_out;
-	uint32_t a_start_out = 0;
-	zval *z_end_out;
-	uint32_t a_end_out = 0;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_coverage_set_get_page_count((const BLCoverageSetCore *) a_self);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_coverage_set_get_range)
+{
+	zend_object *o_self;
+	void *a_self;
+	zval *z_range_start_out;
+	uint32_t a_range_start_out = 0;
+	zval *z_range_end_out;
+	uint32_t a_range_end_out = 0;
 	bool r;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-		Z_PARAM_ZVAL(z_start_out)
-		Z_PARAM_ZVAL(z_end_out)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_ZVAL(z_range_start_out)
+		Z_PARAM_ZVAL(z_range_end_out)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1630,124 +1600,30 @@ ZEND_FUNCTION(bl_bit_set_get_range)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	r = bl_bit_set_get_range((const BLBitSetCore *) a_self, &a_start_out, &a_end_out);
-	ZEND_TRY_ASSIGN_REF_LONG(z_start_out, (zend_long) a_start_out);
-	ZEND_TRY_ASSIGN_REF_LONG(z_end_out, (zend_long) a_end_out);
+	r = bl_coverage_set_get_range((const BLCoverageSetCore *) a_self, &a_range_start_out, &a_range_end_out);
+	ZEND_TRY_ASSIGN_REF_LONG(z_range_start_out, (zend_long) a_range_start_out);
+	ZEND_TRY_ASSIGN_REF_LONG(z_range_end_out, (zend_long) a_range_end_out);
 	RETURN_BOOL(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_get_segment_capacity)
+ZEND_FUNCTION(bl_coverage_set_init)
 {
 	zend_object *o_self;
 	void *a_self;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-	ZEND_PARSE_PARAMETERS_END();
-
-	blphp_external_drain();
-	a_self = blphp_core(o_self, 1);
-	if (a_self == NULL) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_bit_set_get_segment_capacity((const BLBitSetCore *) a_self);
-	RETURN_LONG(r);
-}
-
-ZEND_FUNCTION(bl_bit_set_get_segment_count)
-{
-	zend_object *o_self;
-	void *a_self;
-	zend_long r;
-
-	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-	ZEND_PARSE_PARAMETERS_END();
-
-	blphp_external_drain();
-	a_self = blphp_core(o_self, 1);
-	if (a_self == NULL) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_bit_set_get_segment_count((const BLBitSetCore *) a_self);
-	RETURN_LONG(r);
-}
-
-ZEND_FUNCTION(bl_bit_set_has_bit)
-{
-	zend_object *o_self;
-	void *a_self;
-	zend_long l_bit_index;
-	uint32_t a_bit_index;
-	bool r;
-
-	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-		Z_PARAM_LONG(l_bit_index)
-	ZEND_PARSE_PARAMETERS_END();
-
-	blphp_external_drain();
-	a_self = blphp_core(o_self, 1);
-	if (a_self == NULL) {
-		RETURN_THROWS();
-	}
-	if (!blphp_arg_u32(l_bit_index, 2, &a_bit_index)) {
-		RETURN_THROWS();
-	}
-	r = bl_bit_set_has_bit((const BLBitSetCore *) a_self, (uint32_t) a_bit_index);
-	RETURN_BOOL(r);
-}
-
-ZEND_FUNCTION(bl_bit_set_has_bits_in_range)
-{
-	zend_object *o_self;
-	void *a_self;
-	zend_long l_start_bit;
-	uint32_t a_start_bit;
-	zend_long l_end_bit;
-	uint32_t a_end_bit;
-	bool r;
-
-	ZEND_PARSE_PARAMETERS_START(3, 3)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-		Z_PARAM_LONG(l_start_bit)
-		Z_PARAM_LONG(l_end_bit)
-	ZEND_PARSE_PARAMETERS_END();
-
-	blphp_external_drain();
-	a_self = blphp_core(o_self, 1);
-	if (a_self == NULL) {
-		RETURN_THROWS();
-	}
-	if (!blphp_arg_u32(l_start_bit, 2, &a_start_bit)) {
-		RETURN_THROWS();
-	}
-	if (!blphp_arg_u32(l_end_bit, 3, &a_end_bit)) {
-		RETURN_THROWS();
-	}
-	r = bl_bit_set_has_bits_in_range((const BLBitSetCore *) a_self, (uint32_t) a_start_bit, (uint32_t) a_end_bit);
-	RETURN_BOOL(r);
-}
-
-ZEND_FUNCTION(bl_bit_set_init)
-{
-	zend_object *o_self;
-	void *a_self;
-	zend_long r;
-
-	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
 	a_self = blphp_core_for_init(o_self);
-	r = (zend_long) bl_bit_set_init((BLBitSetCore *) a_self);
+	r = (zend_long) bl_coverage_set_init((BLCoverageSetCore *) a_self);
 	blphp_core_initialized(o_self);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_init_move)
+ZEND_FUNCTION(bl_coverage_set_init_move)
 {
 	zend_object *o_self;
 	void *a_self;
@@ -1756,8 +1632,8 @@ ZEND_FUNCTION(bl_bit_set_init_move)
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLBitSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLCoverageSetCore)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1769,41 +1645,41 @@ ZEND_FUNCTION(bl_bit_set_init_move)
 		RETURN_THROWS();
 	}
 	a_self = blphp_core_for_init(o_self);
-	r = (zend_long) bl_bit_set_init_move((BLBitSetCore *) a_self, (BLBitSetCore *) a_other);
+	r = (zend_long) bl_coverage_set_init_move((BLCoverageSetCore *) a_self, (BLCoverageSetCore *) a_other);
 	blphp_core_initialized(o_self);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_init_range)
+ZEND_FUNCTION(bl_coverage_set_init_range)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_long l_start_bit;
-	uint32_t a_start_bit;
-	zend_long l_end_bit;
-	uint32_t a_end_bit;
+	zend_long l_range_start;
+	uint32_t a_range_start;
+	zend_long l_range_end;
+	uint32_t a_range_end;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-		Z_PARAM_LONG(l_start_bit)
-		Z_PARAM_LONG(l_end_bit)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_LONG(l_range_start)
+		Z_PARAM_LONG(l_range_end)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
-	if (!blphp_arg_u32(l_start_bit, 2, &a_start_bit)) {
+	if (!blphp_arg_u32(l_range_start, 2, &a_range_start)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_end_bit, 3, &a_end_bit)) {
+	if (!blphp_arg_u32(l_range_end, 3, &a_range_end)) {
 		RETURN_THROWS();
 	}
 	a_self = blphp_core_for_init(o_self);
-	r = (zend_long) bl_bit_set_init_range((BLBitSetCore *) a_self, (uint32_t) a_start_bit, (uint32_t) a_end_bit);
+	r = (zend_long) bl_coverage_set_init_range((BLCoverageSetCore *) a_self, (uint32_t) a_range_start, (uint32_t) a_range_end);
 	blphp_core_initialized(o_self);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_init_weak)
+ZEND_FUNCTION(bl_coverage_set_init_weak)
 {
 	zend_object *o_self;
 	void *a_self;
@@ -1812,8 +1688,8 @@ ZEND_FUNCTION(bl_bit_set_init_weak)
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
-		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLBitSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLCoverageSetCore)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1825,12 +1701,12 @@ ZEND_FUNCTION(bl_bit_set_init_weak)
 		RETURN_THROWS();
 	}
 	a_self = blphp_core_for_init(o_self);
-	r = (zend_long) bl_bit_set_init_weak((BLBitSetCore *) a_self, (const BLBitSetCore *) a_other);
+	r = (zend_long) bl_coverage_set_init_weak((BLCoverageSetCore *) a_self, (const BLCoverageSetCore *) a_other);
 	blphp_core_initialized(o_self);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_intersects)
+ZEND_FUNCTION(bl_coverage_set_intersects)
 {
 	zend_object *o_a;
 	void *a_a;
@@ -1839,8 +1715,8 @@ ZEND_FUNCTION(bl_bit_set_intersects)
 	bool r;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_OBJ_OF_CLASS(o_a, blphp_ce_BLBitSetCore)
-		Z_PARAM_OBJ_OF_CLASS(o_b, blphp_ce_BLBitSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_a, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_b, blphp_ce_BLCoverageSetCore)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1852,18 +1728,18 @@ ZEND_FUNCTION(bl_bit_set_intersects)
 	if (a_b == NULL) {
 		RETURN_THROWS();
 	}
-	r = bl_bit_set_intersects((const BLBitSetCore *) a_a, (const BLBitSetCore *) a_b);
+	r = bl_coverage_set_intersects((const BLCoverageSetCore *) a_a, (const BLCoverageSetCore *) a_b);
 	RETURN_BOOL(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_is_empty)
+ZEND_FUNCTION(bl_coverage_set_is_empty)
 {
 	zend_object *o_self;
 	void *a_self;
 	bool r;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1871,18 +1747,18 @@ ZEND_FUNCTION(bl_bit_set_is_empty)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	r = bl_bit_set_is_empty((const BLBitSetCore *) a_self);
+	r = bl_coverage_set_is_empty((const BLCoverageSetCore *) a_self);
 	RETURN_BOOL(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_optimize)
+ZEND_FUNCTION(bl_coverage_set_optimize)
 {
 	zend_object *o_self;
 	void *a_self;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1890,18 +1766,21 @@ ZEND_FUNCTION(bl_bit_set_optimize)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_set_optimize((BLBitSetCore *) a_self);
+	r = (zend_long) bl_coverage_set_optimize((BLCoverageSetCore *) a_self);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_reset)
+ZEND_FUNCTION(bl_coverage_set_remove)
 {
 	zend_object *o_self;
 	void *a_self;
+	zend_long l_index;
+	uint32_t a_index;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_LONG(l_index)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1909,18 +1788,27 @@ ZEND_FUNCTION(bl_bit_set_reset)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_set_reset((BLBitSetCore *) a_self);
+	if (!blphp_arg_u32(l_index, 2, &a_index)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_coverage_set_remove((BLCoverageSetCore *) a_self, (uint32_t) a_index);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_shrink)
+ZEND_FUNCTION(bl_coverage_set_remove_range)
 {
 	zend_object *o_self;
 	void *a_self;
+	zend_long l_range_start;
+	uint32_t a_range_start;
+	zend_long l_range_end;
+	uint32_t a_range_end;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitSetCore)
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_LONG(l_range_start)
+		Z_PARAM_LONG(l_range_end)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1928,11 +1816,95 @@ ZEND_FUNCTION(bl_bit_set_shrink)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_bit_set_shrink((BLBitSetCore *) a_self);
+	if (!blphp_arg_u32(l_range_start, 2, &a_range_start)) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_u32(l_range_end, 3, &a_range_end)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_coverage_set_remove_range((BLCoverageSetCore *) a_self, (uint32_t) a_range_start, (uint32_t) a_range_end);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_bit_set_subsumes)
+ZEND_FUNCTION(bl_coverage_set_remove_ranges)
+{
+	zend_object *o_self;
+	void *a_self;
+	HashTable *h_range_data;
+	zend_long l_range_count;
+	size_t c_range_count;
+	void *a_range_data = NULL;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_ARRAY_HT(h_range_data)
+		Z_PARAM_LONG(l_range_count)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		goto fail;
+	}
+	if (!blphp_arg_size(l_range_count, 3, &c_range_count)) {
+		goto fail;
+	}
+	if (!blphp_struct_array(&blphp_struct_BLCoverageSetRange, h_range_data, c_range_count, 2, &a_range_data)) {
+		goto fail;
+	}
+	r = (zend_long) bl_coverage_set_remove_ranges((BLCoverageSetCore *) a_self, (const BLCoverageSetRange *) a_range_data, c_range_count);
+	if (a_range_data != NULL) {
+		efree(a_range_data);
+	}
+	RETURN_LONG(r);
+
+fail:
+	if (a_range_data != NULL) {
+		efree(a_range_data);
+	}
+	RETURN_THROWS();
+}
+
+ZEND_FUNCTION(bl_coverage_set_reset)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_coverage_set_reset((BLCoverageSetCore *) a_self);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_coverage_set_shrink)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLCoverageSetCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_coverage_set_shrink((BLCoverageSetCore *) a_self);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_coverage_set_subsumes)
 {
 	zend_object *o_a;
 	void *a_a;
@@ -1941,8 +1913,8 @@ ZEND_FUNCTION(bl_bit_set_subsumes)
 	bool r;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_OBJ_OF_CLASS(o_a, blphp_ce_BLBitSetCore)
-		Z_PARAM_OBJ_OF_CLASS(o_b, blphp_ce_BLBitSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_a, blphp_ce_BLCoverageSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_b, blphp_ce_BLCoverageSetCore)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1954,7 +1926,7 @@ ZEND_FUNCTION(bl_bit_set_subsumes)
 	if (a_b == NULL) {
 		RETURN_THROWS();
 	}
-	r = bl_bit_set_subsumes((const BLBitSetCore *) a_a, (const BLBitSetCore *) a_b);
+	r = bl_coverage_set_subsumes((const BLCoverageSetCore *) a_a, (const BLCoverageSetCore *) a_b);
 	RETURN_BOOL(r);
 }
 

@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: ccc31be823de0670931b98e0b8400defb79bd118 */
+ * Stub hash: d5f002e028deda6122b7c36f999c21988b67c44a */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_font_apply_gpos, 0, 3, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, self, BLFontCore, 0)
@@ -127,9 +127,9 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_font_face_equals, 0, 2, _IS_B
 	ZEND_ARG_OBJ_INFO(0, b, BLFontFaceCore, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_font_face_get_character_coverage, 0, 2, IS_LONG, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_font_face_get_cmap_coverage, 0, 2, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, self, BLFontFaceCore, 0)
-	ZEND_ARG_OBJ_INFO(0, out, BLBitSetCore, 0)
+	ZEND_ARG_OBJ_INFO(0, out, BLCoverageSetCore, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_font_face_get_coverage_info, 0, 2, IS_LONG, 0)
@@ -336,18 +336,31 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_bl_font_manager_init_weak arginfo_bl_font_manager_assign_move
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_font_manager_query_face, 0, 5, IS_LONG, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_font_manager_query_face_cstr, 0, 4, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, self, BLFontManagerCore, 0)
 	ZEND_ARG_TYPE_INFO(0, name, IS_STRING, 0)
-	ZEND_ARG_TYPE_INFO(0, name_size, IS_LONG, 0)
-	ZEND_ARG_OBJ_INFO(0, properties, BLFontQueryProperties, 1)
+	ZEND_ARG_OBJ_INFO(0, properties, BLFontQueryProperties, 0)
 	ZEND_ARG_OBJ_INFO(0, out, BLFontFaceCore, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_font_manager_query_faces_by_family_name, 0, 4, IS_LONG, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_font_manager_query_face_view, 0, 5, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, self, BLFontManagerCore, 0)
 	ZEND_ARG_TYPE_INFO(0, name, IS_STRING, 0)
-	ZEND_ARG_TYPE_INFO(0, name_size, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, size, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO(0, properties, BLFontQueryProperties, 0)
+	ZEND_ARG_OBJ_INFO(0, out, BLFontFaceCore, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_font_manager_query_faces_by_family_name_cstr, 0, 3, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO(0, self, BLFontManagerCore, 0)
+	ZEND_ARG_TYPE_INFO(0, name, IS_STRING, 0)
+	ZEND_ARG_OBJ_INFO(0, out, BLArrayCore, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_font_manager_query_faces_by_family_name_view, 0, 4, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO(0, self, BLFontManagerCore, 0)
+	ZEND_ARG_TYPE_INFO(0, name, IS_STRING, 0)
+	ZEND_ARG_TYPE_INFO(0, size, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, out, BLArrayCore, 0)
 ZEND_END_ARG_INFO()
 
@@ -437,10 +450,17 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_font_variation_settings_set_value, 0, 3, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, self, BLFontVariationSettingsCore, 0)
 	ZEND_ARG_TYPE_INFO(0, variation_tag, IS_LONG, 0)
-	ZEND_ARG_TYPE_INFO(0, value, IS_DOUBLE, 0)
+	ZEND_ARG_TYPE_INFO(0, variation_value, IS_DOUBLE, 0)
 ZEND_END_ARG_INFO()
 
 #define arginfo_bl_font_variation_settings_shrink arginfo_bl_font_variation_settings_clear
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_glyph_buffer_assign_move, 0, 2, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO(0, self, BLGlyphBufferCore, 0)
+	ZEND_ARG_OBJ_INFO(0, other, BLGlyphBufferCore, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_bl_glyph_buffer_assign_weak arginfo_bl_glyph_buffer_assign_move
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_glyph_buffer_clear, 0, 1, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, self, BLGlyphBufferCore, 0)
@@ -454,14 +474,18 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_bl_glyph_buffer_init arginfo_bl_glyph_buffer_clear
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_glyph_buffer_init_move, 0, 2, IS_LONG, 0)
+#define arginfo_bl_glyph_buffer_init_move arginfo_bl_glyph_buffer_assign_move
+
+#define arginfo_bl_glyph_buffer_init_weak arginfo_bl_glyph_buffer_assign_move
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_glyph_buffer_make_mutable, 0, 4, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, self, BLGlyphBufferCore, 0)
-	ZEND_ARG_OBJ_INFO(0, other, BLGlyphBufferCore, 0)
+	ZEND_ARG_TYPE_INFO(1, content_out, IS_LONG, 1)
+	ZEND_ARG_TYPE_INFO(1, info_data_out, IS_LONG, 1)
+	ZEND_ARG_TYPE_INFO(1, placement_data_out, IS_LONG, 1)
 ZEND_END_ARG_INFO()
 
 #define arginfo_bl_glyph_buffer_reset arginfo_bl_glyph_buffer_clear
-
-#define arginfo_bl_glyph_buffer_reset_debug_sink arginfo_bl_glyph_buffer_clear
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_glyph_buffer_set_glyphs, 0, 3, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, self, BLGlyphBufferCore, 0)
@@ -499,7 +523,7 @@ ZEND_FUNCTION(bl_font_face_create_from_data);
 ZEND_FUNCTION(bl_font_face_create_from_file);
 ZEND_FUNCTION(bl_font_face_destroy);
 ZEND_FUNCTION(bl_font_face_equals);
-ZEND_FUNCTION(bl_font_face_get_character_coverage);
+ZEND_FUNCTION(bl_font_face_get_cmap_coverage);
 ZEND_FUNCTION(bl_font_face_get_coverage_info);
 ZEND_FUNCTION(bl_font_face_get_design_metrics);
 ZEND_FUNCTION(bl_font_face_get_face_info);
@@ -559,8 +583,10 @@ ZEND_FUNCTION(bl_font_manager_init);
 ZEND_FUNCTION(bl_font_manager_init_move);
 ZEND_FUNCTION(bl_font_manager_init_new);
 ZEND_FUNCTION(bl_font_manager_init_weak);
-ZEND_FUNCTION(bl_font_manager_query_face);
-ZEND_FUNCTION(bl_font_manager_query_faces_by_family_name);
+ZEND_FUNCTION(bl_font_manager_query_face_cstr);
+ZEND_FUNCTION(bl_font_manager_query_face_view);
+ZEND_FUNCTION(bl_font_manager_query_faces_by_family_name_cstr);
+ZEND_FUNCTION(bl_font_manager_query_faces_by_family_name_view);
 ZEND_FUNCTION(bl_font_manager_reset);
 ZEND_FUNCTION(bl_font_map_text_to_glyphs);
 ZEND_FUNCTION(bl_font_position_glyphs);
@@ -588,14 +614,17 @@ ZEND_FUNCTION(bl_font_variation_settings_remove_value);
 ZEND_FUNCTION(bl_font_variation_settings_reset);
 ZEND_FUNCTION(bl_font_variation_settings_set_value);
 ZEND_FUNCTION(bl_font_variation_settings_shrink);
+ZEND_FUNCTION(bl_glyph_buffer_assign_move);
+ZEND_FUNCTION(bl_glyph_buffer_assign_weak);
 ZEND_FUNCTION(bl_glyph_buffer_clear);
 ZEND_FUNCTION(bl_glyph_buffer_destroy);
 ZEND_FUNCTION(bl_glyph_buffer_get_flags);
 ZEND_FUNCTION(bl_glyph_buffer_get_size);
 ZEND_FUNCTION(bl_glyph_buffer_init);
 ZEND_FUNCTION(bl_glyph_buffer_init_move);
+ZEND_FUNCTION(bl_glyph_buffer_init_weak);
+ZEND_FUNCTION(bl_glyph_buffer_make_mutable);
 ZEND_FUNCTION(bl_glyph_buffer_reset);
-ZEND_FUNCTION(bl_glyph_buffer_reset_debug_sink);
 ZEND_FUNCTION(bl_glyph_buffer_set_glyphs);
 
 static const zend_function_entry ext_functions[] = {
@@ -629,7 +658,7 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(bl_font_face_create_from_file, arginfo_bl_font_face_create_from_file)
 	ZEND_FE(bl_font_face_destroy, arginfo_bl_font_face_destroy)
 	ZEND_FE(bl_font_face_equals, arginfo_bl_font_face_equals)
-	ZEND_FE(bl_font_face_get_character_coverage, arginfo_bl_font_face_get_character_coverage)
+	ZEND_FE(bl_font_face_get_cmap_coverage, arginfo_bl_font_face_get_cmap_coverage)
 	ZEND_FE(bl_font_face_get_coverage_info, arginfo_bl_font_face_get_coverage_info)
 	ZEND_FE(bl_font_face_get_design_metrics, arginfo_bl_font_face_get_design_metrics)
 	ZEND_FE(bl_font_face_get_face_info, arginfo_bl_font_face_get_face_info)
@@ -689,8 +718,10 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(bl_font_manager_init_move, arginfo_bl_font_manager_init_move)
 	ZEND_FE(bl_font_manager_init_new, arginfo_bl_font_manager_init_new)
 	ZEND_FE(bl_font_manager_init_weak, arginfo_bl_font_manager_init_weak)
-	ZEND_FE(bl_font_manager_query_face, arginfo_bl_font_manager_query_face)
-	ZEND_FE(bl_font_manager_query_faces_by_family_name, arginfo_bl_font_manager_query_faces_by_family_name)
+	ZEND_FE(bl_font_manager_query_face_cstr, arginfo_bl_font_manager_query_face_cstr)
+	ZEND_FE(bl_font_manager_query_face_view, arginfo_bl_font_manager_query_face_view)
+	ZEND_FE(bl_font_manager_query_faces_by_family_name_cstr, arginfo_bl_font_manager_query_faces_by_family_name_cstr)
+	ZEND_FE(bl_font_manager_query_faces_by_family_name_view, arginfo_bl_font_manager_query_faces_by_family_name_view)
 	ZEND_FE(bl_font_manager_reset, arginfo_bl_font_manager_reset)
 	ZEND_FE(bl_font_map_text_to_glyphs, arginfo_bl_font_map_text_to_glyphs)
 	ZEND_FE(bl_font_position_glyphs, arginfo_bl_font_position_glyphs)
@@ -718,14 +749,17 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(bl_font_variation_settings_reset, arginfo_bl_font_variation_settings_reset)
 	ZEND_FE(bl_font_variation_settings_set_value, arginfo_bl_font_variation_settings_set_value)
 	ZEND_FE(bl_font_variation_settings_shrink, arginfo_bl_font_variation_settings_shrink)
+	ZEND_FE(bl_glyph_buffer_assign_move, arginfo_bl_glyph_buffer_assign_move)
+	ZEND_FE(bl_glyph_buffer_assign_weak, arginfo_bl_glyph_buffer_assign_weak)
 	ZEND_FE(bl_glyph_buffer_clear, arginfo_bl_glyph_buffer_clear)
 	ZEND_FE(bl_glyph_buffer_destroy, arginfo_bl_glyph_buffer_destroy)
 	ZEND_FE(bl_glyph_buffer_get_flags, arginfo_bl_glyph_buffer_get_flags)
 	ZEND_FE(bl_glyph_buffer_get_size, arginfo_bl_glyph_buffer_get_size)
 	ZEND_FE(bl_glyph_buffer_init, arginfo_bl_glyph_buffer_init)
 	ZEND_FE(bl_glyph_buffer_init_move, arginfo_bl_glyph_buffer_init_move)
+	ZEND_FE(bl_glyph_buffer_init_weak, arginfo_bl_glyph_buffer_init_weak)
+	ZEND_FE(bl_glyph_buffer_make_mutable, arginfo_bl_glyph_buffer_make_mutable)
 	ZEND_FE(bl_glyph_buffer_reset, arginfo_bl_glyph_buffer_reset)
-	ZEND_FE(bl_glyph_buffer_reset_debug_sink, arginfo_bl_glyph_buffer_reset_debug_sink)
 	ZEND_FE(bl_glyph_buffer_set_glyphs, arginfo_bl_glyph_buffer_set_glyphs)
 	ZEND_FE_END
 };

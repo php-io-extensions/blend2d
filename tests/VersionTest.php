@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-it('declares BL_VERSION as Blend2D 0.21.3', function (): void {
-    expect(BL_VERSION)->toBe((0 << 16) | (21 << 8) | 3);
+it('declares BL_VERSION as Blend2D 0.22.0', function (): void {
+    expect(BL_VERSION)->toBe((0 << 16) | (22 << 8) | 0);
 });
 
 it('prints the extension version, the Blend2D version, both upstream commits and the JIT state', function (): void {
@@ -12,8 +12,8 @@ it('prints the extension version, the Blend2D version, both upstream commits and
     $info = ob_get_clean();
 
     expect($info)->toContain('0.11.0')
-        ->and($info)->toContain('0.21.3')
-        ->and($info)->toContain('58ca9460b4138af6e793184682e9324e0a8053b2')
-        ->and($info)->toContain('677a10bac2c24f7e068cf1f9e675bf51c7b534ea')
+        ->and($info)->toContain('0.22.0')
+        ->and($info)->toContain('284291fe2382a9d8697b33b40fc5cdbf0ec1b6f1')
+        ->and($info)->toContain('c5e044a02494a0f01c2399940b7cd50e59880d67')
         ->and($info)->toMatch('/JIT pipelines => enabled/');
 });

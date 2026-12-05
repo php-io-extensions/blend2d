@@ -113,7 +113,7 @@ function sweep_core(string $class, int $v): object
         match ($class) {
             'BLArrayCore' => bl_array_init($o, $v === 4 ? BL_OBJECT_TYPE_ARRAY_OBJECT : BL_OBJECT_TYPE_ARRAY_UINT8),
             'BLVarCore' => bl_var_init_null($o),
-            'BLBitSetBuilderCore', 'BLObjectCore' => null,
+            'BLObjectCore' => null,
             'BLRuntimeScopeCore' => bl_runtime_scope_begin($o),
             default => function_exists($init) ? $init($o) : null,
         };
@@ -132,13 +132,15 @@ function sweep_core(string $class, int $v): object
 function sweep_fill_core(object $o, int $v): void
 {
     static $png;
-    $font = '/System/Library/Fonts/Supplemental/Arial.ttf';
+    $font = is_file('/System/Library/Fonts/Supplemental/Arial.ttf')
+        ? '/System/Library/Fonts/Supplemental/Arial.ttf'
+        : '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf';
     if ($png === null) {
         $img = new BLImageCore();
         bl_image_init_as($img, 3, 3, BL_FORMAT_PRGB32);
         $codec = new BLImageCodecCore();
         bl_image_codec_init($codec);
-        bl_image_codec_find_by_name($codec, 'PNG', -1, null);
+        bl_image_codec_find_by_name_cstr($codec, 'PNG', null);
         $arr = new BLArrayCore();
         bl_array_init($arr, BL_OBJECT_TYPE_ARRAY_UINT8);
         bl_image_write_to_data($img, $arr, $codec);
@@ -156,8 +158,8 @@ function sweep_fill_core(object $o, int $v): void
             [new BLGradientStop(0.0, new BLRgba64(-1)), new BLGradientStop(1.0, new BLRgba64(0))], 2, null),
         $o instanceof BLPatternCore => bl_pattern_create($o, sweep_core('BLImageCore', 2), null, BL_EXTEND_MODE_REFLECT, null),
         $o instanceof BLBitArrayCore => bl_bit_array_fill_range($o, 0, 0) . bl_bit_array_resize($o, 100) . bl_bit_array_fill_range($o, 3, 70),
-        $o instanceof BLBitSetCore => bl_bit_set_add_range($o, 5, $v === 4 ? 0xFFFFFFF0 : 900),
-        $o instanceof BLImageCodecCore => bl_image_codec_find_by_name($o, $v === 4 ? 'JPEG' : 'PNG', -1, null),
+        $o instanceof BLCoverageSetCore => bl_coverage_set_add_range($o, 5, $v === 4 ? 0xFFFFFFF0 : 900),
+        $o instanceof BLImageCodecCore => bl_image_codec_find_by_name_cstr($o, $v === 4 ? 'JPEG' : 'PNG', null),
         $o instanceof BLImageDecoderCore => bl_image_codec_create_decoder(sweep_core('BLImageCodecCore', $v), $o) . bl_image_decoder_read_info($o, $info, $png, strlen($png)),
         $o instanceof BLImageEncoderCore => bl_image_codec_create_encoder(sweep_core('BLImageCodecCore', 2), $o),
         $o instanceof BLFontDataCore => is_file($font) ? bl_font_data_create_from_file($o, $font, 0) : null,
@@ -167,7 +169,8 @@ function sweep_fill_core(object $o, int $v): void
         $o instanceof BLFontManagerCore => bl_font_manager_create($o),
         $o instanceof BLFontFeatureSettingsCore => bl_font_feature_settings_set_value($o, 0x6C696761, 1),
         $o instanceof BLFontVariationSettingsCore => bl_font_variation_settings_set_value($o, 0x77676874, 700.0),
-        $o instanceof BLStrokeOptionsCore => ($o->width = $v === 4 ? 1e9 : 3.0) && ($o->miter_limit = $v === 4 ? NAN : 4.0),
+        $o instanceof BLStrokeOptionsCore => bl_stroke_options_set_width($o, $v === 4 ? 1e9 : 3.0) . bl_stroke_options_set_miter_limit($o, $v === 4 ? NAN : 4.0),
+        $o instanceof BLDirectoryIteratorCore => bl_directory_iterator_open($o, '.'),
         $o instanceof BLVarCore => bl_var_assign_double($o, $v === 4 ? NAN : 1.5),
         $o instanceof BLFileCore => bl_file_open($o, 'sweep.bin', BL_FILE_OPEN_READ | BL_FILE_OPEN_WRITE | BL_FILE_OPEN_CREATE),
         $o instanceof BLPixelConverterCore => sweep_converter($o, $v),
@@ -218,7 +221,7 @@ function sweep_draw_into(BLImageCore $img): void
         $ctx = new BLContextCore();
         bl_context_init_as($ctx, $img, null);
         bl_context_fill_all_rgba32($ctx, 0x80FF0000);
-        bl_context_fill_geometry_rgba32($ctx, BL_GEOMETRY_TYPE_CIRCLE, new BLCircle(4, 4, 3), 0xFF00FF00);
+        bl_context_fill_geometry_rgba32($ctx, BL_GEOMETRY_TYPE_CIRCLE_D, new BLCircle(4, 4, 3), 0xFF00FF00);
         bl_context_end($ctx);
     } catch (Throwable) {
     }
@@ -255,7 +258,12 @@ foreach ($functions as $fn) {
 while ($queue !== [] || $running !== []) {
     while ($queue !== [] && count($running) < 8) {
         $job = array_shift($queue);
-        $p = proc_open([PHP_BINARY, '-d', 'memory_limit=512M', __FILE__, '--one', $job], [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $pipes, $cwd);
+        $php = [PHP_BINARY, '-d', 'memory_limit=512M', __FILE__, '--one', $job];
+        $ext = getenv('BL_TEST_EXT');
+        if (is_string($ext) && $ext !== '') {
+            $php = [PHP_BINARY, '-n', '-d', 'extension=' . $ext, '-d', 'memory_limit=512M', __FILE__, '--one', $job];
+        }
+        $p = proc_open($php, [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $pipes, $cwd);
         $running[$job] = [$p, microtime(true)];
     }
     foreach ($running as $job => [$p, $start]) {

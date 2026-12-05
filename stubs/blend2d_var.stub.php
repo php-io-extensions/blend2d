@@ -2,6 +2,8 @@
 
 /** @generate-class-entries */
 
+function bl_object_destroy(object $self): int {}
+
 function bl_object_get_property_bool(object $self, string $name, int $name_size, ?bool &$value_out): int {}
 
 function bl_object_get_property_double(object $self, string $name, int $name_size, ?float &$value_out): int {}
@@ -13,6 +15,8 @@ function bl_object_get_property_int64(object $self, string $name, int $name_size
 function bl_object_get_property_uint32(object $self, string $name, int $name_size, ?int &$value_out): int {}
 
 function bl_object_get_property_uint64(object $self, string $name, int $name_size, ?int &$value_out): int {}
+
+function bl_object_is_external(object $self): bool {}
 
 function bl_object_reset(object $self): int {}
 

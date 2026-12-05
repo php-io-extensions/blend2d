@@ -122,6 +122,12 @@ ZEND_FUNCTION(bl_array_resize)
 	if (Z_TYPE_P(z_fill) != IS_NULL && !blphp_array_item(self, z_fill, 3, &fill)) {
 		RETURN_THROWS();
 	}
+	/* Growing an object array with NULL fill: Blend2D copies fill as object cores
+	   (core/array.cpp array_fill_objects). NULL is C's "zero the bytes" for plain items. */
+	if (fill == NULL && blphp_array_of_objects(self) && n > bl_array_get_size(self)) {
+		zend_argument_value_error(3, "must be an object core: growing an array of objects needs a fill item");
+		RETURN_THROWS();
+	}
 	RETURN_LONG((zend_long) bl_array_resize(self, n, fill));
 }
 
@@ -381,7 +387,7 @@ ZEND_FUNCTION(bl_array_assign_external_data)
 		RETURN_THROWS();
 	}
 	hold = blphp_external_hold(s);
-	r = bl_array_assign_external_data(self, ZSTR_VAL(s), size, capacity, (BLDataAccessFlags) flags, blphp_external_destroy, hold);
+	r = bl_array_assign_external_data(self, ZSTR_VAL(s), size, capacity, (BLDataAccessMode) flags, blphp_external_destroy, hold);
 	if (r != BL_SUCCESS) {
 		blphp_external_drop(hold);
 	}
@@ -410,38 +416,65 @@ ZEND_FUNCTION(bl_array_make_mutable)
 	RETURN_LONG((zend_long) r);
 }
 
-ZEND_FUNCTION(bl_array_modify_op)
+ZEND_FUNCTION(bl_array_append_uninitialized)
 {
 	zend_object *o_self;
-	zend_long l_op, l_n;
+	zend_long l_n;
 	zval *z_out;
 	BLArrayCore *self;
-	uint32_t op;
 	size_t n;
 	void *data = NULL;
 	BLResult r;
 
-	ZEND_PARSE_PARAMETERS_START(4, 4)
+	ZEND_PARSE_PARAMETERS_START(3, 3)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLArrayCore)
-		Z_PARAM_LONG(l_op)
 		Z_PARAM_LONG(l_n)
 		Z_PARAM_ZVAL(z_out)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
-	if ((self = blphp_core(o_self, 1)) == NULL || !blphp_arg_u32(l_op, 2, &op) || !blphp_array_count(l_n, 3, &n)) {
+	if ((self = blphp_core(o_self, 1)) == NULL || !blphp_array_count(l_n, 2, &n)) {
 		RETURN_THROWS();
 	}
 	if (blphp_array_of_objects(self)) {
 		zend_argument_value_error(1, "must be an array of plain items: the new object slots would be left unconstructed");
 		RETURN_THROWS();
 	}
-	r = bl_array_modify_op(self, (BLModifyOp) op, n, &data);
+	r = bl_array_append_uninitialized(self, n, &data);
 	ZEND_TRY_ASSIGN_REF_LONG(z_out, (zend_long) (uintptr_t) data);
 	RETURN_LONG((zend_long) r);
 }
 
-ZEND_FUNCTION(bl_array_insert_op)
+ZEND_FUNCTION(bl_array_assign_uninitialized)
+{
+	zend_object *o_self;
+	zend_long l_n;
+	zval *z_out;
+	BLArrayCore *self;
+	size_t n;
+	void *data = NULL;
+	BLResult r;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLArrayCore)
+		Z_PARAM_LONG(l_n)
+		Z_PARAM_ZVAL(z_out)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	if ((self = blphp_core(o_self, 1)) == NULL || !blphp_array_count(l_n, 2, &n)) {
+		RETURN_THROWS();
+	}
+	if (blphp_array_of_objects(self)) {
+		zend_argument_value_error(1, "must be an array of plain items: the new object slots would be left unconstructed");
+		RETURN_THROWS();
+	}
+	r = bl_array_assign_uninitialized(self, n, &data);
+	ZEND_TRY_ASSIGN_REF_LONG(z_out, (zend_long) (uintptr_t) data);
+	RETURN_LONG((zend_long) r);
+}
+
+ZEND_FUNCTION(bl_array_insert_uninitialized)
 {
 	zend_object *o_self;
 	zend_long l_index, l_n;
@@ -467,7 +500,7 @@ ZEND_FUNCTION(bl_array_insert_op)
 		zend_argument_value_error(1, "must be an array of plain items: the new object slots would be left unconstructed");
 		RETURN_THROWS();
 	}
-	r = bl_array_insert_op(self, index, n, &data);
+	r = bl_array_insert_uninitialized(self, index, n, &data);
 	ZEND_TRY_ASSIGN_REF_LONG(z_out, (zend_long) (uintptr_t) data);
 	RETURN_LONG((zend_long) r);
 }

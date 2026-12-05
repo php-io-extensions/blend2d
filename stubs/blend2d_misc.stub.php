@@ -34,6 +34,8 @@ function bl_random_next_uint64(?BLRandom &$self): int {}
 
 function bl_random_reset(?BLRandom &$self, int $seed): int {}
 
+function bl_result_as_string(int $result): string {}
+
 function bl_result_from_posix_error(int $e): int {}
 
 function bl_runtime_assertion_failure(string $file, int $line, string $msg): void {}

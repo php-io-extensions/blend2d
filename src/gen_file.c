@@ -13,6 +13,104 @@
 #include "classes.h"
 #include "../stubs/blend2d_file_arginfo.h"
 
+ZEND_FUNCTION(bl_directory_iterator_close)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLDirectoryIteratorCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_directory_iterator_close((BLDirectoryIteratorCore *) a_self);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_directory_iterator_init)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLDirectoryIteratorCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core_for_init(o_self);
+	r = (zend_long) bl_directory_iterator_init((BLDirectoryIteratorCore *) a_self);
+	blphp_core_initialized(o_self);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_directory_iterator_is_open)
+{
+	zend_object *o_self;
+	void *a_self;
+	bool r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLDirectoryIteratorCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = bl_directory_iterator_is_open((const BLDirectoryIteratorCore *) a_self);
+	RETURN_BOOL(r);
+}
+
+ZEND_FUNCTION(bl_directory_iterator_open)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_string *s_dir_path;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLDirectoryIteratorCore)
+		Z_PARAM_PATH_STR(s_dir_path)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (php_check_open_basedir(ZSTR_VAL(s_dir_path))) {
+		RETURN_LONG(BL_ERROR_ACCESS_DENIED);
+	}
+	r = (zend_long) bl_directory_iterator_open((BLDirectoryIteratorCore *) a_self, (const char *) ZSTR_VAL(s_dir_path));
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_directory_iterator_reset)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLDirectoryIteratorCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_directory_iterator_reset((BLDirectoryIteratorCore *) a_self);
+	RETURN_LONG(r);
+}
+
 ZEND_FUNCTION(bl_file_close)
 {
 	zend_object *o_self;
@@ -100,6 +198,25 @@ ZEND_FUNCTION(bl_file_init)
 	RETURN_LONG(r);
 }
 
+ZEND_FUNCTION(bl_file_is_open)
+{
+	zend_object *o_self;
+	void *a_self;
+	bool r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLFileCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = bl_file_is_open((const BLFileCore *) a_self);
+	RETURN_BOOL(r);
+}
+
 ZEND_FUNCTION(bl_file_open)
 {
 	zend_object *o_self;
@@ -180,7 +297,7 @@ ZEND_FUNCTION(bl_file_seek)
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_file_system_get_info)
+ZEND_FUNCTION(bl_file_system_get_file_info)
 {
 	zend_string *s_file_name;
 	zval *z_info_out;
@@ -201,7 +318,7 @@ ZEND_FUNCTION(bl_file_system_get_info)
 		&& !blphp_struct_from_object(&blphp_struct_BLFileInfo, Z_OBJ_P(Z_REFVAL_P(z_info_out)), &a_info_out, 2)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_file_system_get_info((const char *) ZSTR_VAL(s_file_name), &a_info_out);
+	r = (zend_long) bl_file_system_get_file_info((const char *) ZSTR_VAL(s_file_name), &a_info_out);
 	blphp_struct_assign_ref(&blphp_struct_BLFileInfo, &a_info_out, z_info_out);
 	RETURN_LONG(r);
 }

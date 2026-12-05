@@ -27,7 +27,7 @@ it('round-trips through every built-in codec it can write', function (string $na
     $img = bl_test_filled(0xFF336699);
     $codec = new BLImageCodecCore();
     bl_image_codec_init($codec);
-    expect(bl_image_codec_find_by_name($codec, $name, -1, null))->toBe(BL_SUCCESS);
+    expect(bl_image_codec_find_by_name_cstr($codec, $name, null))->toBe(BL_SUCCESS);
     $out = new BLArrayCore();
     bl_array_init($out, BL_OBJECT_TYPE_ARRAY_UINT8);
     expect(bl_image_write_to_data($img, $out, $codec))->toBe(BL_SUCCESS);
@@ -44,12 +44,27 @@ it('decodes a JPEG it did not write', function (): void {
     $codec = new BLImageCodecCore();
     bl_image_codec_init($codec);
 
-    expect(bl_image_codec_find_by_name($codec, 'JPEG', -1, null))->toBe(BL_SUCCESS)
-        ->and(bl_image_codec_find_by_extension($codec, 'jpg', -1, null))->toBe(BL_SUCCESS);
+    expect(bl_image_codec_find_by_name_cstr($codec, 'JPEG', null))->toBe(BL_SUCCESS)
+        ->and(bl_image_codec_find_by_extension_cstr($codec, 'jpg', null))->toBe(BL_SUCCESS);
     $dec = new BLImageDecoderCore();
     bl_image_decoder_init($dec);
     expect(bl_image_codec_create_decoder($codec, $dec))->toBe(BL_SUCCESS)
         ->and(bl_image_decoder_read_info($dec, $info, 'not a jpeg', 10))->not->toBe(BL_SUCCESS);
+});
+
+it('refuses encoding into an array that is not bytes', function (): void {
+    $img = bl_test_filled(0xFF336699);
+    $codec = new BLImageCodecCore();
+    bl_image_codec_init($codec);
+    expect(bl_image_codec_find_by_name_cstr($codec, 'PNG', null))->toBe(BL_SUCCESS);
+    $encoder = new BLImageEncoderCore();
+    bl_image_encoder_init($encoder);
+    expect(bl_image_codec_create_encoder($codec, $encoder))->toBe(BL_SUCCESS);
+    $objects = new BLArrayCore();
+    bl_array_init($objects, BL_OBJECT_TYPE_ARRAY_OBJECT);
+
+    expect(fn () => bl_image_write_to_data($img, $objects, $codec))->toThrow(ValueError::class)
+        ->and(fn () => bl_image_encoder_write_frame($encoder, $objects, $img))->toThrow(ValueError::class);
 });
 
 it('refuses a codec list that is not an array of codecs', function (): void {
@@ -91,14 +106,14 @@ it('refuses a pixel string too short for the image', function (): void {
     $short = str_repeat("\0", 10);
     $img = new BLImageCore();
 
-    expect(fn () => bl_image_init_as_from_data($img, 16, 16, BL_FORMAT_PRGB32, $short, 64, BL_DATA_ACCESS_RW))->toThrow(ValueError::class);
+    expect(fn () => bl_image_init_as_from_data($img, 16, 16, BL_FORMAT_PRGB32, $short, 64, BL_DATA_ACCESS_MODE_RW))->toThrow(ValueError::class);
 });
 
 it('keeps the pixel string alive after the PHP variable goes', function (): void {
     $make = function (): BLImageCore {
         $buf = str_repeat("\0", 4 * 4 * 4);
         $img = new BLImageCore();
-        bl_image_init_as_from_data($img, 4, 4, BL_FORMAT_PRGB32, $buf, 16, BL_DATA_ACCESS_RW);
+        bl_image_init_as_from_data($img, 4, 4, BL_FORMAT_PRGB32, $buf, 16, BL_DATA_ACCESS_MODE_RW);
 
         return $img;
     };
@@ -119,7 +134,7 @@ it('writes into a string that shares nothing with the caller\'s other copies', f
     $buf = str_repeat("\0", 4 * 4 * 4);
     $alias = $buf;
     $img = new BLImageCore();
-    bl_image_init_as_from_data($img, 4, 4, BL_FORMAT_PRGB32, $buf, 16, BL_DATA_ACCESS_RW);
+    bl_image_init_as_from_data($img, 4, 4, BL_FORMAT_PRGB32, $buf, 16, BL_DATA_ACCESS_MODE_RW);
     $ctx = new BLContextCore();
     bl_context_init_as($ctx, $img, null);
     bl_context_fill_all_rgba32($ctx, 0xFFFFFFFF);
@@ -146,12 +161,12 @@ it('converts pixels between formats', function (): void {
 it('works in caller memory given as an address, and returns data addresses by default', function () {
     $owner = new BLImageCore();
     $bytes = str_repeat("\0", 16);
-    bl_image_init_as_from_data($owner, 2, 2, BL_FORMAT_PRGB32, $bytes, 8, BL_DATA_ACCESS_RW);
+    bl_image_init_as_from_data($owner, 2, 2, BL_FORMAT_PRGB32, $bytes, 8, BL_DATA_ACCESS_MODE_RW);
     $d = new BLImageData();
     bl_image_get_data($owner, $d);
     $addr = $d->pixel_data;
     $view = new BLImageCore();
-    expect(bl_image_init_as_from_data($view, 2, 2, BL_FORMAT_PRGB32, $addr, 8, BL_DATA_ACCESS_RW))->toBe(BL_SUCCESS);
+    expect(bl_image_init_as_from_data($view, 2, 2, BL_FORMAT_PRGB32, $addr, 8, BL_DATA_ACCESS_MODE_RW))->toBe(BL_SUCCESS);
     $ctx = new BLContextCore();
     bl_context_init_as($ctx, $view, null);
     bl_context_set_comp_op($ctx, BL_COMP_OP_SRC_COPY);
@@ -164,7 +179,7 @@ it('works in caller memory given as an address, and returns data addresses by de
     bl_string_init_with_data($s, 'abc', 3);
     expect(bl_string_get_data($s))->toBeInt()->toBeGreaterThan(0);
     $zero = 0;
-    expect(fn () => bl_image_init_as_from_data(new BLImageCore(), 2, 2, BL_FORMAT_PRGB32, $zero, 8, BL_DATA_ACCESS_RW))->toThrow(ValueError::class);
+    expect(fn () => bl_image_init_as_from_data(new BLImageCore(), 2, 2, BL_FORMAT_PRGB32, $zero, 8, BL_DATA_ACCESS_MODE_RW))->toThrow(ValueError::class);
 });
 
 it('converts pixels between addresses, in C', function () {
@@ -184,10 +199,10 @@ it('converts pixels between addresses, in C', function () {
 
     $from = new BLImageCore();
     $src = "\x11\x22\x33\x44" . "\x55\x66\x77\x88";
-    bl_image_init_as_from_data($from, 2, 1, BL_FORMAT_PRGB32, $src, 8, BL_DATA_ACCESS_RW);
+    bl_image_init_as_from_data($from, 2, 1, BL_FORMAT_PRGB32, $src, 8, BL_DATA_ACCESS_MODE_RW);
     $to = new BLImageCore();
     $dstBytes = str_repeat("\0", 8);
-    bl_image_init_as_from_data($to, 2, 1, BL_FORMAT_PRGB32, $dstBytes, 8, BL_DATA_ACCESS_RW);
+    bl_image_init_as_from_data($to, 2, 1, BL_FORMAT_PRGB32, $dstBytes, 8, BL_DATA_ACCESS_MODE_RW);
     [$fd, $td] = [new BLImageData(), new BLImageData()];
     bl_image_get_data($from, $fd);
     bl_image_get_data($to, $td);

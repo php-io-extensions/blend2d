@@ -23,32 +23,32 @@ final class BLBitArrayCore
 }
 
 /**
- * A Blend2D BLBitSetBuilderCore: uninitialised until its init function runs (design spec, rule 3).
- *
- * @strict-properties
- * @not-serializable
- */
-final class BLBitSetBuilderCore
-{
-}
-
-/**
- * A Blend2D BLBitSetCore: uninitialised until its init function runs (design spec, rule 3).
- *
- * @strict-properties
- * @not-serializable
- */
-final class BLBitSetCore
-{
-}
-
-/**
  * A Blend2D BLContextCore: uninitialised until its init function runs (design spec, rule 3).
  *
  * @strict-properties
  * @not-serializable
  */
 final class BLContextCore
+{
+}
+
+/**
+ * A Blend2D BLCoverageSetCore: uninitialised until its init function runs (design spec, rule 3).
+ *
+ * @strict-properties
+ * @not-serializable
+ */
+final class BLCoverageSetCore
+{
+}
+
+/**
+ * A Blend2D BLDirectoryIteratorCore: uninitialised until its init function runs (design spec, rule 3).
+ *
+ * @strict-properties
+ * @not-serializable
+ */
+final class BLDirectoryIteratorCore
 {
 }
 
@@ -272,7 +272,7 @@ final class BLApproximationOptions
 {
     public int $flatten_mode;
     public int $offset_mode;
-    /** @var list<int|float> 6 elements */
+    /** @var list<int|float> 2 elements */
     public array $reserved_flags;
     public float $flatten_tolerance;
     public float $simplify_tolerance;
@@ -297,38 +297,6 @@ final class BLArc
     public float $sweep;
 
     public function __construct(float $cx = 0.0, float $cy = 0.0, float $rx = 0.0, float $ry = 0.0, float $start = 0.0, float $sweep = 0.0) {}
-}
-
-/**
- * C struct BLBitSetData: every argument not given is C's zero.
- *
- * @strict-properties
- * @not-serializable
- */
-final class BLBitSetData
-{
-    /** an address */
-    public int $segment_data;
-    public int $segment_count;
-    /** @var list<BLBitSetSegment> 3 elements */
-    public array $sso_segments;
-
-    public function __construct(int $segment_data = 0, int $segment_count = 0, ?array $sso_segments = null) {}
-}
-
-/**
- * C struct BLBitSetSegment: every argument not given is C's zero.
- *
- * @strict-properties
- * @not-serializable
- */
-final class BLBitSetSegment
-{
-    public int $_start_word;
-    /** @var list<int|float> 4 elements */
-    public array $_data;
-
-    public function __construct(int $_start_word = 0, ?array $_data = null) {}
 }
 
 /**
@@ -443,6 +411,20 @@ final class BLContextHints
 }
 
 /**
+ * C struct BLCoverageSetRange: every argument not given is C's zero.
+ *
+ * @strict-properties
+ * @not-serializable
+ */
+final class BLCoverageSetRange
+{
+    public int $start;
+    public int $end;
+
+    public function __construct(int $start = 0, int $end = 0) {}
+}
+
+/**
  * C struct BLEllipse: every argument not given is C's zero.
  *
  * @strict-properties
@@ -468,13 +450,14 @@ final class BLFileInfo
 {
     public int $size;
     public int $modified_time;
+    public int $permissions;
     public int $flags;
     public int $uid;
     public int $gid;
-    /** @var list<int|float> 5 elements */
+    /** @var list<int|float> 4 elements */
     public array $reserved;
 
-    public function __construct(int $size = 0, int $modified_time = 0, int $flags = 0, int $uid = 0, int $gid = 0, ?array $reserved = null) {}
+    public function __construct(int $size = 0, int $modified_time = 0, int $permissions = 0, int $flags = 0, int $uid = 0, int $gid = 0, ?array $reserved = null) {}
 }
 
 /**
@@ -571,10 +554,10 @@ final class BLFontFeatureSettingsView
     /** an address */
     public int $data;
     public int $size;
-    /** @var list<BLFontFeatureItem> 36 elements */
-    public array $sso_data;
+    /** @var list<BLFontFeatureItem> 80 elements */
+    public array $_decomposed_sso_data;
 
-    public function __construct(int $data = 0, int $size = 0, ?array $sso_data = null) {}
+    public function __construct(int $data = 0, int $size = 0, ?array $_decomposed_sso_data = null) {}
 }
 
 /**
@@ -690,10 +673,10 @@ final class BLFontVariationSettingsView
     /** an address */
     public int $data;
     public int $size;
-    /** @var list<BLFontVariationItem> 3 elements */
-    public array $sso_data;
+    /** @var list<BLFontVariationItem> 6 elements */
+    public array $_decomposed_sso_data;
 
-    public function __construct(int $data = 0, int $size = 0, ?array $sso_data = null) {}
+    public function __construct(int $data = 0, int $size = 0, ?array $_decomposed_sso_data = null) {}
 }
 
 /**
@@ -905,6 +888,34 @@ final class BLMatrix2D
 }
 
 /**
+ * C struct BLPathPosition: every argument not given is C's zero.
+ *
+ * @strict-properties
+ * @not-serializable
+ */
+final class BLPathPosition
+{
+    public int $vertex_offset;
+    public int $control_offset;
+
+    public function __construct(int $vertex_offset = 0, int $control_offset = 0) {}
+}
+
+/**
+ * C struct BLPathRegion: every argument not given is C's zero.
+ *
+ * @strict-properties
+ * @not-serializable
+ */
+final class BLPathRegion
+{
+    public BLPathPosition $start;
+    public BLPathPosition $end;
+
+    public function __construct(?BLPathPosition $start = null, ?BLPathPosition $end = null) {}
+}
+
+/**
  * C struct BLPixelConverterOptions: every argument not given is C's zero.
  *
  * @strict-properties
@@ -976,20 +987,6 @@ final class BLRandom
     public array $data;
 
     public function __construct(?array $data = null) {}
-}
-
-/**
- * C struct BLRange: every argument not given is C's zero.
- *
- * @strict-properties
- * @not-serializable
- */
-final class BLRange
-{
-    public int $start;
-    public int $end;
-
-    public function __construct(int $start = 0, int $end = 0) {}
 }
 
 /**
@@ -1182,6 +1179,21 @@ final class BLSizeI
     public int $h;
 
     public function __construct(int $w = 0, int $h = 0) {}
+}
+
+/**
+ * C struct BLStringView: every argument not given is C's zero.
+ *
+ * @strict-properties
+ * @not-serializable
+ */
+final class BLStringView
+{
+    /** an address */
+    public int $_data;
+    public int $_size;
+
+    public function __construct(int $_data = 0, int $_size = 0) {}
 }
 
 /**

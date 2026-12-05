@@ -478,6 +478,25 @@ ZEND_FUNCTION(bl_pattern_reset_image)
 	RETURN_LONG(r);
 }
 
+ZEND_FUNCTION(bl_pattern_reset_transform)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPatternCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_pattern_reset_transform((BLPatternCore *) a_self);
+	RETURN_LONG(r);
+}
+
 ZEND_FUNCTION(bl_pattern_set_area)
 {
 	zend_object *o_self;
@@ -559,6 +578,31 @@ ZEND_FUNCTION(bl_pattern_set_image)
 		RETURN_THROWS();
 	}
 	r = (zend_long) bl_pattern_set_image((BLPatternCore *) a_self, (const BLImageCore *) a_image, o_area != NULL ? &a_area : NULL);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_pattern_set_transform)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_object *o_transform;
+	BLMatrix2D a_transform;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPatternCore)
+		Z_PARAM_OBJ_OF_CLASS(o_transform, blphp_ce_BLMatrix2D)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_struct_from_object(&blphp_struct_BLMatrix2D, o_transform, &a_transform, 2)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_pattern_set_transform((BLPatternCore *) a_self, &a_transform);
 	RETURN_LONG(r);
 }
 

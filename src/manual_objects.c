@@ -77,19 +77,24 @@ static BLResult BL_CDECL blphp_glyph_sink(BLPathCore *path, const void *info, vo
 	return r;
 }
 
-static BLResult BL_CDECL blphp_stroke_sink(BLPathCore *a, BLPathCore *b, BLPathCore *c, size_t input_start, size_t input_end, void *user_data) BL_NOEXCEPT_C
+static BLResult BL_CDECL blphp_stroke_sink(BLPathCore *a, BLPathCore *b, BLPathCore *c, const BLPathRegion *input_region, void *user_data) BL_NOEXCEPT_C
 {
 	blphp_sink *sink = user_data;
-	zval argv[5];
+	zval argv[4];
 	BLResult r;
+	BLPathRegion region;
 
 	blphp_sink_path(sink, a, &argv[0]);
 	blphp_sink_path(sink, b, &argv[1]);
 	blphp_sink_path(sink, c, &argv[2]);
-	ZVAL_LONG(&argv[3], (zend_long) input_start);
-	ZVAL_LONG(&argv[4], (zend_long) input_end);
-	r = blphp_sink_call(sink, 5, argv);
-	for (int k = 0; k < 3; k++) {
+	if (input_region != NULL) {
+		region = *input_region;
+	} else {
+		memset(&region, 0, sizeof(region));
+	}
+	blphp_struct_new(&blphp_struct_BLPathRegion, &region, &argv[3]);
+	r = blphp_sink_call(sink, 4, argv);
+	for (int k = 0; k < 4; k++) {
 		zval_ptr_dtor(&argv[k]);
 	}
 	return r;
@@ -159,18 +164,16 @@ ZEND_FUNCTION(bl_font_get_glyph_run_outlines)
 
 ZEND_FUNCTION(bl_path_stroke_to_sink)
 {
-	zend_object *o_self, *o_range = NULL, *o_options, *o_approx = NULL, *o_a, *o_b, *o_c;
+	zend_object *o_self, *o_options, *o_approx = NULL, *o_a, *o_b, *o_c;
 	BLPathCore *self, *a, *b, *c;
 	BLStrokeOptionsCore *options;
-	BLRange range;
 	BLApproximationOptions approx;
 	blphp_sink sink;
 	BLResult r;
 
 	memset(&sink, 0, sizeof(sink));
-	ZEND_PARSE_PARAMETERS_START(8, 8)
+	ZEND_PARSE_PARAMETERS_START(7, 7)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
-		Z_PARAM_OBJ_OF_CLASS_OR_NULL(o_range, blphp_ce_BLRange)
 		Z_PARAM_OBJ_OF_CLASS(o_options, blphp_ce_BLStrokeOptionsCore)
 		Z_PARAM_OBJ_OF_CLASS_OR_NULL(o_approx, blphp_ce_BLApproximationOptions)
 		Z_PARAM_OBJ_OF_CLASS(o_a, blphp_ce_BLPathCore)
@@ -180,19 +183,16 @@ ZEND_FUNCTION(bl_path_stroke_to_sink)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
-	if ((self = blphp_core(o_self, 1)) == NULL || (options = blphp_core(o_options, 3)) == NULL
-			|| (a = blphp_core(o_a, 5)) == NULL || (b = blphp_core(o_b, 6)) == NULL || (c = blphp_core(o_c, 7)) == NULL) {
+	if ((self = blphp_core(o_self, 1)) == NULL || (options = blphp_core(o_options, 2)) == NULL
+			|| (a = blphp_core(o_a, 4)) == NULL || (b = blphp_core(o_b, 5)) == NULL || (c = blphp_core(o_c, 6)) == NULL) {
 		RETURN_THROWS();
 	}
 	/* Blend2D writes a, b and c while it reads self: four different paths. */
-	if (!blphp_distinct(o_self, o_a, 5) || !blphp_distinct(o_self, o_b, 6) || !blphp_distinct(o_self, o_c, 7)
-			|| !blphp_distinct(o_a, o_b, 6) || !blphp_distinct(o_a, o_c, 7) || !blphp_distinct(o_b, o_c, 7)) {
+	if (!blphp_distinct(o_self, o_a, 4) || !blphp_distinct(o_self, o_b, 5) || !blphp_distinct(o_self, o_c, 6)
+			|| !blphp_distinct(o_a, o_b, 5) || !blphp_distinct(o_a, o_c, 6) || !blphp_distinct(o_b, o_c, 6)) {
 		RETURN_THROWS();
 	}
-	if (o_range != NULL && !blphp_struct_from_object(&blphp_struct_BLRange, o_range, &range, 2)) {
-		RETURN_THROWS();
-	}
-	if (o_approx != NULL && !blphp_struct_from_object(&blphp_struct_BLApproximationOptions, o_approx, &approx, 4)) {
+	if (o_approx != NULL && !blphp_struct_from_object(&blphp_struct_BLApproximationOptions, o_approx, &approx, 3)) {
 		RETURN_THROWS();
 	}
 	sink.paths[0] = o_a;
@@ -201,74 +201,15 @@ ZEND_FUNCTION(bl_path_stroke_to_sink)
 	sink.cores[0] = a;
 	sink.cores[1] = b;
 	sink.cores[2] = c;
-	r = bl_path_stroke_to_sink(self, o_range != NULL ? &range : NULL, options, o_approx != NULL ? &approx : NULL, a, b, c, blphp_stroke_sink, &sink);
+	r = bl_path_stroke_to_sink(self, options, o_approx != NULL ? &approx : NULL, a, b, c, blphp_stroke_sink, &sink);
 	if (EG(exception)) {
 		RETURN_THROWS();
 	}
 	RETURN_LONG((zend_long) r);
 }
 
-/* The glyph buffer's held callable gets each debug message; Blend2D calls it while shaping. */
-static void BL_CDECL blphp_debug_sink(const char *message, size_t size, void *user_data) BL_NOEXCEPT_C
-{
-	blphp_core_obj *o = user_data;
-	zend_fcall_info fci;
-	zval arg, rv;
-
-	if (EG(exception) || Z_ISUNDEF(o->keep)) {
-		return;
-	}
-	ZVAL_STRINGL(&arg, message, size);
-	ZVAL_UNDEF(&rv);
-	fci.size = sizeof(fci);
-	ZVAL_COPY_VALUE(&fci.function_name, &o->keep);
-	fci.object = NULL;
-	fci.retval = &rv;
-	fci.param_count = 1;
-	fci.params = &arg;
-	fci.named_params = NULL;
-	zend_call_function(&fci, &o->keep_fcc);
-	zval_ptr_dtor(&rv);
-	zval_ptr_dtor(&arg);
-}
-
-ZEND_FUNCTION(bl_glyph_buffer_set_debug_sink)
-{
-	zend_object *o_self;
-	zend_fcall_info fci = empty_fcall_info;
-	zend_fcall_info_cache fcc = empty_fcall_info_cache;
-	BLGlyphBufferCore *self;
-	blphp_core_obj *o;
-	BLResult r;
-
-	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLGlyphBufferCore)
-		Z_PARAM_FUNC_OR_NULL(fci, fcc)
-	ZEND_PARSE_PARAMETERS_END();
-
-	blphp_external_drain();
-	if ((self = blphp_core(o_self, 1)) == NULL) {
-		RETURN_THROWS();
-	}
-	o = blphp_core_from(o_self);
-	if (!ZEND_FCI_INITIALIZED(fci)) {
-		/* null: Blend2D resets its sink (core/glyphbuffer.cpp), and the held callable goes. */
-		r = bl_glyph_buffer_set_debug_sink(self, NULL, NULL);
-		zval_ptr_dtor(&o->keep);
-		ZVAL_UNDEF(&o->keep);
-		RETURN_LONG((zend_long) r);
-	}
-	r = bl_glyph_buffer_set_debug_sink(self, blphp_debug_sink, o);
-	if (r == BL_SUCCESS) {
-		zval_ptr_dtor(&o->keep);
-		ZVAL_COPY(&o->keep, &fci.function_name);
-		o->keep_fcc = fcc;
-	}
-	RETURN_LONG((zend_long) r);
-}
-
 /* ------------------------------------------------------------------------------------------------
- * Objects written through a BLUnknown self: a BLVarCore, or an object of the source's class.
+ * Objects written through a BLObjectCore self: a BLVarCore, or an object of the source's class.
  * --------------------------------------------------------------------------------------------- */
 
 /* The self an init function writes: an object core class (initialised or not), matching rule 3. */

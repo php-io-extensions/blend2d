@@ -31,13 +31,15 @@ ZEND_FUNCTION(bl_path_get_vertex_data)
 	if ((self = blphp_core(o_self, 1)) == NULL) {
 		RETURN_THROWS();
 	}
-	blphp_struct_list(&blphp_struct_BLPoint, bl_path_get_vertex_data(self), bl_path_get_size(self), return_value);
+	blphp_struct_list(&blphp_struct_BLPoint, bl_path_get_vertex_data(self), bl_path_get_vertex_count(self), return_value);
 }
 
-ZEND_FUNCTION(bl_path_get_command_data)
+ZEND_FUNCTION(bl_path_get_control_data_rev)
 {
 	zend_object *o_self;
 	BLPathCore *self;
+	const uint8_t *rev;
+	size_t n;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
@@ -47,7 +49,9 @@ ZEND_FUNCTION(bl_path_get_command_data)
 	if ((self = blphp_core(o_self, 1)) == NULL) {
 		RETURN_THROWS();
 	}
-	RETURN_STRINGL((const char *) bl_path_get_command_data(self), bl_path_get_size(self));
+	rev = bl_path_get_control_data_rev(self);
+	n = bl_path_get_control_data_size(self);
+	RETURN_STRINGL((const char *) (rev - n), n);
 }
 
 ZEND_FUNCTION(bl_string_get_data)
@@ -178,7 +182,7 @@ ZEND_FUNCTION(bl_bit_array_get_data)
 {
 	zend_object *o_self;
 	BLBitArrayCore *self;
-	const uint32_t *words;
+	const BLBitWord *words;
 	size_t count;
 
 	ZEND_PARSE_PARAMETERS_START(1, 1)
@@ -190,7 +194,7 @@ ZEND_FUNCTION(bl_bit_array_get_data)
 		RETURN_THROWS();
 	}
 	words = bl_bit_array_get_data(self);
-	count = bl_bit_array_get_word_count(self);
+	count = bl_bit_array_get_size_in_words(self);
 	array_init_size(return_value, (uint32_t) count);
 	for (size_t k = 0; k < count; k++) {
 		add_next_index_long(return_value, (zend_long) words[k]);
@@ -222,140 +226,148 @@ ZEND_FUNCTION(bl_context_get_target_image)
  * Writable pointers
  * --------------------------------------------------------------------------------------------- */
 
-ZEND_FUNCTION(bl_string_make_mutable)
+ZEND_FUNCTION(bl_stroke_options_get_dash_array)
 {
 	zend_object *o_self;
-	zval *z_out;
-	BLStringCore *self;
-	char *data = NULL;
-	BLResult r;
+	BLStrokeOptionsCore *self;
+	const float *dash;
+	size_t n;
 
-	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
-		Z_PARAM_ZVAL(z_out)
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStrokeOptionsCore)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
 	if ((self = blphp_core(o_self, 1)) == NULL) {
 		RETURN_THROWS();
 	}
-	r = bl_string_make_mutable(self, &data);
-	ZEND_TRY_ASSIGN_REF_LONG(z_out, (zend_long) (uintptr_t) data);
-	RETURN_LONG((zend_long) r);
-}
-
-ZEND_FUNCTION(bl_string_modify_op)
-{
-	zend_object *o_self;
-	zend_long l_op, l_n;
-	zval *z_out;
-	BLStringCore *self;
-	uint32_t op;
-	size_t n;
-	char *data = NULL;
-	BLResult r;
-
-	ZEND_PARSE_PARAMETERS_START(4, 4)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
-		Z_PARAM_LONG(l_op)
-		Z_PARAM_LONG(l_n)
-		Z_PARAM_ZVAL(z_out)
-	ZEND_PARSE_PARAMETERS_END();
-
-	blphp_external_drain();
-	if ((self = blphp_core(o_self, 1)) == NULL || !blphp_arg_u32(l_op, 2, &op) || !blphp_arg_size(l_n, 3, &n)) {
-		RETURN_THROWS();
+	dash = bl_stroke_options_get_dash_array(self);
+	n = bl_stroke_options_get_dash_count(self);
+	array_init_size(return_value, (uint32_t) n);
+	for (size_t k = 0; k < n; k++) {
+		add_next_index_double(return_value, (double) dash[k]);
 	}
-	r = bl_string_modify_op(self, (BLModifyOp) op, n, &data);
-	ZEND_TRY_ASSIGN_REF_LONG(z_out, (zend_long) (uintptr_t) data);
-	RETURN_LONG((zend_long) r);
 }
 
-ZEND_FUNCTION(bl_string_insert_op)
+ZEND_FUNCTION(bl_directory_iterator_next)
 {
 	zend_object *o_self;
-	zend_long l_index, l_n;
-	zval *z_out;
-	BLStringCore *self;
-	size_t index, n;
-	char *data = NULL;
+	zval *z_name, *z_info;
+	BLDirectoryIteratorCore *self;
+	BLStringView name;
+	BLFileInfo info;
 	BLResult r;
 
-	ZEND_PARSE_PARAMETERS_START(4, 4)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStringCore)
-		Z_PARAM_LONG(l_index)
-		Z_PARAM_LONG(l_n)
-		Z_PARAM_ZVAL(z_out)
-	ZEND_PARSE_PARAMETERS_END();
-
-	blphp_external_drain();
-	if ((self = blphp_core(o_self, 1)) == NULL || !blphp_arg_size(l_index, 2, &index) || !blphp_arg_size(l_n, 3, &n)
-			|| !blphp_insert_index(index, bl_string_get_size(self), 2)) {
-		RETURN_THROWS();
-	}
-	r = bl_string_insert_op(self, index, n, &data);
-	ZEND_TRY_ASSIGN_REF_LONG(z_out, (zend_long) (uintptr_t) data);
-	RETURN_LONG((zend_long) r);
-}
-
-ZEND_FUNCTION(bl_bit_array_replace_op)
-{
-	zend_object *o_self;
-	zend_long l_bits;
-	zval *z_out;
-	BLBitArrayCore *self;
-	uint32_t bits;
-	uint32_t *data = NULL;
-	BLResult r;
-
+	memset(&name, 0, sizeof(name));
+	memset(&info, 0, sizeof(info));
 	ZEND_PARSE_PARAMETERS_START(3, 3)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLBitArrayCore)
-		Z_PARAM_LONG(l_bits)
-		Z_PARAM_ZVAL(z_out)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLDirectoryIteratorCore)
+		Z_PARAM_ZVAL(z_name)
+		Z_PARAM_ZVAL(z_info)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
-	if ((self = blphp_core(o_self, 1)) == NULL || !blphp_arg_u32(l_bits, 2, &bits)) {
+	if ((self = blphp_core(o_self, 1)) == NULL) {
 		RETURN_THROWS();
 	}
-	r = bl_bit_array_replace_op(self, bits, &data);
-	ZEND_TRY_ASSIGN_REF_LONG(z_out, (zend_long) (uintptr_t) data);
+	r = bl_directory_iterator_next(self, &name, &info);
+	if (r == BL_SUCCESS) {
+		zend_string *s = zend_string_init(name._data != NULL ? name._data : "", name._size, 0);
+		ZEND_TRY_ASSIGN_REF_STR(z_name, s);
+		blphp_struct_assign_ref(&blphp_struct_BLFileInfo, &info, z_info);
+	}
 	RETURN_LONG((zend_long) r);
 }
 
-ZEND_FUNCTION(bl_path_modify_op)
+/* Blend2D leaves the new vertices and reverse control bytes uninitialised. LINE consumes one
+   vertex and one command byte; leftover command bytes are CLOSE (no vertex), leftover vertices
+   stay at (0, 0) with no command, so Blend2D can iterate the path until the caller writes it. */
+static void blphp_path_fill_uninitialized(BLPoint *vtx, uint8_t *ctrl_rev, size_t vertices, size_t control)
+{
+	size_t v_left = vertices;
+	size_t c_left = control;
+	uint8_t *rev = ctrl_rev;
+
+	if (vtx != NULL && vertices != 0) {
+		memset(vtx, 0, vertices * sizeof(BLPoint));
+	}
+	while (c_left >= 1 && v_left >= 1) {
+		rev[-1] = BL_PATH_CMD_LINE;
+		rev--;
+		c_left--;
+		v_left--;
+	}
+	while (c_left >= 1) {
+		rev[-1] = BL_PATH_CMD_CLOSE;
+		rev--;
+		c_left--;
+	}
+}
+
+ZEND_FUNCTION(bl_path_add_uninitialized)
 {
 	zend_object *o_self;
-	zend_long l_op, l_n;
-	zval *z_cmd, *z_vtx;
+	zend_long l_vertices, l_control;
+	zval *z_vtx, *z_ctrl;
 	BLPathCore *self;
-	uint32_t op;
-	size_t n;
-	uint8_t *cmd = NULL;
+	size_t vertices, control;
 	BLPoint *vtx = NULL;
+	uint8_t *ctrl = NULL;
 	BLResult r;
 
 	ZEND_PARSE_PARAMETERS_START(5, 5)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
-		Z_PARAM_LONG(l_op)
-		Z_PARAM_LONG(l_n)
-		Z_PARAM_ZVAL(z_cmd)
+		Z_PARAM_LONG(l_vertices)
+		Z_PARAM_LONG(l_control)
 		Z_PARAM_ZVAL(z_vtx)
+		Z_PARAM_ZVAL(z_ctrl)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
-	if ((self = blphp_core(o_self, 1)) == NULL || !blphp_arg_u32(l_op, 2, &op) || !blphp_arg_size(l_n, 3, &n)) {
+	if ((self = blphp_core(o_self, 1)) == NULL || !blphp_arg_size(l_vertices, 2, &vertices)
+			|| !blphp_arg_size(l_control, 3, &control)) {
 		RETURN_THROWS();
 	}
-	r = bl_path_modify_op(self, (BLModifyOp) op, n, &cmd, &vtx);
-	/* Blend2D leaves the n new commands and vertices for the caller to write; until written through
-	   the addresses they are MOVE commands at (0, 0), so the path stays one Blend2D can read. */
-	if (r == BL_SUCCESS && cmd != NULL && vtx != NULL) {
-		memset(cmd, BL_PATH_CMD_MOVE, n);
-		memset(vtx, 0, n * sizeof(BLPoint));
+	r = bl_path_add_uninitialized(self, vertices, control, &vtx, &ctrl);
+	if (r == BL_SUCCESS && vtx != NULL && ctrl != NULL) {
+		blphp_path_fill_uninitialized(vtx, ctrl, vertices, control);
 	}
-	ZEND_TRY_ASSIGN_REF_LONG(z_cmd, (zend_long) (uintptr_t) cmd);
 	ZEND_TRY_ASSIGN_REF_LONG(z_vtx, (zend_long) (uintptr_t) vtx);
+	ZEND_TRY_ASSIGN_REF_LONG(z_ctrl, (zend_long) (uintptr_t) ctrl);
+	RETURN_LONG((zend_long) r);
+}
+
+ZEND_FUNCTION(bl_path_init_uninitialized)
+{
+	zend_object *o_self;
+	zend_long l_vertices, l_control;
+	zval *z_vtx, *z_ctrl;
+	BLPathCore *self;
+	size_t vertices, control;
+	BLPoint *vtx = NULL;
+	uint8_t *ctrl = NULL;
+	BLResult r;
+
+	ZEND_PARSE_PARAMETERS_START(5, 5)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
+		Z_PARAM_LONG(l_vertices)
+		Z_PARAM_LONG(l_control)
+		Z_PARAM_ZVAL(z_vtx)
+		Z_PARAM_ZVAL(z_ctrl)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	if (!blphp_arg_size(l_vertices, 2, &vertices) || !blphp_arg_size(l_control, 3, &control)) {
+		RETURN_THROWS();
+	}
+	self = blphp_core_for_init(o_self);
+	r = bl_path_init_uninitialized(self, vertices, control, &vtx, &ctrl);
+	blphp_core_initialized(o_self);
+	if (r == BL_SUCCESS && vtx != NULL && ctrl != NULL) {
+		blphp_path_fill_uninitialized(vtx, ctrl, vertices, control);
+	}
+	ZEND_TRY_ASSIGN_REF_LONG(z_vtx, (zend_long) (uintptr_t) vtx);
+	ZEND_TRY_ASSIGN_REF_LONG(z_ctrl, (zend_long) (uintptr_t) ctrl);
 	RETURN_LONG((zend_long) r);
 }
 
@@ -366,19 +378,19 @@ ZEND_FUNCTION(bl_path_modify_op)
 /* Appends segments held in memory to a path: `segments` kinds at `kinds`, one byte each, the SVG
    letters M L Q C Z, and their numbers at `numbers`, `count` 64-bit floats in machine order (two
    for M and L, four for Q, six for C, none for Z). The path gets what the same bl_path_move_to,
-   _line_to, _quad_to, _cubic_to and _close calls would give it, from one bl_path_modify_op: one
-   command and one vertex a point, a quad as QUAD, ON, a cubic as CUBIC, CUBIC, ON, and a close as
-   CLOSE at (NaN, NaN). Both addresses are trusted. The kinds and the count are checked before the
-   path is touched. */
+   _line_to, _quad_to, _cubic_to and _close calls would give it, from one bl_path_add_uninitialized:
+   one command byte per segment (written into reverse control data), MOVE/LINE one vertex, QUAD two,
+   CUBIC three, CLOSE none. Both addresses are trusted. The kinds and the count are checked before
+   the path is touched. */
 ZEND_FUNCTION(blphp_path_append_segments)
 {
 	zend_object *o_self;
 	zend_long l_kinds, l_segments, l_numbers, l_count;
 	BLPathCore *self;
-	size_t segments, count, used = 0, vertices = 0, i, k;
+	size_t segments, count, used = 0, vertices = 0, i;
 	const uint8_t *kinds;
 	const char *numbers;
-	uint8_t *cmd = NULL;
+	uint8_t *ctrl = NULL;
 	BLPoint *vtx = NULL;
 	BLResult r;
 
@@ -413,7 +425,7 @@ ZEND_FUNCTION(blphp_path_append_segments)
 			case 'M': case 'L': points = 1; takes = 2; break;
 			case 'Q': points = 2; takes = 4; break;
 			case 'C': points = 3; takes = 6; break;
-			case 'Z': points = 1; takes = 0; break;
+			case 'Z': points = 0; takes = 0; break;
 			default:
 				zend_argument_value_error(2, "must hold the kinds M, L, Q, C and Z only, segment %zu is byte %u", i, (unsigned) kinds[i]);
 				RETURN_THROWS();
@@ -433,36 +445,29 @@ ZEND_FUNCTION(blphp_path_append_segments)
 		RETURN_LONG((zend_long) BL_SUCCESS);
 	}
 
-	r = bl_path_modify_op(self, BL_MODIFY_OP_APPEND_GROW, vertices, &cmd, &vtx);
+	r = bl_path_add_uninitialized(self, vertices, segments, &vtx, &ctrl);
 	if (r != BL_SUCCESS) {
 		RETURN_LONG((zend_long) r);
 	}
-	for (i = 0, k = 0; i < segments; i++) {
-		size_t points = 1;
-		uint8_t first = BL_PATH_CMD_ON;
+	for (i = 0; i < segments; i++) {
+		size_t points = 0;
+		uint8_t cmd = BL_PATH_CMD_LINE;
 
 		switch (kinds[i]) {
-			case 'M': first = BL_PATH_CMD_MOVE; break;
-			case 'Q': first = BL_PATH_CMD_QUAD; points = 2; break;
-			case 'C': first = BL_PATH_CMD_CUBIC; points = 3; break;
-			case 'Z':
-				cmd[k] = BL_PATH_CMD_CLOSE;
-				vtx[k].x = NAN;
-				vtx[k].y = NAN;
-				k++;
-				continue;
+			case 'M': cmd = BL_PATH_CMD_MOVE; points = 1; break;
+			case 'L': cmd = BL_PATH_CMD_LINE; points = 1; break;
+			case 'Q': cmd = BL_PATH_CMD_QUAD; points = 2; break;
+			case 'C': cmd = BL_PATH_CMD_CUBIC; points = 3; break;
+			case 'Z': cmd = BL_PATH_CMD_CLOSE; points = 0; break;
 		}
-		/* A BLPoint is two doubles, x then y; memcpy asks nothing of the source's alignment. */
-		memcpy(&vtx[k], numbers, points * sizeof(BLPoint));
-		numbers += points * sizeof(BLPoint);
-		cmd[k] = first;
-		if (points == 2) {
-			cmd[k + 1] = BL_PATH_CMD_ON;
-		} else if (points == 3) {
-			cmd[k + 1] = BL_PATH_CMD_CUBIC;
-			cmd[k + 2] = BL_PATH_CMD_ON;
+		if (points != 0) {
+			/* A BLPoint is two doubles, x then y; memcpy asks nothing of the source's alignment. */
+			memcpy(vtx, numbers, points * sizeof(BLPoint));
+			numbers += points * sizeof(BLPoint);
+			vtx += points;
 		}
-		k += points;
+		ctrl[-1] = cmd;
+		ctrl--;
 	}
 	RETURN_LONG((zend_long) BL_SUCCESS);
 }
@@ -546,10 +551,10 @@ static void blphp_image_from_data(INTERNAL_FUNCTION_PARAMETERS, bool init)
 		}
 		if (init) {
 			self = blphp_core_for_init(o_self);
-			r = bl_image_init_as_from_data(self, w, h, (BLFormat) format, (void *) (uintptr_t) address, (intptr_t) l_stride, (BLDataAccessFlags) flags, NULL, NULL);
+			r = bl_image_init_as_from_data(self, w, h, (BLFormat) format, (void *) (uintptr_t) address, (intptr_t) l_stride, (BLDataAccessMode) flags, NULL, NULL);
 			blphp_core_initialized(o_self);
 		} else {
-			r = bl_image_create_from_data(self, w, h, (BLFormat) format, (void *) (uintptr_t) address, (intptr_t) l_stride, (BLDataAccessFlags) flags, NULL, NULL);
+			r = bl_image_create_from_data(self, w, h, (BLFormat) format, (void *) (uintptr_t) address, (intptr_t) l_stride, (BLDataAccessMode) flags, NULL, NULL);
 		}
 		RETURN_LONG((zend_long) r);
 	}
@@ -559,10 +564,10 @@ static void blphp_image_from_data(INTERNAL_FUNCTION_PARAMETERS, bool init)
 	hold = blphp_external_hold(s);
 	if (init) {
 		self = blphp_core_for_init(o_self);
-		r = bl_image_init_as_from_data(self, w, h, (BLFormat) format, pixels, (intptr_t) l_stride, (BLDataAccessFlags) flags, blphp_external_destroy, hold);
+		r = bl_image_init_as_from_data(self, w, h, (BLFormat) format, pixels, (intptr_t) l_stride, (BLDataAccessMode) flags, blphp_external_destroy, hold);
 		blphp_core_initialized(o_self);
 	} else {
-		r = bl_image_create_from_data(self, w, h, (BLFormat) format, pixels, (intptr_t) l_stride, (BLDataAccessFlags) flags, blphp_external_destroy, hold);
+		r = bl_image_create_from_data(self, w, h, (BLFormat) format, pixels, (intptr_t) l_stride, (BLDataAccessMode) flags, blphp_external_destroy, hold);
 	}
 	/* A failed call never calls the destroy function (core/image.cpp): the hold is the binding's. */
 	if (r != BL_SUCCESS) {

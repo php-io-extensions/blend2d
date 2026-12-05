@@ -3470,6 +3470,25 @@ ZEND_FUNCTION(bl_context_reset)
 	RETURN_LONG(r);
 }
 
+ZEND_FUNCTION(bl_context_reset_stroke_dash_array)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLContextCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_context_reset_stroke_dash_array((BLContextCore *) a_self);
+	RETURN_LONG(r);
+}
+
 ZEND_FUNCTION(bl_context_restore)
 {
 	zend_object *o_self;
@@ -3809,7 +3828,7 @@ ZEND_FUNCTION(bl_context_set_flatten_tolerance)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_context_set_flatten_tolerance((BLContextCore *) a_self, a_tolerance);
+	r = (zend_long) bl_context_set_flatten_tolerance((BLContextCore *) a_self, (float) a_tolerance);
 	RETURN_LONG(r);
 }
 
@@ -3967,7 +3986,44 @@ ZEND_FUNCTION(bl_context_set_stroke_caps)
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_context_set_stroke_dash_array)
+ZEND_FUNCTION(bl_context_set_stroke_dash_array_data)
+{
+	zend_object *o_self;
+	void *a_self;
+	HashTable *h_data;
+	zend_long l_size;
+	size_t c_size;
+	void *a_data = NULL;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLContextCore)
+		Z_PARAM_ARRAY_HT(h_data)
+		Z_PARAM_LONG(l_size)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		goto fail;
+	}
+	if (!blphp_arg_size(l_size, 3, &c_size) || !blphp_arg_floats(h_data, c_size, 2, (float **) &a_data)) {
+		goto fail;
+	}
+	r = (zend_long) bl_context_set_stroke_dash_array_data((BLContextCore *) a_self, (const float *) a_data, c_size);
+	if (a_data != NULL) {
+		efree(a_data);
+	}
+	RETURN_LONG(r);
+
+fail:
+	if (a_data != NULL) {
+		efree(a_data);
+	}
+	RETURN_THROWS();
+}
+
+ZEND_FUNCTION(bl_context_set_stroke_dash_array_object)
 {
 	zend_object *o_self;
 	void *a_self;
@@ -3989,7 +4045,7 @@ ZEND_FUNCTION(bl_context_set_stroke_dash_array)
 	if (a_dash_array == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_context_set_stroke_dash_array((BLContextCore *) a_self, (const BLArrayCore *) a_dash_array);
+	r = (zend_long) bl_context_set_stroke_dash_array_object((BLContextCore *) a_self, (const BLArrayCore *) a_dash_array);
 	RETURN_LONG(r);
 }
 
@@ -4010,7 +4066,7 @@ ZEND_FUNCTION(bl_context_set_stroke_dash_offset)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_context_set_stroke_dash_offset((BLContextCore *) a_self, a_dash_offset);
+	r = (zend_long) bl_context_set_stroke_dash_offset((BLContextCore *) a_self, (float) a_dash_offset);
 	RETURN_LONG(r);
 }
 
@@ -4056,7 +4112,7 @@ ZEND_FUNCTION(bl_context_set_stroke_miter_limit)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_context_set_stroke_miter_limit((BLContextCore *) a_self, a_miter_limit);
+	r = (zend_long) bl_context_set_stroke_miter_limit((BLContextCore *) a_self, (float) a_miter_limit);
 	RETURN_LONG(r);
 }
 
@@ -4257,7 +4313,7 @@ ZEND_FUNCTION(bl_context_set_stroke_width)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_context_set_stroke_width((BLContextCore *) a_self, a_width);
+	r = (zend_long) bl_context_set_stroke_width((BLContextCore *) a_self, (float) a_width);
 	RETURN_LONG(r);
 }
 

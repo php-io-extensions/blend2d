@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 0250df5753f167741bbb6c07bf758e403e98b1fe */
+ * Stub hash: b62aa5cf45e6c7c7d30c5a06a4682c4b3b8b5ff7 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_pattern_assign_deep, 0, 2, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, self, BLPatternCore, 0)
@@ -60,6 +60,8 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_bl_pattern_reset_image arginfo_bl_pattern_destroy
 
+#define arginfo_bl_pattern_reset_transform arginfo_bl_pattern_destroy
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_pattern_set_area, 0, 2, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, self, BLPatternCore, 0)
 	ZEND_ARG_OBJ_INFO(0, area, BLRectI, 0)
@@ -74,6 +76,11 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_pattern_set_image, 0, 3, IS_L
 	ZEND_ARG_OBJ_INFO(0, self, BLPatternCore, 0)
 	ZEND_ARG_OBJ_INFO(0, image, BLImageCore, 1)
 	ZEND_ARG_OBJ_INFO(0, area, BLRectI, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_pattern_set_transform, 0, 2, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO(0, self, BLPatternCore, 0)
+	ZEND_ARG_OBJ_INFO(0, transform, BLMatrix2D, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_FUNCTION(bl_pattern_assign_deep);
@@ -94,9 +101,11 @@ ZEND_FUNCTION(bl_pattern_init_weak);
 ZEND_FUNCTION(bl_pattern_reset);
 ZEND_FUNCTION(bl_pattern_reset_area);
 ZEND_FUNCTION(bl_pattern_reset_image);
+ZEND_FUNCTION(bl_pattern_reset_transform);
 ZEND_FUNCTION(bl_pattern_set_area);
 ZEND_FUNCTION(bl_pattern_set_extend_mode);
 ZEND_FUNCTION(bl_pattern_set_image);
+ZEND_FUNCTION(bl_pattern_set_transform);
 
 static const zend_function_entry ext_functions[] = {
 	ZEND_FE(bl_pattern_assign_deep, arginfo_bl_pattern_assign_deep)
@@ -117,8 +126,10 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(bl_pattern_reset, arginfo_bl_pattern_reset)
 	ZEND_FE(bl_pattern_reset_area, arginfo_bl_pattern_reset_area)
 	ZEND_FE(bl_pattern_reset_image, arginfo_bl_pattern_reset_image)
+	ZEND_FE(bl_pattern_reset_transform, arginfo_bl_pattern_reset_transform)
 	ZEND_FE(bl_pattern_set_area, arginfo_bl_pattern_set_area)
 	ZEND_FE(bl_pattern_set_extend_mode, arginfo_bl_pattern_set_extend_mode)
 	ZEND_FE(bl_pattern_set_image, arginfo_bl_pattern_set_image)
+	ZEND_FE(bl_pattern_set_transform, arginfo_bl_pattern_set_transform)
 	ZEND_FE_END
 };

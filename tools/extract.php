@@ -34,13 +34,29 @@ $enums = [];
 $current = '';
 foreach ($ast['inner'] as $n) {
     $file = $n['loc']['file'] ?? $n['loc']['spellingLoc']['file'] ?? $n['loc']['expansionLoc']['file'] ?? null;
-    if ($file !== null) {
+    /* BL_DEFINE_ENUM expands through a typedef; clang attributes that loc to scratch space.
+       Keep the previous header so following decls stay in their file. */
+    if ($file !== null && $file !== '<scratch space>') {
         $current = $file;
+    } elseif (! str_contains($current, '/lib/blend2d/blend2d/')) {
+        /* First Blend2D decl after C library headers: loc.file is often empty and only
+           includedFrom names the umbrella (bl_runtime_assertion_failure in api.h). */
+        $inc = $n['loc']['includedFrom']['file'] ?? $n['loc']['expansionLoc']['includedFrom']['file'] ?? null;
+        if (is_string($inc) && str_contains($inc, '/lib/blend2d/blend2d/')) {
+            $current = $inc;
+        }
     }
-    if (! str_contains($current, '/lib/blend2d/blend2d/')) {
+    $in_blend2d = str_contains($current, '/lib/blend2d/blend2d/');
+    /* Macro-expanded BL_DEFINE_ENUM decls sit in clang scratch space; still take their constants. */
+    if (! $in_blend2d && ($n['kind'] ?? '') !== 'EnumDecl') {
         continue;
     }
-    $header = substr($current, strpos($current, '/lib/blend2d/blend2d/') + strlen('/lib/blend2d/blend2d/'));
+    $header = $in_blend2d
+        ? substr($current, strpos($current, '/lib/blend2d/blend2d/') + strlen('/lib/blend2d/blend2d/'))
+        : 'core/api.h';
+    if ($header === 'blend2d.h') {
+        $header = 'core/api.h';
+    }
     switch ($n['kind']) {
         case 'FunctionDecl':
             if (! str_starts_with($n['name'] ?? '', 'bl_') || ($n['storageClass'] ?? '') === 'static' || ($n['inline'] ?? false)) {
@@ -78,17 +94,44 @@ foreach ($ast['inner'] as $n) {
             }
             $structs[$n['name']] = ['tag' => $n['tagUsed'], 'anonymous_union' => $union, 'fields' => $fields, 'header' => $header];
             break;
-        case 'EnumDecl':
-            if (! isset($n['name'])) {
+        case 'TypedefDecl':
+            /* C typedef of an anonymous struct (BLStringView in span.h); RecordDecl has no name. */
+            if (! isset($n['name']) || ! str_starts_with($n['name'], 'BL')) {
                 break;
             }
+            foreach ($n['inner'] ?? [] as $inner) {
+                if (($inner['kind'] ?? '') !== 'RecordDecl' || ! ($inner['completeDefinition'] ?? false)) {
+                    continue;
+                }
+                $fields = [];
+                foreach ($inner['inner'] ?? [] as $f) {
+                    if ($f['kind'] === 'FieldDecl') {
+                        $fields[] = ['name' => $f['name'] ?? '', 'type' => $f['type']['qualType'], 'canon' => $f['type']['desugaredQualType'] ?? $f['type']['qualType']];
+                    }
+                }
+                if ($fields !== []) {
+                    $structs[$n['name']] = ['tag' => $inner['tagUsed'] ?? 'struct', 'anonymous_union' => false, 'fields' => $fields, 'header' => $header];
+                }
+            }
+            break;
+        case 'EnumDecl':
             $values = [];
             foreach ($n['inner'] ?? [] as $c) {
                 if ($c['kind'] === 'EnumConstantDecl') {
                     $values[] = $c['name'];
                 }
             }
-            $enums[$n['name']] = ['values' => $values, 'header' => $header];
+            if ($values === []) {
+                break;
+            }
+            $name = $n['name'] ?? '';
+            if ($name === '') {
+                $name = $values[0];
+            }
+            if (! $in_blend2d && ! str_starts_with((string) $name, 'BL') && ! str_starts_with($values[0], 'BL_')) {
+                break;
+            }
+            $enums[$name] = ['values' => $values, 'header' => $header];
             break;
     }
 }

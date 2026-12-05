@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: bf4bc97191347f37b9b1fe4c9f5005567a6df3a2 */
+ * Stub hash: a210652871acbcbd7ec457523bd7c5d1a6831a89 */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_BLApproximationOptions___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, flatten_mode, IS_LONG, 0, "0")
@@ -17,17 +17,6 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_BLArc___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, ry, IS_DOUBLE, 0, "0.0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, start, IS_DOUBLE, 0, "0.0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, sweep, IS_DOUBLE, 0, "0.0")
-ZEND_END_ARG_INFO()
-
-ZEND_BEGIN_ARG_INFO_EX(arginfo_class_BLBitSetData___construct, 0, 0, 0)
-	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, segment_data, IS_LONG, 0, "0")
-	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, segment_count, IS_LONG, 0, "0")
-	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, sso_segments, IS_ARRAY, 1, "null")
-ZEND_END_ARG_INFO()
-
-ZEND_BEGIN_ARG_INFO_EX(arginfo_class_BLBitSetSegment___construct, 0, 0, 0)
-	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, _start_word, IS_LONG, 0, "0")
-	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, _data, IS_ARRAY, 1, "null")
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_BLBox___construct, 0, 0, 0)
@@ -75,6 +64,11 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_BLContextHints___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, hints, IS_ARRAY, 1, "null")
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_BLCoverageSetRange___construct, 0, 0, 0)
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, start, IS_LONG, 0, "0")
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, end, IS_LONG, 0, "0")
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_BLEllipse___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, cx, IS_DOUBLE, 0, "0.0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, cy, IS_DOUBLE, 0, "0.0")
@@ -85,6 +79,7 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_BLFileInfo___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, size, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, modified_time, IS_LONG, 0, "0")
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, permissions, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, flags, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, uid, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, gid, IS_LONG, 0, "0")
@@ -136,7 +131,7 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_BLFontFeatureSettingsView___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, data, IS_LONG, 0, "0")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, size, IS_LONG, 0, "0")
-	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, sso_data, IS_ARRAY, 1, "null")
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, _decomposed_sso_data, IS_ARRAY, 1, "null")
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_BLFontMatrix___construct, 0, 0, 0)
@@ -269,6 +264,16 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_BLMatrix2D___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, m21, IS_DOUBLE, 0, "0.0")
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_BLPathPosition___construct, 0, 0, 0)
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, vertex_offset, IS_LONG, 0, "0")
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, control_offset, IS_LONG, 0, "0")
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_BLPathRegion___construct, 0, 0, 0)
+	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, start, BLPathPosition, 1, "null")
+	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, end, BLPathPosition, 1, "null")
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_BLPixelConverterOptions___construct, 0, 0, 0)
 	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, origin, BLPointI, 1, "null")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, gap, IS_LONG, 0, "0")
@@ -294,11 +299,6 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_BLRadialGradientValues___construct, 0, 0, 0
 ZEND_END_ARG_INFO()
 
 #define arginfo_class_BLRandom___construct arginfo_class_BLContextCookie___construct
-
-ZEND_BEGIN_ARG_INFO_EX(arginfo_class_BLRange___construct, 0, 0, 0)
-	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, start, IS_LONG, 0, "0")
-	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, end, IS_LONG, 0, "0")
-ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_BLRect___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, x, IS_DOUBLE, 0, "0.0")
@@ -385,6 +385,11 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_BLSizeI___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, h, IS_LONG, 0, "0")
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_BLStringView___construct, 0, 0, 0)
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, _data, IS_LONG, 0, "0")
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, _size, IS_LONG, 0, "0")
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_BLTextMetrics___construct, 0, 0, 0)
 	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, advance, BLPoint, 1, "null")
 	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, leading_bearing, BLPoint, 1, "null")
@@ -403,8 +408,6 @@ ZEND_END_ARG_INFO()
 
 ZEND_METHOD(BLApproximationOptions, __construct);
 ZEND_METHOD(BLArc, __construct);
-ZEND_METHOD(BLBitSetData, __construct);
-ZEND_METHOD(BLBitSetSegment, __construct);
 ZEND_METHOD(BLBox, __construct);
 ZEND_METHOD(BLBoxI, __construct);
 ZEND_METHOD(BLCircle, __construct);
@@ -412,6 +415,7 @@ ZEND_METHOD(BLConicGradientValues, __construct);
 ZEND_METHOD(BLContextCookie, __construct);
 ZEND_METHOD(BLContextCreateInfo, __construct);
 ZEND_METHOD(BLContextHints, __construct);
+ZEND_METHOD(BLCoverageSetRange, __construct);
 ZEND_METHOD(BLEllipse, __construct);
 ZEND_METHOD(BLFileInfo, __construct);
 ZEND_METHOD(BLFontCoverageInfo, __construct);
@@ -438,12 +442,13 @@ ZEND_METHOD(BLImageInfo, __construct);
 ZEND_METHOD(BLLine, __construct);
 ZEND_METHOD(BLLinearGradientValues, __construct);
 ZEND_METHOD(BLMatrix2D, __construct);
+ZEND_METHOD(BLPathPosition, __construct);
+ZEND_METHOD(BLPathRegion, __construct);
 ZEND_METHOD(BLPixelConverterOptions, __construct);
 ZEND_METHOD(BLPoint, __construct);
 ZEND_METHOD(BLPointI, __construct);
 ZEND_METHOD(BLRadialGradientValues, __construct);
 ZEND_METHOD(BLRandom, __construct);
-ZEND_METHOD(BLRange, __construct);
 ZEND_METHOD(BLRect, __construct);
 ZEND_METHOD(BLRectI, __construct);
 ZEND_METHOD(BLRgba, __construct);
@@ -455,6 +460,7 @@ ZEND_METHOD(BLRuntimeResourceInfo, __construct);
 ZEND_METHOD(BLRuntimeSystemInfo, __construct);
 ZEND_METHOD(BLSize, __construct);
 ZEND_METHOD(BLSizeI, __construct);
+ZEND_METHOD(BLStringView, __construct);
 ZEND_METHOD(BLTextMetrics, __construct);
 ZEND_METHOD(BLTriangle, __construct);
 
@@ -465,16 +471,6 @@ static const zend_function_entry class_BLApproximationOptions_methods[] = {
 
 static const zend_function_entry class_BLArc_methods[] = {
 	ZEND_ME(BLArc, __construct, arginfo_class_BLArc___construct, ZEND_ACC_PUBLIC)
-	ZEND_FE_END
-};
-
-static const zend_function_entry class_BLBitSetData_methods[] = {
-	ZEND_ME(BLBitSetData, __construct, arginfo_class_BLBitSetData___construct, ZEND_ACC_PUBLIC)
-	ZEND_FE_END
-};
-
-static const zend_function_entry class_BLBitSetSegment_methods[] = {
-	ZEND_ME(BLBitSetSegment, __construct, arginfo_class_BLBitSetSegment___construct, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -510,6 +506,11 @@ static const zend_function_entry class_BLContextCreateInfo_methods[] = {
 
 static const zend_function_entry class_BLContextHints_methods[] = {
 	ZEND_ME(BLContextHints, __construct, arginfo_class_BLContextHints___construct, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_BLCoverageSetRange_methods[] = {
+	ZEND_ME(BLCoverageSetRange, __construct, arginfo_class_BLCoverageSetRange___construct, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -643,6 +644,16 @@ static const zend_function_entry class_BLMatrix2D_methods[] = {
 	ZEND_FE_END
 };
 
+static const zend_function_entry class_BLPathPosition_methods[] = {
+	ZEND_ME(BLPathPosition, __construct, arginfo_class_BLPathPosition___construct, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_BLPathRegion_methods[] = {
+	ZEND_ME(BLPathRegion, __construct, arginfo_class_BLPathRegion___construct, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
 static const zend_function_entry class_BLPixelConverterOptions_methods[] = {
 	ZEND_ME(BLPixelConverterOptions, __construct, arginfo_class_BLPixelConverterOptions___construct, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
@@ -665,11 +676,6 @@ static const zend_function_entry class_BLRadialGradientValues_methods[] = {
 
 static const zend_function_entry class_BLRandom_methods[] = {
 	ZEND_ME(BLRandom, __construct, arginfo_class_BLRandom___construct, ZEND_ACC_PUBLIC)
-	ZEND_FE_END
-};
-
-static const zend_function_entry class_BLRange_methods[] = {
-	ZEND_ME(BLRange, __construct, arginfo_class_BLRange___construct, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -728,6 +734,11 @@ static const zend_function_entry class_BLSizeI_methods[] = {
 	ZEND_FE_END
 };
 
+static const zend_function_entry class_BLStringView_methods[] = {
+	ZEND_ME(BLStringView, __construct, arginfo_class_BLStringView___construct, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
 static const zend_function_entry class_BLTextMetrics_methods[] = {
 	ZEND_ME(BLTextMetrics, __construct, arginfo_class_BLTextMetrics___construct, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
@@ -758,31 +769,31 @@ static zend_class_entry *register_class_BLBitArrayCore(void)
 	return class_entry;
 }
 
-static zend_class_entry *register_class_BLBitSetBuilderCore(void)
-{
-	zend_class_entry ce, *class_entry;
-
-	INIT_CLASS_ENTRY(ce, "BLBitSetBuilderCore", NULL);
-	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NO_DYNAMIC_PROPERTIES|ZEND_ACC_NOT_SERIALIZABLE);
-
-	return class_entry;
-}
-
-static zend_class_entry *register_class_BLBitSetCore(void)
-{
-	zend_class_entry ce, *class_entry;
-
-	INIT_CLASS_ENTRY(ce, "BLBitSetCore", NULL);
-	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NO_DYNAMIC_PROPERTIES|ZEND_ACC_NOT_SERIALIZABLE);
-
-	return class_entry;
-}
-
 static zend_class_entry *register_class_BLContextCore(void)
 {
 	zend_class_entry ce, *class_entry;
 
 	INIT_CLASS_ENTRY(ce, "BLContextCore", NULL);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NO_DYNAMIC_PROPERTIES|ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_BLCoverageSetCore(void)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "BLCoverageSetCore", NULL);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NO_DYNAMIC_PROPERTIES|ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_BLDirectoryIteratorCore(void)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "BLDirectoryIteratorCore", NULL);
 	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NO_DYNAMIC_PROPERTIES|ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;
@@ -1090,56 +1101,6 @@ static zend_class_entry *register_class_BLArc(void)
 	return class_entry;
 }
 
-static zend_class_entry *register_class_BLBitSetData(void)
-{
-	zend_class_entry ce, *class_entry;
-
-	INIT_CLASS_ENTRY(ce, "BLBitSetData", class_BLBitSetData_methods);
-	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NO_DYNAMIC_PROPERTIES|ZEND_ACC_NOT_SERIALIZABLE);
-
-	zval property_segment_data_default_value;
-	ZVAL_UNDEF(&property_segment_data_default_value);
-	zend_string *property_segment_data_name = zend_string_init("segment_data", sizeof("segment_data") - 1, 1);
-	zend_declare_typed_property(class_entry, property_segment_data_name, &property_segment_data_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
-	zend_string_release(property_segment_data_name);
-
-	zval property_segment_count_default_value;
-	ZVAL_UNDEF(&property_segment_count_default_value);
-	zend_string *property_segment_count_name = zend_string_init("segment_count", sizeof("segment_count") - 1, 1);
-	zend_declare_typed_property(class_entry, property_segment_count_name, &property_segment_count_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
-	zend_string_release(property_segment_count_name);
-
-	zval property_sso_segments_default_value;
-	ZVAL_UNDEF(&property_sso_segments_default_value);
-	zend_string *property_sso_segments_name = zend_string_init("sso_segments", sizeof("sso_segments") - 1, 1);
-	zend_declare_typed_property(class_entry, property_sso_segments_name, &property_sso_segments_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_ARRAY));
-	zend_string_release(property_sso_segments_name);
-
-	return class_entry;
-}
-
-static zend_class_entry *register_class_BLBitSetSegment(void)
-{
-	zend_class_entry ce, *class_entry;
-
-	INIT_CLASS_ENTRY(ce, "BLBitSetSegment", class_BLBitSetSegment_methods);
-	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NO_DYNAMIC_PROPERTIES|ZEND_ACC_NOT_SERIALIZABLE);
-
-	zval property__start_word_default_value;
-	ZVAL_UNDEF(&property__start_word_default_value);
-	zend_string *property__start_word_name = zend_string_init("_start_word", sizeof("_start_word") - 1, 1);
-	zend_declare_typed_property(class_entry, property__start_word_name, &property__start_word_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
-	zend_string_release(property__start_word_name);
-
-	zval property__data_default_value;
-	ZVAL_UNDEF(&property__data_default_value);
-	zend_string *property__data_name = zend_string_init("_data", sizeof("_data") - 1, 1);
-	zend_declare_typed_property(class_entry, property__data_name, &property__data_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_ARRAY));
-	zend_string_release(property__data_name);
-
-	return class_entry;
-}
-
 static zend_class_entry *register_class_BLBox(void)
 {
 	zend_class_entry ce, *class_entry;
@@ -1355,6 +1316,28 @@ static zend_class_entry *register_class_BLContextHints(void)
 	return class_entry;
 }
 
+static zend_class_entry *register_class_BLCoverageSetRange(void)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "BLCoverageSetRange", class_BLCoverageSetRange_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NO_DYNAMIC_PROPERTIES|ZEND_ACC_NOT_SERIALIZABLE);
+
+	zval property_start_default_value;
+	ZVAL_UNDEF(&property_start_default_value);
+	zend_string *property_start_name = zend_string_init("start", sizeof("start") - 1, 1);
+	zend_declare_typed_property(class_entry, property_start_name, &property_start_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
+	zend_string_release(property_start_name);
+
+	zval property_end_default_value;
+	ZVAL_UNDEF(&property_end_default_value);
+	zend_string *property_end_name = zend_string_init("end", sizeof("end") - 1, 1);
+	zend_declare_typed_property(class_entry, property_end_name, &property_end_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
+	zend_string_release(property_end_name);
+
+	return class_entry;
+}
+
 static zend_class_entry *register_class_BLEllipse(void)
 {
 	zend_class_entry ce, *class_entry;
@@ -1407,6 +1390,12 @@ static zend_class_entry *register_class_BLFileInfo(void)
 	zend_string *property_modified_time_name = zend_string_init("modified_time", sizeof("modified_time") - 1, 1);
 	zend_declare_typed_property(class_entry, property_modified_time_name, &property_modified_time_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
 	zend_string_release(property_modified_time_name);
+
+	zval property_permissions_default_value;
+	ZVAL_UNDEF(&property_permissions_default_value);
+	zend_string *property_permissions_name = zend_string_init("permissions", sizeof("permissions") - 1, 1);
+	zend_declare_typed_property(class_entry, property_permissions_name, &property_permissions_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
+	zend_string_release(property_permissions_name);
 
 	zval property_flags_default_value;
 	ZVAL_UNDEF(&property_flags_default_value);
@@ -1687,11 +1676,11 @@ static zend_class_entry *register_class_BLFontFeatureSettingsView(void)
 	zend_declare_typed_property(class_entry, property_size_name, &property_size_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
 	zend_string_release(property_size_name);
 
-	zval property_sso_data_default_value;
-	ZVAL_UNDEF(&property_sso_data_default_value);
-	zend_string *property_sso_data_name = zend_string_init("sso_data", sizeof("sso_data") - 1, 1);
-	zend_declare_typed_property(class_entry, property_sso_data_name, &property_sso_data_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_ARRAY));
-	zend_string_release(property_sso_data_name);
+	zval property__decomposed_sso_data_default_value;
+	ZVAL_UNDEF(&property__decomposed_sso_data_default_value);
+	zend_string *property__decomposed_sso_data_name = zend_string_init("_decomposed_sso_data", sizeof("_decomposed_sso_data") - 1, 1);
+	zend_declare_typed_property(class_entry, property__decomposed_sso_data_name, &property__decomposed_sso_data_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_ARRAY));
+	zend_string_release(property__decomposed_sso_data_name);
 
 	return class_entry;
 }
@@ -1943,11 +1932,11 @@ static zend_class_entry *register_class_BLFontVariationSettingsView(void)
 	zend_declare_typed_property(class_entry, property_size_name, &property_size_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
 	zend_string_release(property_size_name);
 
-	zval property_sso_data_default_value;
-	ZVAL_UNDEF(&property_sso_data_default_value);
-	zend_string *property_sso_data_name = zend_string_init("sso_data", sizeof("sso_data") - 1, 1);
-	zend_declare_typed_property(class_entry, property_sso_data_name, &property_sso_data_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_ARRAY));
-	zend_string_release(property_sso_data_name);
+	zval property__decomposed_sso_data_default_value;
+	ZVAL_UNDEF(&property__decomposed_sso_data_default_value);
+	zend_string *property__decomposed_sso_data_name = zend_string_init("_decomposed_sso_data", sizeof("_decomposed_sso_data") - 1, 1);
+	zend_declare_typed_property(class_entry, property__decomposed_sso_data_name, &property__decomposed_sso_data_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_ARRAY));
+	zend_string_release(property__decomposed_sso_data_name);
 
 	return class_entry;
 }
@@ -2426,6 +2415,52 @@ static zend_class_entry *register_class_BLMatrix2D(void)
 	return class_entry;
 }
 
+static zend_class_entry *register_class_BLPathPosition(void)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "BLPathPosition", class_BLPathPosition_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NO_DYNAMIC_PROPERTIES|ZEND_ACC_NOT_SERIALIZABLE);
+
+	zval property_vertex_offset_default_value;
+	ZVAL_UNDEF(&property_vertex_offset_default_value);
+	zend_string *property_vertex_offset_name = zend_string_init("vertex_offset", sizeof("vertex_offset") - 1, 1);
+	zend_declare_typed_property(class_entry, property_vertex_offset_name, &property_vertex_offset_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
+	zend_string_release(property_vertex_offset_name);
+
+	zval property_control_offset_default_value;
+	ZVAL_UNDEF(&property_control_offset_default_value);
+	zend_string *property_control_offset_name = zend_string_init("control_offset", sizeof("control_offset") - 1, 1);
+	zend_declare_typed_property(class_entry, property_control_offset_name, &property_control_offset_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
+	zend_string_release(property_control_offset_name);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_BLPathRegion(void)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "BLPathRegion", class_BLPathRegion_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NO_DYNAMIC_PROPERTIES|ZEND_ACC_NOT_SERIALIZABLE);
+
+	zval property_start_default_value;
+	ZVAL_UNDEF(&property_start_default_value);
+	zend_string *property_start_name = zend_string_init("start", sizeof("start") - 1, 1);
+	zend_string *property_start_class_BLPathPosition = zend_string_init("BLPathPosition", sizeof("BLPathPosition")-1, 1);
+	zend_declare_typed_property(class_entry, property_start_name, &property_start_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_CLASS(property_start_class_BLPathPosition, 0, 0));
+	zend_string_release(property_start_name);
+
+	zval property_end_default_value;
+	ZVAL_UNDEF(&property_end_default_value);
+	zend_string *property_end_name = zend_string_init("end", sizeof("end") - 1, 1);
+	zend_string *property_end_class_BLPathPosition = zend_string_init("BLPathPosition", sizeof("BLPathPosition")-1, 1);
+	zend_declare_typed_property(class_entry, property_end_name, &property_end_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_CLASS(property_end_class_BLPathPosition, 0, 0));
+	zend_string_release(property_end_name);
+
+	return class_entry;
+}
+
 static zend_class_entry *register_class_BLPixelConverterOptions(void)
 {
 	zend_class_entry ce, *class_entry;
@@ -2551,28 +2586,6 @@ static zend_class_entry *register_class_BLRandom(void)
 	zend_string *property_data_name = zend_string_init("data", sizeof("data") - 1, 1);
 	zend_declare_typed_property(class_entry, property_data_name, &property_data_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_ARRAY));
 	zend_string_release(property_data_name);
-
-	return class_entry;
-}
-
-static zend_class_entry *register_class_BLRange(void)
-{
-	zend_class_entry ce, *class_entry;
-
-	INIT_CLASS_ENTRY(ce, "BLRange", class_BLRange_methods);
-	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NO_DYNAMIC_PROPERTIES|ZEND_ACC_NOT_SERIALIZABLE);
-
-	zval property_start_default_value;
-	ZVAL_UNDEF(&property_start_default_value);
-	zend_string *property_start_name = zend_string_init("start", sizeof("start") - 1, 1);
-	zend_declare_typed_property(class_entry, property_start_name, &property_start_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
-	zend_string_release(property_start_name);
-
-	zval property_end_default_value;
-	ZVAL_UNDEF(&property_end_default_value);
-	zend_string *property_end_name = zend_string_init("end", sizeof("end") - 1, 1);
-	zend_declare_typed_property(class_entry, property_end_name, &property_end_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
-	zend_string_release(property_end_name);
 
 	return class_entry;
 }
@@ -3007,6 +3020,28 @@ static zend_class_entry *register_class_BLSizeI(void)
 	zend_string *property_h_name = zend_string_init("h", sizeof("h") - 1, 1);
 	zend_declare_typed_property(class_entry, property_h_name, &property_h_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
 	zend_string_release(property_h_name);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_BLStringView(void)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "BLStringView", class_BLStringView_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NO_DYNAMIC_PROPERTIES|ZEND_ACC_NOT_SERIALIZABLE);
+
+	zval property__data_default_value;
+	ZVAL_UNDEF(&property__data_default_value);
+	zend_string *property__data_name = zend_string_init("_data", sizeof("_data") - 1, 1);
+	zend_declare_typed_property(class_entry, property__data_name, &property__data_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
+	zend_string_release(property__data_name);
+
+	zval property__size_default_value;
+	ZVAL_UNDEF(&property__size_default_value);
+	zend_string *property__size_name = zend_string_init("_size", sizeof("_size") - 1, 1);
+	zend_declare_typed_property(class_entry, property__size_name, &property__size_default_value, ZEND_ACC_PUBLIC, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_LONG));
+	zend_string_release(property__size_name);
 
 	return class_entry;
 }

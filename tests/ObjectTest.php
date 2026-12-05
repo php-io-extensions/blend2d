@@ -22,8 +22,8 @@ it('moves an object, leaving the source a default one', function (): void {
     $q = new BLPathCore();
 
     expect(bl_object_init_move($q, $p))->toBe(BL_SUCCESS)
-        ->and(bl_path_get_size($q))->toBe(2)
-        ->and(bl_path_get_size($p))->toBe(0);
+        ->and(bl_path_get_vertex_count($q))->toBe(2)
+        ->and(bl_path_get_vertex_count($p))->toBe(0);
 });
 
 it('reads an object property into a var', function (): void {
@@ -40,7 +40,7 @@ it('reads an object property into a var', function (): void {
 
 it('reports the build and the runtime', function (): void {
     expect(bl_runtime_query_info(BL_RUNTIME_INFO_TYPE_BUILD, $build))->toBe(BL_SUCCESS)
-        ->and([$build->major_version, $build->minor_version, $build->patch_version])->toBe([0, 21, 3])
+        ->and([$build->major_version, $build->minor_version, $build->patch_version])->toBe([0, 22, 0])
         ->and(bl_runtime_query_info(BL_RUNTIME_INFO_TYPE_SYSTEM, $sys))->toBe(BL_SUCCESS)
         ->and($sys->thread_count)->toBeGreaterThan(0)
         ->and(bl_runtime_query_info(99, $none))->toBe(BL_ERROR_INVALID_VALUE)
@@ -73,33 +73,31 @@ it('reads into a fresh string of at most n bytes', function (): void {
         ->and([$buf, $read])->toBe(['', 0]);
 });
 
-it('exposes stroke options as properties', function (): void {
+it('sets stroke options through Blend2D getters and setters', function (): void {
     $so = new BLStrokeOptionsCore();
-    expect(fn () => $so->width = 2.0)->toThrow(Error::class);
+    expect(fn () => bl_stroke_options_set_width($so, 2.0))->toThrow(Error::class, 'uninitialised');
 
     bl_stroke_options_init($so);
-    $so->width = 4.5;
-    $so->join = BL_STROKE_JOIN_ROUND;
-    $dash = new BLArrayCore();
-    bl_array_init($dash, BL_OBJECT_TYPE_ARRAY_FLOAT64);
-    bl_array_append_data($dash, pack('e2', 3.0, 1.0), 2);
-    $so->dash_array = $dash;
+    expect(bl_stroke_options_set_width($so, 4.5))->toBe(BL_SUCCESS)
+        ->and(bl_stroke_options_set_join($so, BL_STROKE_JOIN_ROUND))->toBe(BL_SUCCESS)
+        ->and(bl_stroke_options_set_dash_array_data($so, [3.0, 1.0], 2))->toBe(BL_SUCCESS);
     $copy = clone $so;
-    $copy->width = 9.0;
+    expect(bl_stroke_options_set_width($copy, 9.0))->toBe(BL_SUCCESS);
 
-    expect($so->width)->toBe(4.5)
-        ->and($so->join)->toBe(BL_STROKE_JOIN_ROUND)
-        ->and(bl_array_get_size($so->dash_array))->toBe(2)
-        ->and($copy->width)->toBe(9.0);
+    expect(bl_stroke_options_get_width($so))->toBe(4.5)
+        ->and(bl_stroke_options_get_join($so))->toBe(BL_STROKE_JOIN_ROUND)
+        ->and(bl_stroke_options_get_dash_count($so))->toBe(2)
+        ->and(bl_stroke_options_get_dash_array($so))->toBe([3.0, 1.0])
+        ->and(bl_stroke_options_get_width($copy))->toBe(9.0);
 });
 
-it('refuses a dash array that is not doubles', function (): void {
+it('refuses a dash array that is not floats', function (): void {
     $so = new BLStrokeOptionsCore();
     bl_stroke_options_init($so);
     $bad = new BLArrayCore();
     bl_array_init($bad, BL_OBJECT_TYPE_ARRAY_UINT8);
 
-    expect(fn () => $so->dash_array = $bad)->toThrow(ValueError::class);
+    expect(bl_stroke_options_set_dash_array_object($so, $bad))->toBe(BL_ERROR_INVALID_VALUE);
 });
 
 it('builds gradients from stops and values', function (): void {
@@ -138,8 +136,8 @@ it('runs PHP callbacks only on the calling thread, from a multi-threaded context
     $out = new BLPathCore();
     bl_path_init($out);
 
-    expect(bl_path_stroke_to_sink($src, null, $so, null, $a, $b, $c, function ($a) use ($out): int {
-        bl_path_add_path($out, $a, null);
+    expect(bl_path_stroke_to_sink($src, $so, null, $a, $b, $c, function ($a) use ($out): int {
+        bl_path_add_path($out, $a);
 
         return BL_SUCCESS;
     }))->toBe(BL_SUCCESS)
@@ -161,13 +159,13 @@ it('throws the engine\'s own error when cloning a core with no weak copy', funct
     $o = new $class();
 
     expect(fn () => clone $o)->toThrow(Error::class, 'Trying to clone an uncloneable object of class ' . $class);
-})->with(['BLFileCore', 'BLRuntimeScopeCore', 'BLBitSetBuilderCore']);
+})->with(['BLFileCore', 'BLRuntimeScopeCore', 'BLDirectoryIteratorCore']);
 
 it('leaves an object uninitialised after bl_var_destroy', function (): void {
     $p = bl_test_path([[1, 2]]);
 
     expect(bl_var_destroy($p))->toBe(BL_SUCCESS)
-        ->and(fn () => bl_path_get_size($p))->toThrow(Error::class, 'uninitialised');
+        ->and(fn () => bl_path_get_vertex_count($p))->toThrow(Error::class, 'uninitialised');
 });
 
 it('reads a whole file when n is far larger than it', function (): void {

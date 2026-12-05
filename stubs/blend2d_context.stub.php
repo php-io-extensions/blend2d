@@ -206,6 +206,8 @@ function bl_context_init_weak(BLContextCore $self, BLContextCore $other): int {}
 
 function bl_context_reset(BLContextCore $self): int {}
 
+function bl_context_reset_stroke_dash_array(BLContextCore $self): int {}
+
 function bl_context_restore(BLContextCore $self, ?BLContextCookie $cookie): int {}
 
 function bl_context_restore_clipping(BLContextCore $self): int {}
@@ -246,7 +248,9 @@ function bl_context_set_stroke_cap(BLContextCore $self, int $position, int $stro
 
 function bl_context_set_stroke_caps(BLContextCore $self, int $stroke_cap): int {}
 
-function bl_context_set_stroke_dash_array(BLContextCore $self, BLArrayCore $dash_array): int {}
+function bl_context_set_stroke_dash_array_data(BLContextCore $self, array $data, int $size): int {}
+
+function bl_context_set_stroke_dash_array_object(BLContextCore $self, BLArrayCore $dash_array): int {}
 
 function bl_context_set_stroke_dash_offset(BLContextCore $self, float $dash_offset): int {}
 

@@ -27,7 +27,8 @@ typedef struct blphp_geometry {
 		BLArc arc;
 		BLLine line;
 		BLTriangle triangle;
-		BLArrayView view;
+		/* C layout of BLSpan<T>: pointer then size (span.h). */
+		struct { const void *_data; size_t _size; } span;
 	} u;
 	void *items;            /* the copied list an array view points at; efree()d by blphp_geometry_free */
 	const void *ptr;        /* what Blend2D reads */
@@ -62,9 +63,9 @@ static bool blphp_geometry_list(const blphp_struct *s, zval *data, uint32_t arg_
 	if (!blphp_struct_array(s, Z_ARRVAL_P(data), n, arg_num, &g->items)) {
 		return false;
 	}
-	g->u.view.data = g->items;
-	g->u.view.size = n;
-	g->ptr = &g->u.view;
+	g->u.span._data = g->items;
+	g->u.span._size = n;
+	g->ptr = &g->u.span;
 	return true;
 }
 
@@ -77,29 +78,29 @@ static bool blphp_geometry_from(uint32_t type, zval *data, uint32_t arg_num, blp
 	memset(g, 0, sizeof(*g));
 	switch (type) {
 		case BL_GEOMETRY_TYPE_NONE: return true;
-		case BL_GEOMETRY_TYPE_BOXI: s = &blphp_struct_BLBoxI; break;
-		case BL_GEOMETRY_TYPE_BOXD: s = &blphp_struct_BLBox; break;
-		case BL_GEOMETRY_TYPE_RECTI: s = &blphp_struct_BLRectI; break;
-		case BL_GEOMETRY_TYPE_RECTD: s = &blphp_struct_BLRect; break;
-		case BL_GEOMETRY_TYPE_CIRCLE: s = &blphp_struct_BLCircle; break;
-		case BL_GEOMETRY_TYPE_ELLIPSE: s = &blphp_struct_BLEllipse; break;
-		case BL_GEOMETRY_TYPE_ROUND_RECT: s = &blphp_struct_BLRoundRect; break;
-		case BL_GEOMETRY_TYPE_ARC:
-		case BL_GEOMETRY_TYPE_CHORD:
-		case BL_GEOMETRY_TYPE_PIE: s = &blphp_struct_BLArc; break;
-		case BL_GEOMETRY_TYPE_LINE: s = &blphp_struct_BLLine; break;
-		case BL_GEOMETRY_TYPE_TRIANGLE: s = &blphp_struct_BLTriangle; break;
-		case BL_GEOMETRY_TYPE_POLYLINEI:
-		case BL_GEOMETRY_TYPE_POLYGONI: return blphp_geometry_list(&blphp_struct_BLPointI, data, arg_num, g);
-		case BL_GEOMETRY_TYPE_POLYLINED:
-		case BL_GEOMETRY_TYPE_POLYGOND: return blphp_geometry_list(&blphp_struct_BLPoint, data, arg_num, g);
-		case BL_GEOMETRY_TYPE_ARRAY_VIEW_BOXI: return blphp_geometry_list(&blphp_struct_BLBoxI, data, arg_num, g);
-		case BL_GEOMETRY_TYPE_ARRAY_VIEW_BOXD: return blphp_geometry_list(&blphp_struct_BLBox, data, arg_num, g);
-		case BL_GEOMETRY_TYPE_ARRAY_VIEW_RECTI: return blphp_geometry_list(&blphp_struct_BLRectI, data, arg_num, g);
-		case BL_GEOMETRY_TYPE_ARRAY_VIEW_RECTD: return blphp_geometry_list(&blphp_struct_BLRect, data, arg_num, g);
-		case BL_GEOMETRY_TYPE_PATH:
+		case BL_GEOMETRY_TYPE_BOX_I: s = &blphp_struct_BLBoxI; break;
+		case BL_GEOMETRY_TYPE_BOX_D: s = &blphp_struct_BLBox; break;
+		case BL_GEOMETRY_TYPE_RECT_I: s = &blphp_struct_BLRectI; break;
+		case BL_GEOMETRY_TYPE_RECT_D: s = &blphp_struct_BLRect; break;
+		case BL_GEOMETRY_TYPE_CIRCLE_D: s = &blphp_struct_BLCircle; break;
+		case BL_GEOMETRY_TYPE_ELLIPSE_D: s = &blphp_struct_BLEllipse; break;
+		case BL_GEOMETRY_TYPE_ROUND_RECT_D: s = &blphp_struct_BLRoundRect; break;
+		case BL_GEOMETRY_TYPE_ARC_D:
+		case BL_GEOMETRY_TYPE_CHORD_D:
+		case BL_GEOMETRY_TYPE_PIE_D: s = &blphp_struct_BLArc; break;
+		case BL_GEOMETRY_TYPE_LINE_D: s = &blphp_struct_BLLine; break;
+		case BL_GEOMETRY_TYPE_TRIANGLE_D: s = &blphp_struct_BLTriangle; break;
+		case BL_GEOMETRY_TYPE_POLYLINE_I:
+		case BL_GEOMETRY_TYPE_POLYGON_I: return blphp_geometry_list(&blphp_struct_BLPointI, data, arg_num, g);
+		case BL_GEOMETRY_TYPE_POLYLINE_D:
+		case BL_GEOMETRY_TYPE_POLYGON_D: return blphp_geometry_list(&blphp_struct_BLPoint, data, arg_num, g);
+		case BL_GEOMETRY_TYPE_SPAN_BOX_I: return blphp_geometry_list(&blphp_struct_BLBoxI, data, arg_num, g);
+		case BL_GEOMETRY_TYPE_SPAN_BOX_D: return blphp_geometry_list(&blphp_struct_BLBox, data, arg_num, g);
+		case BL_GEOMETRY_TYPE_SPAN_RECT_I: return blphp_geometry_list(&blphp_struct_BLRectI, data, arg_num, g);
+		case BL_GEOMETRY_TYPE_SPAN_RECT_D: return blphp_geometry_list(&blphp_struct_BLRect, data, arg_num, g);
+		case BL_GEOMETRY_TYPE_PATH_D:
 			if (Z_TYPE_P(data) != IS_OBJECT || Z_OBJCE_P(data) != blphp_ce_BLPathCore) {
-				zend_argument_type_error(arg_num, "must be a BLPathCore for BL_GEOMETRY_TYPE_PATH, %s given", zend_zval_value_name(data));
+				zend_argument_type_error(arg_num, "must be a BLPathCore for BL_GEOMETRY_TYPE_PATH_D, %s given", zend_zval_value_name(data));
 				return false;
 			}
 			g->ptr = blphp_core(Z_OBJ_P(data), arg_num);
@@ -150,7 +151,7 @@ static void blphp_context_geometry(INTERNAL_FUNCTION_PARAMETERS, bool stroke, in
 		RETURN_THROWS();
 	}
 	if (!blphp_geometry_from(type, z_data, 3, &g)
-			|| (type == BL_GEOMETRY_TYPE_PATH && !blphp_path_finite(g.ptr, 3))) {
+			|| (type == BL_GEOMETRY_TYPE_PATH_D && !blphp_path_finite(g.ptr, 3))) {
 		blphp_geometry_free(&g);
 		RETURN_THROWS();
 	}
@@ -246,7 +247,7 @@ ZEND_FUNCTION(bl_path_add_geometry)
 		RETURN_THROWS();
 	}
 	/* A path added to itself: Blend2D reads the source while it grows the destination. */
-	if (type == BL_GEOMETRY_TYPE_PATH && g.ptr == (const void *) self) {
+	if (type == BL_GEOMETRY_TYPE_PATH_D && g.ptr == (const void *) self) {
 		zend_argument_value_error(3, "must be a different path from the first argument");
 		RETURN_THROWS();
 	}
@@ -633,7 +634,7 @@ ZEND_FUNCTION(bl_glyph_buffer_set_text)
 	RETURN_LONG((zend_long) bl_glyph_buffer_set_text(self, ZSTR_VAL(s_text), size, (BLTextEncoding) encoding));
 }
 
-ZEND_FUNCTION(bl_matrix2d_map_pointd_array)
+ZEND_FUNCTION(bl_matrix2d_map_point_d_array)
 {
 	zend_object *o_self;
 	zval *z_dst;
@@ -660,7 +661,7 @@ ZEND_FUNCTION(bl_matrix2d_map_pointd_array)
 	if (count != 0) {
 		dst = safe_emalloc(count, sizeof(BLPoint), 0);
 	}
-	r = bl_matrix2d_map_pointd_array(&self, dst, src, count);
+	r = bl_matrix2d_map_point_d_array(&self, dst, src, count);
 	if (r == BL_SUCCESS) {
 		zval list;
 		blphp_struct_list(&blphp_struct_BLPoint, dst, count, &list);

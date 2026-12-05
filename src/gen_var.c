@@ -13,6 +13,26 @@
 #include "classes.h"
 #include "../stubs/blend2d_var_arginfo.h"
 
+ZEND_FUNCTION(bl_object_destroy)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ(o_self)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_unknown(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_object_destroy(a_self);
+	blphp_core_destroyed(o_self);
+	RETURN_LONG(r);
+}
+
 ZEND_FUNCTION(bl_object_get_property_bool)
 {
 	zend_object *o_self;
@@ -209,6 +229,25 @@ ZEND_FUNCTION(bl_object_get_property_uint64)
 	r = (zend_long) bl_object_get_property_uint64(a_self, (const char *) ZSTR_VAL(s_name), c_name_size, &a_value_out);
 	ZEND_TRY_ASSIGN_REF_LONG(z_value_out, (zend_long) a_value_out);
 	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_object_is_external)
+{
+	zend_object *o_self;
+	void *a_self;
+	bool r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ(o_self)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_unknown(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = bl_object_is_external(a_self);
+	RETURN_BOOL(r);
 }
 
 ZEND_FUNCTION(bl_object_reset)

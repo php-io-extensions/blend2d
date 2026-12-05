@@ -474,14 +474,14 @@ ZEND_FUNCTION(bl_gradient_remove_stop_by_offset)
 	zend_object *o_self;
 	void *a_self;
 	double a_offset;
-	zend_long l_all;
-	uint32_t a_all;
+	zend_long l_policy;
+	uint32_t a_policy;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLGradientCore)
 		Z_PARAM_DOUBLE(a_offset)
-		Z_PARAM_LONG(l_all)
+		Z_PARAM_LONG(l_policy)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -489,10 +489,10 @@ ZEND_FUNCTION(bl_gradient_remove_stop_by_offset)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_all, 3, &a_all)) {
+	if (!blphp_arg_u32(l_policy, 3, &a_policy)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_gradient_remove_stop_by_offset((BLGradientCore *) a_self, a_offset, (uint32_t) a_all);
+	r = (zend_long) bl_gradient_remove_stop_by_offset((BLGradientCore *) a_self, a_offset, (BLGradientStopRemovePolicy) a_policy);
 	RETURN_LONG(r);
 }
 
@@ -675,6 +675,25 @@ ZEND_FUNCTION(bl_gradient_reset_stops)
 	RETURN_LONG(r);
 }
 
+ZEND_FUNCTION(bl_gradient_reset_transform)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLGradientCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_gradient_reset_transform((BLGradientCore *) a_self);
+	RETURN_LONG(r);
+}
+
 ZEND_FUNCTION(bl_gradient_set_extend_mode)
 {
 	zend_object *o_self;
@@ -697,6 +716,31 @@ ZEND_FUNCTION(bl_gradient_set_extend_mode)
 		RETURN_THROWS();
 	}
 	r = (zend_long) bl_gradient_set_extend_mode((BLGradientCore *) a_self, (BLExtendMode) a_extend_mode);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_gradient_set_transform)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_object *o_transform;
+	BLMatrix2D a_transform;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLGradientCore)
+		Z_PARAM_OBJ_OF_CLASS(o_transform, blphp_ce_BLMatrix2D)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_struct_from_object(&blphp_struct_BLMatrix2D, o_transform, &a_transform, 2)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_gradient_set_transform((BLGradientCore *) a_self, &a_transform);
 	RETURN_LONG(r);
 }
 

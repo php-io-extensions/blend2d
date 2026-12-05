@@ -1,7 +1,7 @@
 {
     "name": "php-io-extensions/blend2d",
     "type": "php-ext",
-    "description": "1:1 PHP bindings of Blend2D 0.21.3's C API, a 2D vector graphics engine with JIT-compiled pipelines (paths, strokes, gradients, patterns, images, fonts and text, PNG/JPEG/BMP/QOI codecs, multi-threaded rendering), compiled into the extension with the asmjit it embeds",
+    "description": "1:1 PHP bindings of Blend2D 0.22.0's C API, a 2D vector graphics engine with JIT-compiled pipelines (paths, strokes, gradients, patterns, images, fonts and text, PNG/JPEG/BMP/QOI codecs, multi-threaded rendering), compiled into the extension with the asmjit it embeds",
     "keywords": [
         "blend2d",
         "vector-graphics",
@@ -45,7 +45,7 @@
         "configure-options": [
             {
                 "name": "enable-blend2d",
-                "description": "Enable the Blend2D 0.21.3 bindings",
+                "description": "Enable the Blend2D 0.22.0 bindings",
                 "needs-value": false
             }
         ]

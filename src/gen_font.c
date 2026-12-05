@@ -831,7 +831,7 @@ ZEND_FUNCTION(bl_font_face_equals)
 	RETURN_BOOL(r);
 }
 
-ZEND_FUNCTION(bl_font_face_get_character_coverage)
+ZEND_FUNCTION(bl_font_face_get_cmap_coverage)
 {
 	zend_object *o_self;
 	void *a_self;
@@ -841,7 +841,7 @@ ZEND_FUNCTION(bl_font_face_get_character_coverage)
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLFontFaceCore)
-		Z_PARAM_OBJ_OF_CLASS(o_out, blphp_ce_BLBitSetCore)
+		Z_PARAM_OBJ_OF_CLASS(o_out, blphp_ce_BLCoverageSetCore)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -853,7 +853,7 @@ ZEND_FUNCTION(bl_font_face_get_character_coverage)
 	if (a_out == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_font_face_get_character_coverage((const BLFontFaceCore *) a_self, (BLBitSetCore *) a_out);
+	r = (zend_long) bl_font_face_get_cmap_coverage((const BLFontFaceCore *) a_self, (BLCoverageSetCore *) a_out);
 	RETURN_LONG(r);
 }
 
@@ -989,6 +989,9 @@ ZEND_FUNCTION(bl_font_face_get_feature_tags)
 	if (a_out == NULL) {
 		RETURN_THROWS();
 	}
+	if (!blphp_array_type(a_out, BL_OBJECT_TYPE_ARRAY_UINT32, 2)) {
+		RETURN_THROWS();
+	}
 	r = (zend_long) bl_font_face_get_feature_tags((const BLFontFaceCore *) a_self, (BLArrayCore *) a_out);
 	RETURN_LONG(r);
 }
@@ -1095,6 +1098,9 @@ ZEND_FUNCTION(bl_font_face_get_script_tags)
 	if (a_out == NULL) {
 		RETURN_THROWS();
 	}
+	if (!blphp_array_type(a_out, BL_OBJECT_TYPE_ARRAY_UINT32, 2)) {
+		RETURN_THROWS();
+	}
 	r = (zend_long) bl_font_face_get_script_tags((const BLFontFaceCore *) a_self, (BLArrayCore *) a_out);
 	RETURN_LONG(r);
 }
@@ -1145,6 +1151,9 @@ ZEND_FUNCTION(bl_font_face_get_variation_tags)
 	}
 	a_out = blphp_core(o_out, 2);
 	if (a_out == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_array_type(a_out, BL_OBJECT_TYPE_ARRAY_UINT32, 2)) {
 		RETURN_THROWS();
 	}
 	r = (zend_long) bl_font_face_get_variation_tags((const BLFontFaceCore *) a_self, (BLArrayCore *) a_out);
@@ -1902,6 +1911,9 @@ ZEND_FUNCTION(bl_font_get_text_metrics)
 		&& !blphp_struct_from_object(&blphp_struct_BLTextMetrics, Z_OBJ_P(Z_REFVAL_P(z_out)), &a_out, 3)) {
 		RETURN_THROWS();
 	}
+	if (!blphp_font_ready(a_self, 1)) {
+		RETURN_THROWS();
+	}
 	r = (zend_long) bl_font_get_text_metrics((const BLFontCore *) a_self, (BLGlyphBufferCore *) a_gb, &a_out);
 	blphp_struct_assign_ref(&blphp_struct_BLTextMetrics, &a_out, z_out);
 	RETURN_LONG(r);
@@ -2302,24 +2314,21 @@ ZEND_FUNCTION(bl_font_manager_init_weak)
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_font_manager_query_face)
+ZEND_FUNCTION(bl_font_manager_query_face_cstr)
 {
 	zend_object *o_self;
 	void *a_self;
 	zend_string *s_name;
-	zend_long l_name_size;
-	size_t c_name_size;
-	zend_object *o_properties = NULL;
+	zend_object *o_properties;
 	BLFontQueryProperties a_properties;
 	zend_object *o_out;
 	void *a_out;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(5, 5)
+	ZEND_PARSE_PARAMETERS_START(4, 4)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLFontManagerCore)
 		Z_PARAM_STR(s_name)
-		Z_PARAM_LONG(l_name_size)
-		Z_PARAM_OBJ_OF_CLASS_OR_NULL(o_properties, blphp_ce_BLFontQueryProperties)
+		Z_PARAM_OBJ_OF_CLASS(o_properties, blphp_ce_BLFontQueryProperties)
 		Z_PARAM_OBJ_OF_CLASS(o_out, blphp_ce_BLFontFaceCore)
 	ZEND_PARSE_PARAMETERS_END();
 
@@ -2328,37 +2337,74 @@ ZEND_FUNCTION(bl_font_manager_query_face)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (l_name_size == -1) {
-		c_name_size = SIZE_MAX;
-	} else if (!blphp_arg_size(l_name_size, 3, &c_name_size) || !blphp_arg_bytes(s_name, 2, c_name_size, 1)) {
+	if (!blphp_arg_cstr(s_name, 2)) {
 		RETURN_THROWS();
 	}
-	if (o_properties != NULL && !blphp_struct_from_object(&blphp_struct_BLFontQueryProperties, o_properties, &a_properties, 4)) {
+	if (!blphp_struct_from_object(&blphp_struct_BLFontQueryProperties, o_properties, &a_properties, 3)) {
+		RETURN_THROWS();
+	}
+	a_out = blphp_core(o_out, 4);
+	if (a_out == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_font_manager_query_face_cstr((const BLFontManagerCore *) a_self, (const char *) ZSTR_VAL(s_name), &a_properties, (BLFontFaceCore *) a_out);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_font_manager_query_face_view)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_string *s_name;
+	zend_long l_size;
+	size_t c_size;
+	zend_object *o_properties;
+	BLFontQueryProperties a_properties;
+	zend_object *o_out;
+	void *a_out;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(5, 5)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLFontManagerCore)
+		Z_PARAM_STR(s_name)
+		Z_PARAM_LONG(l_size)
+		Z_PARAM_OBJ_OF_CLASS(o_properties, blphp_ce_BLFontQueryProperties)
+		Z_PARAM_OBJ_OF_CLASS(o_out, blphp_ce_BLFontFaceCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (l_size == -1) {
+		c_size = SIZE_MAX;
+	} else if (!blphp_arg_size(l_size, 3, &c_size) || !blphp_arg_bytes(s_name, 2, c_size, 1)) {
+		RETURN_THROWS();
+	}
+	if (!blphp_struct_from_object(&blphp_struct_BLFontQueryProperties, o_properties, &a_properties, 4)) {
 		RETURN_THROWS();
 	}
 	a_out = blphp_core(o_out, 5);
 	if (a_out == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_font_manager_query_face((const BLFontManagerCore *) a_self, (const char *) ZSTR_VAL(s_name), c_name_size, o_properties != NULL ? &a_properties : NULL, (BLFontFaceCore *) a_out);
+	r = (zend_long) bl_font_manager_query_face_view((const BLFontManagerCore *) a_self, (const char *) ZSTR_VAL(s_name), c_size, &a_properties, (BLFontFaceCore *) a_out);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_font_manager_query_faces_by_family_name)
+ZEND_FUNCTION(bl_font_manager_query_faces_by_family_name_cstr)
 {
 	zend_object *o_self;
 	void *a_self;
 	zend_string *s_name;
-	zend_long l_name_size;
-	size_t c_name_size;
 	zend_object *o_out;
 	void *a_out;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(4, 4)
+	ZEND_PARSE_PARAMETERS_START(3, 3)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLFontManagerCore)
 		Z_PARAM_STR(s_name)
-		Z_PARAM_LONG(l_name_size)
 		Z_PARAM_OBJ_OF_CLASS(o_out, blphp_ce_BLArrayCore)
 	ZEND_PARSE_PARAMETERS_END();
 
@@ -2367,16 +2413,50 @@ ZEND_FUNCTION(bl_font_manager_query_faces_by_family_name)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (l_name_size == -1) {
-		c_name_size = SIZE_MAX;
-	} else if (!blphp_arg_size(l_name_size, 3, &c_name_size) || !blphp_arg_bytes(s_name, 2, c_name_size, 1)) {
+	if (!blphp_arg_cstr(s_name, 2)) {
+		RETURN_THROWS();
+	}
+	a_out = blphp_core(o_out, 3);
+	if (a_out == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_font_manager_query_faces_by_family_name_cstr((const BLFontManagerCore *) a_self, (const char *) ZSTR_VAL(s_name), (BLArrayCore *) a_out);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_font_manager_query_faces_by_family_name_view)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_string *s_name;
+	zend_long l_size;
+	size_t c_size;
+	zend_object *o_out;
+	void *a_out;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(4, 4)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLFontManagerCore)
+		Z_PARAM_STR(s_name)
+		Z_PARAM_LONG(l_size)
+		Z_PARAM_OBJ_OF_CLASS(o_out, blphp_ce_BLArrayCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (l_size == -1) {
+		c_size = SIZE_MAX;
+	} else if (!blphp_arg_size(l_size, 3, &c_size) || !blphp_arg_bytes(s_name, 2, c_size, 1)) {
 		RETURN_THROWS();
 	}
 	a_out = blphp_core(o_out, 4);
 	if (a_out == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_font_manager_query_faces_by_family_name((const BLFontManagerCore *) a_self, (const char *) ZSTR_VAL(s_name), c_name_size, (BLArrayCore *) a_out);
+	r = (zend_long) bl_font_manager_query_faces_by_family_name_view((const BLFontManagerCore *) a_self, (const char *) ZSTR_VAL(s_name), c_size, (BLArrayCore *) a_out);
 	RETURN_LONG(r);
 }
 
@@ -2454,6 +2534,9 @@ ZEND_FUNCTION(bl_font_position_glyphs)
 	}
 	a_gb = blphp_core(o_gb, 2);
 	if (a_gb == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_font_ready(a_self, 1)) {
 		RETURN_THROWS();
 	}
 	r = (zend_long) bl_font_position_glyphs((const BLFontCore *) a_self, (BLGlyphBufferCore *) a_gb);
@@ -2610,6 +2693,9 @@ ZEND_FUNCTION(bl_font_shape)
 	}
 	a_gb = blphp_core(o_gb, 2);
 	if (a_gb == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_font_ready(a_self, 1)) {
 		RETURN_THROWS();
 	}
 	r = (zend_long) bl_font_shape((const BLFontCore *) a_self, (BLGlyphBufferCore *) a_gb);
@@ -2973,13 +3059,13 @@ ZEND_FUNCTION(bl_font_variation_settings_set_value)
 	void *a_self;
 	zend_long l_variation_tag;
 	uint32_t a_variation_tag;
-	double a_value;
+	double a_variation_value;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(3, 3)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLFontVariationSettingsCore)
 		Z_PARAM_LONG(l_variation_tag)
-		Z_PARAM_DOUBLE(a_value)
+		Z_PARAM_DOUBLE(a_variation_value)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -2990,7 +3076,7 @@ ZEND_FUNCTION(bl_font_variation_settings_set_value)
 	if (!blphp_arg_u32(l_variation_tag, 2, &a_variation_tag)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_font_variation_settings_set_value((BLFontVariationSettingsCore *) a_self, (BLTag) a_variation_tag, (float) a_value);
+	r = (zend_long) bl_font_variation_settings_set_value((BLFontVariationSettingsCore *) a_self, (BLTag) a_variation_tag, (float) a_variation_value);
 	RETURN_LONG(r);
 }
 
@@ -3010,6 +3096,61 @@ ZEND_FUNCTION(bl_font_variation_settings_shrink)
 		RETURN_THROWS();
 	}
 	r = (zend_long) bl_font_variation_settings_shrink((BLFontVariationSettingsCore *) a_self);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_glyph_buffer_assign_move)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_object *o_other;
+	void *a_other;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLGlyphBufferCore)
+		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLGlyphBufferCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	a_other = blphp_core(o_other, 2);
+	if (a_other == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_distinct(o_self, o_other, 2)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_glyph_buffer_assign_move((BLGlyphBufferCore *) a_self, (BLGlyphBufferCore *) a_other);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_glyph_buffer_assign_weak)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_object *o_other;
+	void *a_other;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLGlyphBufferCore)
+		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLGlyphBufferCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	a_other = blphp_core(o_other, 2);
+	if (a_other == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_glyph_buffer_assign_weak((BLGlyphBufferCore *) a_self, (const BLGlyphBufferCore *) a_other);
 	RETURN_LONG(r);
 }
 
@@ -3134,6 +3275,64 @@ ZEND_FUNCTION(bl_glyph_buffer_init_move)
 	RETURN_LONG(r);
 }
 
+ZEND_FUNCTION(bl_glyph_buffer_init_weak)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_object *o_other;
+	void *a_other;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLGlyphBufferCore)
+		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLGlyphBufferCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_other = blphp_core(o_other, 2);
+	if (a_other == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_distinct(o_self, o_other, 2)) {
+		RETURN_THROWS();
+	}
+	a_self = blphp_core_for_init(o_self);
+	r = (zend_long) bl_glyph_buffer_init_weak((BLGlyphBufferCore *) a_self, (const BLGlyphBufferCore *) a_other);
+	blphp_core_initialized(o_self);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_glyph_buffer_make_mutable)
+{
+	zend_object *o_self;
+	void *a_self;
+	zval *z_content_out;
+	uint32_t *a_content_out = NULL;
+	zval *z_info_data_out;
+	BLGlyphInfo *a_info_data_out = NULL;
+	zval *z_placement_data_out;
+	BLGlyphPlacement *a_placement_data_out = NULL;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(4, 4)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLGlyphBufferCore)
+		Z_PARAM_ZVAL(z_content_out)
+		Z_PARAM_ZVAL(z_info_data_out)
+		Z_PARAM_ZVAL(z_placement_data_out)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_glyph_buffer_make_mutable((BLGlyphBufferCore *) a_self, &a_content_out, &a_info_data_out, &a_placement_data_out);
+	ZEND_TRY_ASSIGN_REF_LONG(z_content_out, (zend_long) (uintptr_t) a_content_out);
+	ZEND_TRY_ASSIGN_REF_LONG(z_info_data_out, (zend_long) (uintptr_t) a_info_data_out);
+	ZEND_TRY_ASSIGN_REF_LONG(z_placement_data_out, (zend_long) (uintptr_t) a_placement_data_out);
+	RETURN_LONG(r);
+}
+
 ZEND_FUNCTION(bl_glyph_buffer_reset)
 {
 	zend_object *o_self;
@@ -3150,25 +3349,6 @@ ZEND_FUNCTION(bl_glyph_buffer_reset)
 		RETURN_THROWS();
 	}
 	r = (zend_long) bl_glyph_buffer_reset((BLGlyphBufferCore *) a_self);
-	RETURN_LONG(r);
-}
-
-ZEND_FUNCTION(bl_glyph_buffer_reset_debug_sink)
-{
-	zend_object *o_self;
-	void *a_self;
-	zend_long r;
-
-	ZEND_PARSE_PARAMETERS_START(1, 1)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLGlyphBufferCore)
-	ZEND_PARSE_PARAMETERS_END();
-
-	blphp_external_drain();
-	a_self = blphp_core(o_self, 1);
-	if (a_self == NULL) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_glyph_buffer_reset_debug_sink((BLGlyphBufferCore *) a_self);
 	RETURN_LONG(r);
 }
 

@@ -1,5 +1,5 @@
 /*
- * blend2d: 1:1 bindings of Blend2D 0.21.3's C API. The library and the asmjit it embeds are
+ * blend2d: 1:1 bindings of Blend2D 0.22.0's C API. The library and the asmjit it embeds are
  * compiled into this extension. Function, struct and constant names stay the C names.
  */
 

@@ -46,7 +46,8 @@ function bl_array_assign_external_data(BLArrayCore $self, ?string &$data, int $s
 /** @return list<BLPoint> */
 function bl_path_get_vertex_data(BLPathCore $self): array {}
 
-function bl_path_get_command_data(BLPathCore $self): string {}
+/** Reverse control bytes: one command byte per segment, CONIC extra weight bytes. */
+function bl_path_get_control_data_rev(BLPathCore $self): string {}
 
 /** The string's address, as C returns it. With $copy: a copy of its bytes. */
 function bl_string_get_data(BLStringCore $self, bool $copy = false): string|int {}
@@ -66,7 +67,7 @@ function bl_glyph_buffer_get_placement_data(BLGlyphBufferCore $self): ?array {}
 /** @return list<int>|null */
 function bl_glyph_buffer_get_content(BLGlyphBufferCore $self): ?array {}
 
-/** @return list<int> the 32-bit words */
+/** @return list<int> the words (BLBitWord) */
 function bl_bit_array_get_data(BLBitArrayCore $self): array {}
 
 /** A weak copy of the target image, or null without one. */
@@ -76,21 +77,22 @@ function bl_context_get_target_image(BLContextCore $self): ?BLImageCore {}
  * Writable pointers (rule 9): addresses, valid until the object next changes.
  * --------------------------------------------------------------------------------------------- */
 
-function bl_string_make_mutable(BLStringCore $self, ?int &$data_out): int {}
-
-function bl_string_modify_op(BLStringCore $self, int $op, int $n, ?int &$data_out): int {}
-
-function bl_string_insert_op(BLStringCore $self, int $index, int $n, ?int &$data_out): int {}
-
 function bl_array_make_mutable(BLArrayCore $self, ?int &$data_out): int {}
 
-function bl_array_modify_op(BLArrayCore $self, int $op, int $n, ?int &$data_out): int {}
+function bl_array_append_uninitialized(BLArrayCore $self, int $n, ?int &$data_out): int {}
 
-function bl_array_insert_op(BLArrayCore $self, int $index, int $n, ?int &$data_out): int {}
+function bl_array_assign_uninitialized(BLArrayCore $self, int $n, ?int &$data_out): int {}
 
-function bl_bit_array_replace_op(BLBitArrayCore $self, int $n_bits, ?int &$data_out): int {}
+function bl_array_insert_uninitialized(BLArrayCore $self, int $index, int $n, ?int &$data_out): int {}
 
-function bl_path_modify_op(BLPathCore $self, int $op, int $n, ?int &$cmd_data_out, ?int &$vtx_data_out): int {}
+/** @return list<float> */
+function bl_stroke_options_get_dash_array(BLStrokeOptionsCore $self): array {}
+
+function bl_directory_iterator_next(BLDirectoryIteratorCore $self, ?string &$name_out, ?BLFileInfo &$info_out): int {}
+
+function bl_path_add_uninitialized(BLPathCore $self, int $append_vertex_count, int $append_control_data_size, ?int &$vertex_data_out, ?int &$control_data_rev_out): int {}
+
+function bl_path_init_uninitialized(BLPathCore $self, int $vertex_count, int $control_data_size, ?int &$vertex_data_out, ?int &$control_data_rev_out): int {}
 
 /* ------------------------------------------------------------------------------------------------
  * The extension's own helper: not a Blend2D call.
@@ -100,9 +102,10 @@ function bl_path_modify_op(BLPathCore $self, int $op, int $n, ?int &$cmd_data_ou
  * Appends segments held in memory to $self, as the same bl_path_move_to, _line_to, _quad_to,
  * _cubic_to and _close calls would. $kinds is the address of $segments bytes, one a segment, the
  * SVG letters M L Q C Z; $numbers the address of their $count 64-bit floats in machine order (two
- * for M and L, four for Q, six for C, none for Z). The addresses are trusted. A kind that is none
- * of the five, or a $count the kinds do not take exactly, throws a ValueError and leaves the path
- * as it was. No segments is no change.
+ * for M and L, four for Q, six for C, none for Z). Writes through bl_path_add_uninitialized:
+ * vertices forward, one reverse command byte a segment (CLOSE has no vertex). The addresses are
+ * trusted. A kind that is none of the five, or a $count the kinds do not take exactly, throws a
+ * ValueError and leaves the path as it was. No segments is no change.
  */
 function blphp_path_append_segments(BLPathCore $self, int $kinds, int $segments, int $numbers, int $count): int {}
 
@@ -136,11 +139,8 @@ function bl_font_get_glyph_outlines(BLFontCore $self, int $glyph_id, ?BLMatrix2D
 
 function bl_font_get_glyph_run_outlines(BLFontCore $self, BLGlyphRun $glyph_run, ?BLMatrix2D $user_transform, BLPathCore $out, ?callable $sink): int {}
 
-/** $sink(BLPathCore $a, BLPathCore $b, BLPathCore $c, int $input_start, int $input_end): int */
-function bl_path_stroke_to_sink(BLPathCore $self, ?BLRange $range, BLStrokeOptionsCore $stroke_options, ?BLApproximationOptions $approximation_options, BLPathCore $a, BLPathCore $b, BLPathCore $c, callable $sink): int {}
-
-/** $sink(string $message): void, held by the glyph buffer object; null resets it. */
-function bl_glyph_buffer_set_debug_sink(BLGlyphBufferCore $self, ?callable $sink): int {}
+/** $sink(BLPathCore $a, BLPathCore $b, BLPathCore $c, BLPathRegion $input_region): int */
+function bl_path_stroke_to_sink(BLPathCore $self, BLStrokeOptionsCore $stroke_options, ?BLApproximationOptions $approximation_options, BLPathCore $a, BLPathCore $b, BLPathCore $c, callable $sink): int {}
 
 /* ------------------------------------------------------------------------------------------------
  * void * typed by another argument (rules 13, 14)
@@ -221,7 +221,7 @@ function bl_glyph_buffer_set_glyphs_from_struct(BLGlyphBufferCore $self, string 
 function bl_glyph_buffer_set_text(BLGlyphBufferCore $self, string $text_data, int $size, int $encoding): int {}
 
 /** $dst: assigned the $count mapped points. */
-function bl_matrix2d_map_pointd_array(BLMatrix2D $self, ?array &$dst, array $src, int $count): int {}
+function bl_matrix2d_map_point_d_array(BLMatrix2D $self, ?array &$dst, array $src, int $count): int {}
 
 /** $glyph_data: bytes holding $count 32-bit glyph ids, $glyph_advance bytes apart; $out: a list of $count BLBoxI. */
 function bl_font_get_glyph_bounds(BLFontCore $self, string $glyph_data, int $glyph_advance, ?array &$out, int $count): int {}

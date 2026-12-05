@@ -105,6 +105,15 @@ void *blphp_unknown(zend_object *obj, uint32_t arg_num);
 /* A BLArrayCore Blend2D reads as an array of one object type without checking: an array of objects
  * whose items are all of `type`, else ValueError. */
 bool blphp_object_array(const void *array, BLObjectType type, uint32_t arg_num);
+/* A BLArrayCore Blend2D writes as items of `type` (BLArray<uint8_t>, BLArray<BLTag>, …) without
+ * checking the array's own type. */
+bool blphp_array_type(const void *array, BLObjectType type, uint32_t arg_num);
+/* A BLArrayCore whose items are exactly `width` bytes: typed append/insert/replace only assert
+ * this in Blend2D debug builds. */
+bool blphp_array_item_width(const void *array, size_t width, uint32_t arg_num);
+/* A BLFontCore created from a face (face_type != NONE). bl_font_shape on a default font casts the
+ * empty face to OTFaceImpl. */
+bool blphp_font_ready(const void *font, uint32_t arg_num);
 /* Two arguments that C requires to be different objects. */
 bool blphp_distinct(zend_object *a, zend_object *b, uint32_t arg_num);
 /* A new initialised object of the kind's class holding a weak copy of `core` (rule 8). */
@@ -133,8 +142,8 @@ bool blphp_arg_size(zend_long v, uint32_t arg_num, size_t *out);
 bool blphp_insert_index(size_t index, size_t size, uint32_t arg_num);
 /* A path handed to the rasteriser must have finite coordinates: Blend2D's edge builder can loop
  * forever, allocating, on a NaN or infinite curve (tools/sweep.php found it; a NaN matrix applied
- * by bl_path_transform gets there too, so the check sits where paths are drawn). A close command's
- * vertex is NaN by Blend2D's design and is skipped. */
+ * by bl_path_transform gets there too, so the check sits where paths are drawn). CLOSE has no
+ * vertex in 0.22.0; every stored vertex is checked. */
 bool blphp_path_finite(const BLPathCore *path, uint32_t arg_num);
 /* A string holding at least `count * size` bytes (overflow-checked), else ValueError. */
 bool blphp_arg_bytes(zend_string *s, uint32_t arg_num, uint64_t count, uint64_t size);
@@ -144,6 +153,7 @@ bool blphp_arg_cstr(zend_string *s, uint32_t arg_num);
  * into emalloc'd memory. *out is NULL when count is 0. */
 bool blphp_arg_ints(HashTable *ht, size_t count, uint32_t arg_num, unsigned width, bool is_signed, void **out);
 bool blphp_arg_doubles(HashTable *ht, size_t count, uint32_t arg_num, double **out);
+bool blphp_arg_floats(HashTable *ht, size_t count, uint32_t arg_num, float **out);
 
 /* ------------------------------------------------------------------------------------------------
  * Borrowed memory released off the PHP thread (rule 11)

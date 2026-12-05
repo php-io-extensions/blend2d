@@ -28,7 +28,7 @@ function bl_raster_mask(BLPathCore $path, int $rule, int $w, int $h, int $stride
 {
     $coverage = str_repeat("\0", $stride * $h);
     $image = new BLImageCore();
-    expect(bl_image_init_as_from_data($image, $w, $h, BL_FORMAT_A8, $coverage, $stride, BL_DATA_ACCESS_RW))->toBe(BL_SUCCESS);
+    expect(bl_image_init_as_from_data($image, $w, $h, BL_FORMAT_A8, $coverage, $stride, BL_DATA_ACCESS_MODE_RW))->toBe(BL_SUCCESS);
     $ctx = new BLContextCore();
     bl_context_init_as($ctx, $image, null);
     bl_context_set_fill_rule($ctx, $rule);
@@ -52,7 +52,7 @@ function bl_raster_cut(string $bytes, int $stride, int $x0, int $y0, int $w, int
     return $cut;
 }
 
-it('fills a closed path: a close command\'s vertex is NaN by Blend2D\'s design, and is not refused', function (): void {
+it('fills a closed path: CLOSE has no vertex, so a close is not refused as non-finite', function (): void {
     [$image, $ctx] = bl_test_canvas($buf, 8, 8);
     $p = bl_test_path([[1, 1], [7, 1], [7, 7]]);
     bl_path_close($p);
@@ -64,9 +64,9 @@ it('fills a closed path: a close command\'s vertex is NaN by Blend2D\'s design, 
         ->and(bl_context_fill_path_d_rgba32($ctx, new BLPoint(0, 0), $rect, 0xFFFFFFFF))->toBe(BL_SUCCESS)
         ->and(bl_context_stroke_path_d_rgba32($ctx, new BLPoint(0, 0), $p, 0xFFFFFFFF))->toBe(BL_SUCCESS);
 
-    // a NaN vertex that is not a close is still refused
+    // a NaN vertex is still refused (CLOSE added no vertex, so this line is index 3)
     bl_path_line_to($p, NAN, 2);
-    expect(fn () => bl_context_fill_path_d_rgba32($ctx, new BLPoint(0, 0), $p, 0xFFFFFFFF))->toThrow(ValueError::class, 'vertex 4 is not');
+    expect(fn () => bl_context_fill_path_d_rgba32($ctx, new BLPoint(0, 0), $p, 0xFFFFFFFF))->toThrow(ValueError::class, 'vertex 3 is not');
     bl_context_end($ctx);
 });
 
@@ -136,7 +136,7 @@ it('draws in place into another frame\'s memory by address, at that frame\'s str
     // a 33x17 view of the frame from (3, 2): the frame's rows, so 7 pixels of each row are not the view's
     $address = $data->pixel_data + 2 * $data->stride + 3 * 4;
     $view = new BLImageCore();
-    expect(bl_image_init_as_from_data($view, 33, 17, BL_FORMAT_PRGB32, $address, $data->stride, BL_DATA_ACCESS_RW))->toBe(BL_SUCCESS);
+    expect(bl_image_init_as_from_data($view, 33, 17, BL_FORMAT_PRGB32, $address, $data->stride, BL_DATA_ACCESS_MODE_RW))->toBe(BL_SUCCESS);
     $seen = new BLImageData();
     bl_image_get_data($view, $seen);
     expect($seen->pixel_data)->toBe($address)->and($seen->stride)->toBe($data->stride);
@@ -161,16 +161,16 @@ it('turns a stroke into a fillable outline with stroke and approximation options
     $line = bl_test_path([[4, 10], [28, 10]]);
     $so = new BLStrokeOptionsCore();
     bl_stroke_options_init($so);
-    $so->width = 4.0;
-    $so->start_cap = BL_STROKE_CAP_BUTT;
-    $so->end_cap = BL_STROKE_CAP_BUTT;
+    bl_stroke_options_set_width($so, 4.0);
+    bl_stroke_options_set_start_cap($so, BL_STROKE_CAP_BUTT);
+    bl_stroke_options_set_end_cap($so, BL_STROKE_CAP_BUTT);
     $approx = new BLApproximationOptions(flatten_tolerance: 0.2, simplify_tolerance: 0.05, offset_parameter: 0.414);
     $outline = new BLPathCore();
     bl_path_init($outline);
 
-    expect(bl_path_add_stroked_path($outline, $line, null, $so, $approx))->toBe(BL_SUCCESS);
+    expect(bl_path_add_stroked_path($outline, $line, $so, $approx))->toBe(BL_SUCCESS);
     $box = null;
-    bl_path_get_bounding_box($outline, $box);
+    bl_path_get_vertex_bounding_box($outline, $box);
     expect([$box->x0, $box->y0, $box->x1, $box->y1])->toBe([4.0, 8.0, 28.0, 12.0]);
 
     $mask = bl_raster_mask($outline, BL_FILL_RULE_NON_ZERO, 32, 32, 32);
@@ -181,10 +181,10 @@ it('fills a struct\'s array and nested-struct fields a named argument skips with
     $approx = new BLApproximationOptions(flatten_tolerance: 0.2);
     $data = new BLImageData(format: BL_FORMAT_A8);
 
-    expect($approx->reserved_flags)->toBe([0, 0, 0, 0, 0, 0])
+    expect($approx->reserved_flags)->toBe([0, 0])
         ->and($approx->flatten_tolerance)->toBe(0.2)
         ->and([$data->size->w, $data->size->h, $data->format])->toBe([0, 0, BL_FORMAT_A8])
-        ->and((new BLApproximationOptions(0, 0, null, 0.5))->reserved_flags)->toBe([0, 0, 0, 0, 0, 0])
+        ->and((new BLApproximationOptions(0, 0, null, 0.5))->reserved_flags)->toBe([0, 0])
         ->and(fn () => new BLApproximationOptions(reserved_flags: 'x'))->toThrow(TypeError::class);
 });
 
@@ -193,22 +193,22 @@ it('strokes NaN, infinite and huge geometry without hanging, and refuses to draw
     foreach ([NAN, INF, -INF] as $v) {
         $so = new BLStrokeOptionsCore();
         bl_stroke_options_init($so);
-        $so->width = $v;
+        bl_stroke_options_set_width($so, $v);
         $curve = bl_test_path([[1, 1]]);
         bl_path_cubic_to($curve, 3, $v, 7, 2, 10, 10);
         $outline = new BLPathCore();
         bl_path_init($outline);
 
-        expect(bl_path_add_stroked_path($outline, $curve, null, $so, new BLApproximationOptions(flatten_tolerance: $v)))->toBe(BL_SUCCESS)
+        expect(bl_path_add_stroked_path($outline, $curve, $so, new BLApproximationOptions(flatten_tolerance: $v)))->toBe(BL_SUCCESS)
             ->and(fn () => bl_context_fill_path_d_rgba32($ctx, new BLPoint(0, 0), $outline, 0xFFFFFFFF))->toThrow(ValueError::class, 'finite coordinates');
     }
     // a huge but finite width makes a finite outline, drawn as any other
     $so = new BLStrokeOptionsCore();
     bl_stroke_options_init($so);
-    $so->width = 1e300;
+    bl_stroke_options_set_width($so, 1e300);
     $outline = new BLPathCore();
     bl_path_init($outline);
-    expect(bl_path_add_stroked_path($outline, bl_test_path([[1, 1], [6, 6]]), null, $so, null))->toBe(BL_SUCCESS);
+    expect(bl_path_add_stroked_path($outline, bl_test_path([[1, 1], [6, 6]]), $so, null))->toBe(BL_SUCCESS);
     bl_context_end($ctx);
 });
 
@@ -219,9 +219,9 @@ it('refuses an A8 image over caller memory whose stride is not a multiple of 4',
     $address = 0x1000;    // refused before Blend2D sees it
     $made = new BLImageCore();
     bl_image_init($made);
-    expect(fn () => bl_image_init_as_from_data(new BLImageCore(), 31, 44, BL_FORMAT_A8, $bytes, 31, BL_DATA_ACCESS_RW))
+    expect(fn () => bl_image_init_as_from_data(new BLImageCore(), 31, 44, BL_FORMAT_A8, $bytes, 31, BL_DATA_ACCESS_MODE_RW))
         ->toThrow(ValueError::class, 'Argument #6 ($stride) must be a multiple of 4 for an A8 image')
-        ->and(fn () => bl_image_create_from_data($made, 31, 44, BL_FORMAT_A8, $address, -31, BL_DATA_ACCESS_RW))
+        ->and(fn () => bl_image_create_from_data($made, 31, 44, BL_FORMAT_A8, $address, -31, BL_DATA_ACCESS_MODE_RW))
         ->toThrow(ValueError::class, 'Argument #6 ($stride) must be a multiple of 4');
 });
 
@@ -243,7 +243,7 @@ it('never writes past an A8 image whose stride is a multiple of 4, however wide'
             // 20 rows, then a tail of 0x55 in the same string: a write past the image lands in the tail
             $buf = str_repeat("\0", $stride * 20).str_repeat("\x55", 64);
             $image = new BLImageCore();
-            bl_image_init_as_from_data($image, $w, 20, BL_FORMAT_A8, $buf, $stride, BL_DATA_ACCESS_RW);
+            bl_image_init_as_from_data($image, $w, 20, BL_FORMAT_A8, $buf, $stride, BL_DATA_ACCESS_MODE_RW);
             $ctx = new BLContextCore();
             bl_context_init_as($ctx, $image, null);
             bl_context_fill_path_d_rgba32($ctx, new BLPoint(0, 0), $p, 0xFFFFFFFF);

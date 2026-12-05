@@ -371,6 +371,27 @@ ZEND_FUNCTION(bl_random_reset)
 	RETURN_LONG(r);
 }
 
+ZEND_FUNCTION(bl_result_as_string)
+{
+	zend_long l_result;
+	uint32_t a_result;
+	const char * r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(l_result)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	if (!blphp_arg_u32(l_result, 1, &a_result)) {
+		RETURN_THROWS();
+	}
+	r = bl_result_as_string((BLResult) a_result);
+	if (r == NULL) {
+		RETURN_EMPTY_STRING();
+	}
+	RETURN_STRING(r);
+}
+
 ZEND_FUNCTION(bl_result_from_posix_error)
 {
 	zend_long l_e;

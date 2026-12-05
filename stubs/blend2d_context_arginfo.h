@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 0ccd52f4ab9c4a2e4a9a3e3af18dcb28e459690d */
+ * Stub hash: e0f948cc64b2f661cfe8a16fff00335c3a623ab2 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_context_assign_move, 0, 2, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, self, BLContextCore, 0)
@@ -467,6 +467,8 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_bl_context_reset arginfo_bl_context_clear_all
 
+#define arginfo_bl_context_reset_stroke_dash_array arginfo_bl_context_clear_all
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_context_restore, 0, 2, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, self, BLContextCore, 0)
 	ZEND_ARG_OBJ_INFO(0, cookie, BLContextCookie, 1)
@@ -552,7 +554,13 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_context_set_stroke_caps, 0, 2
 	ZEND_ARG_TYPE_INFO(0, stroke_cap, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_context_set_stroke_dash_array, 0, 2, IS_LONG, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_context_set_stroke_dash_array_data, 0, 3, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO(0, self, BLContextCore, 0)
+	ZEND_ARG_TYPE_INFO(0, data, IS_ARRAY, 0)
+	ZEND_ARG_TYPE_INFO(0, size, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_bl_context_set_stroke_dash_array_object, 0, 2, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, self, BLContextCore, 0)
 	ZEND_ARG_OBJ_INFO(0, dash_array, BLArrayCore, 0)
 ZEND_END_ARG_INFO()
@@ -788,6 +796,7 @@ ZEND_FUNCTION(bl_context_init_as);
 ZEND_FUNCTION(bl_context_init_move);
 ZEND_FUNCTION(bl_context_init_weak);
 ZEND_FUNCTION(bl_context_reset);
+ZEND_FUNCTION(bl_context_reset_stroke_dash_array);
 ZEND_FUNCTION(bl_context_restore);
 ZEND_FUNCTION(bl_context_restore_clipping);
 ZEND_FUNCTION(bl_context_save);
@@ -808,7 +817,8 @@ ZEND_FUNCTION(bl_context_set_hints);
 ZEND_FUNCTION(bl_context_set_stroke_alpha);
 ZEND_FUNCTION(bl_context_set_stroke_cap);
 ZEND_FUNCTION(bl_context_set_stroke_caps);
-ZEND_FUNCTION(bl_context_set_stroke_dash_array);
+ZEND_FUNCTION(bl_context_set_stroke_dash_array_data);
+ZEND_FUNCTION(bl_context_set_stroke_dash_array_object);
 ZEND_FUNCTION(bl_context_set_stroke_dash_offset);
 ZEND_FUNCTION(bl_context_set_stroke_join);
 ZEND_FUNCTION(bl_context_set_stroke_miter_limit);
@@ -970,6 +980,7 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(bl_context_init_move, arginfo_bl_context_init_move)
 	ZEND_FE(bl_context_init_weak, arginfo_bl_context_init_weak)
 	ZEND_FE(bl_context_reset, arginfo_bl_context_reset)
+	ZEND_FE(bl_context_reset_stroke_dash_array, arginfo_bl_context_reset_stroke_dash_array)
 	ZEND_FE(bl_context_restore, arginfo_bl_context_restore)
 	ZEND_FE(bl_context_restore_clipping, arginfo_bl_context_restore_clipping)
 	ZEND_FE(bl_context_save, arginfo_bl_context_save)
@@ -990,7 +1001,8 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(bl_context_set_stroke_alpha, arginfo_bl_context_set_stroke_alpha)
 	ZEND_FE(bl_context_set_stroke_cap, arginfo_bl_context_set_stroke_cap)
 	ZEND_FE(bl_context_set_stroke_caps, arginfo_bl_context_set_stroke_caps)
-	ZEND_FE(bl_context_set_stroke_dash_array, arginfo_bl_context_set_stroke_dash_array)
+	ZEND_FE(bl_context_set_stroke_dash_array_data, arginfo_bl_context_set_stroke_dash_array_data)
+	ZEND_FE(bl_context_set_stroke_dash_array_object, arginfo_bl_context_set_stroke_dash_array_object)
 	ZEND_FE(bl_context_set_stroke_dash_offset, arginfo_bl_context_set_stroke_dash_offset)
 	ZEND_FE(bl_context_set_stroke_join, arginfo_bl_context_set_stroke_join)
 	ZEND_FE(bl_context_set_stroke_miter_limit, arginfo_bl_context_set_stroke_miter_limit)

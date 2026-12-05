@@ -26,6 +26,37 @@ it('reads the face names and metrics', function (): void {
         ->and($m->ascent)->toBeGreaterThan(0.0);
 });
 
+it('refuses shape and text metrics on a font with no face', function (): void {
+    $font = new BLFontCore();
+    bl_font_init($font);
+    $gb = new BLGlyphBufferCore();
+    bl_glyph_buffer_init($gb);
+
+    expect(fn () => bl_font_shape($font, $gb))->toThrow(ValueError::class, 'font face')
+        ->and(fn () => bl_font_get_text_metrics($font, $gb, $tm))->toThrow(ValueError::class, 'font face');
+});
+
+it('copies cmap coverage into a coverage set', function (): void {
+    $set = new BLCoverageSetCore();
+    bl_coverage_set_init($set);
+
+    expect(bl_font_face_get_cmap_coverage($this->face, $set))->toBe(BL_SUCCESS)
+        ->and(bl_coverage_set_contains($set, ord('A')))->toBeTrue()
+        ->and(bl_coverage_set_get_cardinality($set))->toBeGreaterThan(50);
+});
+
+it('writes OpenType feature tags into a uint32 array', function (): void {
+    $tags = new BLArrayCore();
+    bl_array_init($tags, BL_OBJECT_TYPE_ARRAY_UINT32);
+    $wrong = new BLArrayCore();
+    bl_array_init($wrong, BL_OBJECT_TYPE_ARRAY_UINT8);
+
+    expect(bl_font_face_get_feature_tags($this->face, $tags))->toBe(BL_SUCCESS)
+        ->and(bl_array_get_size($tags))->toBeGreaterThan(0)
+        ->and(fn () => bl_font_face_get_feature_tags($this->face, $wrong))->toThrow(ValueError::class)
+        ->and(fn () => bl_font_face_get_script_tags($this->face, $wrong))->toThrow(ValueError::class);
+});
+
 it('creates a font with default settings when none are given', function (): void {
     $font = new BLFontCore();
     bl_font_init($font);
@@ -63,12 +94,12 @@ it('reads glyph outlines through a sink callback', function (): void {
         return BL_SUCCESS;
     }))->toBe(BL_SUCCESS)
         ->and($calls)->toBeGreaterThan(0)
-        ->and(bl_path_get_size($path))->toBeGreaterThan(4);
+        ->and(bl_path_get_vertex_count($path))->toBeGreaterThan(4);
 
     $path2 = new BLPathCore();
     bl_path_init($path2);
     expect(bl_font_get_glyph_run_outlines($this->font, bl_glyph_buffer_get_glyph_run($gb), null, $path2, null))->toBe(BL_SUCCESS)
-        ->and(bl_path_get_size($path2))->toBe(bl_path_get_size($path));
+        ->and(bl_path_get_vertex_count($path2))->toBe(bl_path_get_vertex_count($path));
 });
 
 it('loads a face from a PHP string it keeps alive', function (): void {

@@ -40,7 +40,7 @@ function bl_gradient_init_weak(BLGradientCore $self, BLGradientCore $other): int
 
 function bl_gradient_remove_stop(BLGradientCore $self, int $index): int {}
 
-function bl_gradient_remove_stop_by_offset(BLGradientCore $self, float $offset, int $all): int {}
+function bl_gradient_remove_stop_by_offset(BLGradientCore $self, float $offset, int $policy): int {}
 
 function bl_gradient_remove_stops_by_index(BLGradientCore $self, int $r_start, int $r_end): int {}
 
@@ -56,7 +56,11 @@ function bl_gradient_reset(BLGradientCore $self): int {}
 
 function bl_gradient_reset_stops(BLGradientCore $self): int {}
 
+function bl_gradient_reset_transform(BLGradientCore $self): int {}
+
 function bl_gradient_set_extend_mode(BLGradientCore $self, int $extend_mode): int {}
+
+function bl_gradient_set_transform(BLGradientCore $self, BLMatrix2D $transform): int {}
 
 function bl_gradient_set_type(BLGradientCore $self, int $type): int {}
 

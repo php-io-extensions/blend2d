@@ -81,14 +81,11 @@ ZEND_FUNCTION(bl_path_add_path)
 	void *a_self;
 	zend_object *o_other;
 	void *a_other;
-	zend_object *o_range = NULL;
-	BLRange a_range;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(3, 3)
+	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
 		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLPathCore)
-		Z_PARAM_OBJ_OF_CLASS_OR_NULL(o_range, blphp_ce_BLRange)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -100,10 +97,7 @@ ZEND_FUNCTION(bl_path_add_path)
 	if (a_other == NULL) {
 		RETURN_THROWS();
 	}
-	if (o_range != NULL && !blphp_struct_from_object(&blphp_struct_BLRange, o_range, &a_range, 3)) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_path_add_path((BLPathCore *) a_self, (const BLPathCore *) a_other, o_range != NULL ? &a_range : NULL);
+	r = (zend_long) bl_path_add_path((BLPathCore *) a_self, (const BLPathCore *) a_other);
 	RETURN_LONG(r);
 }
 
@@ -175,17 +169,11 @@ ZEND_FUNCTION(bl_path_add_reversed_path)
 	void *a_self;
 	zend_object *o_other;
 	void *a_other;
-	zend_object *o_range = NULL;
-	BLRange a_range;
-	zend_long l_reverse_mode;
-	uint32_t a_reverse_mode;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(4, 4)
+	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
 		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLPathCore)
-		Z_PARAM_OBJ_OF_CLASS_OR_NULL(o_range, blphp_ce_BLRange)
-		Z_PARAM_LONG(l_reverse_mode)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -197,13 +185,39 @@ ZEND_FUNCTION(bl_path_add_reversed_path)
 	if (a_other == NULL) {
 		RETURN_THROWS();
 	}
-	if (o_range != NULL && !blphp_struct_from_object(&blphp_struct_BLRange, o_range, &a_range, 3)) {
+	r = (zend_long) bl_path_add_reversed_path((BLPathCore *) a_self, (const BLPathCore *) a_other);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_path_add_reversed_transformed_path)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_object *o_other;
+	void *a_other;
+	zend_object *o_transform;
+	BLMatrix2D a_transform;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
+		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLPathCore)
+		Z_PARAM_OBJ_OF_CLASS(o_transform, blphp_ce_BLMatrix2D)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_reverse_mode, 4, &a_reverse_mode)) {
+	a_other = blphp_core(o_other, 2);
+	if (a_other == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_path_add_reversed_path((BLPathCore *) a_self, (const BLPathCore *) a_other, o_range != NULL ? &a_range : NULL, (BLPathReverseMode) a_reverse_mode);
+	if (!blphp_struct_from_object(&blphp_struct_BLMatrix2D, o_transform, &a_transform, 3)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_path_add_reversed_transformed_path((BLPathCore *) a_self, (const BLPathCore *) a_other, &a_transform);
 	RETURN_LONG(r);
 }
 
@@ -213,18 +227,15 @@ ZEND_FUNCTION(bl_path_add_stroked_path)
 	void *a_self;
 	zend_object *o_other;
 	void *a_other;
-	zend_object *o_range = NULL;
-	BLRange a_range;
 	zend_object *o_options;
 	void *a_options;
 	zend_object *o_approx = NULL;
 	BLApproximationOptions a_approx;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(5, 5)
+	ZEND_PARSE_PARAMETERS_START(4, 4)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
 		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLPathCore)
-		Z_PARAM_OBJ_OF_CLASS_OR_NULL(o_range, blphp_ce_BLRange)
 		Z_PARAM_OBJ_OF_CLASS(o_options, blphp_ce_BLStrokeOptionsCore)
 		Z_PARAM_OBJ_OF_CLASS_OR_NULL(o_approx, blphp_ce_BLApproximationOptions)
 	ZEND_PARSE_PARAMETERS_END();
@@ -238,17 +249,14 @@ ZEND_FUNCTION(bl_path_add_stroked_path)
 	if (a_other == NULL) {
 		RETURN_THROWS();
 	}
-	if (o_range != NULL && !blphp_struct_from_object(&blphp_struct_BLRange, o_range, &a_range, 3)) {
-		RETURN_THROWS();
-	}
-	a_options = blphp_core(o_options, 4);
+	a_options = blphp_core(o_options, 3);
 	if (a_options == NULL) {
 		RETURN_THROWS();
 	}
-	if (o_approx != NULL && !blphp_struct_from_object(&blphp_struct_BLApproximationOptions, o_approx, &a_approx, 5)) {
+	if (o_approx != NULL && !blphp_struct_from_object(&blphp_struct_BLApproximationOptions, o_approx, &a_approx, 4)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_path_add_stroked_path((BLPathCore *) a_self, (const BLPathCore *) a_other, o_range != NULL ? &a_range : NULL, (const BLStrokeOptionsCore *) a_options, o_approx != NULL ? &a_approx : NULL);
+	r = (zend_long) bl_path_add_stroked_path((BLPathCore *) a_self, (const BLPathCore *) a_other, (const BLStrokeOptionsCore *) a_options, o_approx != NULL ? &a_approx : NULL);
 	RETURN_LONG(r);
 }
 
@@ -258,17 +266,14 @@ ZEND_FUNCTION(bl_path_add_transformed_path)
 	void *a_self;
 	zend_object *o_other;
 	void *a_other;
-	zend_object *o_range = NULL;
-	BLRange a_range;
-	zend_object *o_m;
-	BLMatrix2D a_m;
+	zend_object *o_transform;
+	BLMatrix2D a_transform;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(4, 4)
+	ZEND_PARSE_PARAMETERS_START(3, 3)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
 		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLPathCore)
-		Z_PARAM_OBJ_OF_CLASS_OR_NULL(o_range, blphp_ce_BLRange)
-		Z_PARAM_OBJ_OF_CLASS(o_m, blphp_ce_BLMatrix2D)
+		Z_PARAM_OBJ_OF_CLASS(o_transform, blphp_ce_BLMatrix2D)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -280,13 +285,10 @@ ZEND_FUNCTION(bl_path_add_transformed_path)
 	if (a_other == NULL) {
 		RETURN_THROWS();
 	}
-	if (o_range != NULL && !blphp_struct_from_object(&blphp_struct_BLRange, o_range, &a_range, 3)) {
+	if (!blphp_struct_from_object(&blphp_struct_BLMatrix2D, o_transform, &a_transform, 3)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_struct_from_object(&blphp_struct_BLMatrix2D, o_m, &a_m, 4)) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_path_add_transformed_path((BLPathCore *) a_self, (const BLPathCore *) a_other, o_range != NULL ? &a_range : NULL, &a_m);
+	r = (zend_long) bl_path_add_transformed_path((BLPathCore *) a_self, (const BLPathCore *) a_other, &a_transform);
 	RETURN_LONG(r);
 }
 
@@ -296,16 +298,13 @@ ZEND_FUNCTION(bl_path_add_translated_path)
 	void *a_self;
 	zend_object *o_other;
 	void *a_other;
-	zend_object *o_range = NULL;
-	BLRange a_range;
 	zend_object *o_p;
 	BLPoint a_p;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(4, 4)
+	ZEND_PARSE_PARAMETERS_START(3, 3)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
 		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLPathCore)
-		Z_PARAM_OBJ_OF_CLASS_OR_NULL(o_range, blphp_ce_BLRange)
 		Z_PARAM_OBJ_OF_CLASS(o_p, blphp_ce_BLPoint)
 	ZEND_PARSE_PARAMETERS_END();
 
@@ -318,13 +317,36 @@ ZEND_FUNCTION(bl_path_add_translated_path)
 	if (a_other == NULL) {
 		RETURN_THROWS();
 	}
-	if (o_range != NULL && !blphp_struct_from_object(&blphp_struct_BLRange, o_range, &a_range, 3)) {
+	if (!blphp_struct_from_object(&blphp_struct_BLPoint, o_p, &a_p, 3)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_struct_from_object(&blphp_struct_BLPoint, o_p, &a_p, 4)) {
+	r = (zend_long) bl_path_add_translated_path((BLPathCore *) a_self, (const BLPathCore *) a_other, &a_p);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_path_add_vertex_outline_of_path)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_object *o_other;
+	void *a_other;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
+		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLPathCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_path_add_translated_path((BLPathCore *) a_self, (const BLPathCore *) a_other, o_range != NULL ? &a_range : NULL, &a_p);
+	a_other = blphp_core(o_other, 2);
+	if (a_other == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_path_add_vertex_outline_of_path((BLPathCore *) a_self, (const BLPathCore *) a_other);
 	RETURN_LONG(r);
 }
 
@@ -593,7 +615,7 @@ ZEND_FUNCTION(bl_path_elliptic_arc_to)
 	void *a_self;
 	double a_rx;
 	double a_ry;
-	double a_xAxisRotation;
+	double a_x_axis_rotation;
 	bool a_large_arc_flag;
 	bool a_sweep_flag;
 	double a_x1;
@@ -604,7 +626,7 @@ ZEND_FUNCTION(bl_path_elliptic_arc_to)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
 		Z_PARAM_DOUBLE(a_rx)
 		Z_PARAM_DOUBLE(a_ry)
-		Z_PARAM_DOUBLE(a_xAxisRotation)
+		Z_PARAM_DOUBLE(a_x_axis_rotation)
 		Z_PARAM_BOOL(a_large_arc_flag)
 		Z_PARAM_BOOL(a_sweep_flag)
 		Z_PARAM_DOUBLE(a_x1)
@@ -616,7 +638,7 @@ ZEND_FUNCTION(bl_path_elliptic_arc_to)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_path_elliptic_arc_to((BLPathCore *) a_self, a_rx, a_ry, a_xAxisRotation, a_large_arc_flag, a_sweep_flag, a_x1, a_y1);
+	r = (zend_long) bl_path_elliptic_arc_to((BLPathCore *) a_self, a_rx, a_ry, a_x_axis_rotation, a_large_arc_flag, a_sweep_flag, a_x1, a_y1);
 	RETURN_LONG(r);
 }
 
@@ -650,17 +672,14 @@ ZEND_FUNCTION(bl_path_fit_to)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_object *o_range = NULL;
-	BLRange a_range;
 	zend_object *o_rect;
 	BLRect a_rect;
 	zend_long l_fit_flags;
 	uint32_t a_fit_flags;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(4, 4)
+	ZEND_PARSE_PARAMETERS_START(3, 3)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
-		Z_PARAM_OBJ_OF_CLASS_OR_NULL(o_range, blphp_ce_BLRange)
 		Z_PARAM_OBJ_OF_CLASS(o_rect, blphp_ce_BLRect)
 		Z_PARAM_LONG(l_fit_flags)
 	ZEND_PARSE_PARAMETERS_END();
@@ -670,48 +689,17 @@ ZEND_FUNCTION(bl_path_fit_to)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (o_range != NULL && !blphp_struct_from_object(&blphp_struct_BLRange, o_range, &a_range, 2)) {
+	if (!blphp_struct_from_object(&blphp_struct_BLRect, o_rect, &a_rect, 2)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_struct_from_object(&blphp_struct_BLRect, o_rect, &a_rect, 3)) {
+	if (!blphp_arg_u32(l_fit_flags, 3, &a_fit_flags)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_fit_flags, 4, &a_fit_flags)) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_path_fit_to((BLPathCore *) a_self, o_range != NULL ? &a_range : NULL, &a_rect, (uint32_t) a_fit_flags);
+	r = (zend_long) bl_path_fit_to((BLPathCore *) a_self, &a_rect, (BLPathFitFlags) a_fit_flags);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_path_get_bounding_box)
-{
-	zend_object *o_self;
-	void *a_self;
-	zval *z_box_out;
-	BLBox a_box_out;
-	zend_long r;
-
-	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
-		Z_PARAM_ZVAL(z_box_out)
-	ZEND_PARSE_PARAMETERS_END();
-
-	blphp_external_drain();
-	a_self = blphp_core(o_self, 1);
-	if (a_self == NULL) {
-		RETURN_THROWS();
-	}
-	memset(&a_box_out, 0, sizeof(a_box_out));
-	if (Z_TYPE_P(Z_REFVAL_P(z_box_out)) == IS_OBJECT && Z_OBJCE_P(Z_REFVAL_P(z_box_out)) == blphp_ce_BLBox
-		&& !blphp_struct_from_object(&blphp_struct_BLBox, Z_OBJ_P(Z_REFVAL_P(z_box_out)), &a_box_out, 2)) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_path_get_bounding_box((const BLPathCore *) a_self, &a_box_out);
-	blphp_struct_assign_ref(&blphp_struct_BLBox, &a_box_out, z_box_out);
-	RETURN_LONG(r);
-}
-
-ZEND_FUNCTION(bl_path_get_capacity)
+ZEND_FUNCTION(bl_path_get_byte_capacity)
 {
 	zend_object *o_self;
 	void *a_self;
@@ -726,7 +714,26 @@ ZEND_FUNCTION(bl_path_get_capacity)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_path_get_capacity((const BLPathCore *) a_self);
+	r = (zend_long) bl_path_get_byte_capacity((const BLPathCore *) a_self);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_path_get_byte_size)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_path_get_byte_size((const BLPathCore *) a_self);
 	RETURN_LONG(r);
 }
 
@@ -765,17 +772,14 @@ ZEND_FUNCTION(bl_path_get_closest_vertex)
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_path_get_control_box)
+ZEND_FUNCTION(bl_path_get_control_data_size)
 {
 	zend_object *o_self;
 	void *a_self;
-	zval *z_box_out;
-	BLBox a_box_out;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(2, 2)
+	ZEND_PARSE_PARAMETERS_START(1, 1)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
-		Z_PARAM_ZVAL(z_box_out)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -783,47 +787,7 @@ ZEND_FUNCTION(bl_path_get_control_box)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	memset(&a_box_out, 0, sizeof(a_box_out));
-	if (Z_TYPE_P(Z_REFVAL_P(z_box_out)) == IS_OBJECT && Z_OBJCE_P(Z_REFVAL_P(z_box_out)) == blphp_ce_BLBox
-		&& !blphp_struct_from_object(&blphp_struct_BLBox, Z_OBJ_P(Z_REFVAL_P(z_box_out)), &a_box_out, 2)) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_path_get_control_box((const BLPathCore *) a_self, &a_box_out);
-	blphp_struct_assign_ref(&blphp_struct_BLBox, &a_box_out, z_box_out);
-	RETURN_LONG(r);
-}
-
-ZEND_FUNCTION(bl_path_get_figure_range)
-{
-	zend_object *o_self;
-	void *a_self;
-	zend_long l_index;
-	size_t a_index;
-	zval *z_range_out;
-	BLRange a_range_out;
-	zend_long r;
-
-	ZEND_PARSE_PARAMETERS_START(3, 3)
-		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
-		Z_PARAM_LONG(l_index)
-		Z_PARAM_ZVAL(z_range_out)
-	ZEND_PARSE_PARAMETERS_END();
-
-	blphp_external_drain();
-	a_self = blphp_core(o_self, 1);
-	if (a_self == NULL) {
-		RETURN_THROWS();
-	}
-	if (!blphp_arg_size(l_index, 2, &a_index)) {
-		RETURN_THROWS();
-	}
-	memset(&a_range_out, 0, sizeof(a_range_out));
-	if (Z_TYPE_P(Z_REFVAL_P(z_range_out)) == IS_OBJECT && Z_OBJCE_P(Z_REFVAL_P(z_range_out)) == blphp_ce_BLRange
-		&& !blphp_struct_from_object(&blphp_struct_BLRange, Z_OBJ_P(Z_REFVAL_P(z_range_out)), &a_range_out, 3)) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_path_get_figure_range((const BLPathCore *) a_self, (size_t) a_index, &a_range_out);
-	blphp_struct_assign_ref(&blphp_struct_BLRange, &a_range_out, z_range_out);
+	r = (zend_long) bl_path_get_control_data_size((const BLPathCore *) a_self);
 	RETURN_LONG(r);
 }
 
@@ -850,17 +814,17 @@ ZEND_FUNCTION(bl_path_get_info_flags)
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_path_get_last_vertex)
+ZEND_FUNCTION(bl_path_get_ink_bounding_box)
 {
 	zend_object *o_self;
 	void *a_self;
-	zval *z_vtx_out;
-	BLPoint a_vtx_out;
+	zval *z_box_out;
+	BLBox a_box_out;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
-		Z_PARAM_ZVAL(z_vtx_out)
+		Z_PARAM_ZVAL(z_box_out)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -868,17 +832,73 @@ ZEND_FUNCTION(bl_path_get_last_vertex)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	memset(&a_vtx_out, 0, sizeof(a_vtx_out));
-	if (Z_TYPE_P(Z_REFVAL_P(z_vtx_out)) == IS_OBJECT && Z_OBJCE_P(Z_REFVAL_P(z_vtx_out)) == blphp_ce_BLPoint
-		&& !blphp_struct_from_object(&blphp_struct_BLPoint, Z_OBJ_P(Z_REFVAL_P(z_vtx_out)), &a_vtx_out, 2)) {
+	memset(&a_box_out, 0, sizeof(a_box_out));
+	if (Z_TYPE_P(Z_REFVAL_P(z_box_out)) == IS_OBJECT && Z_OBJCE_P(Z_REFVAL_P(z_box_out)) == blphp_ce_BLBox
+		&& !blphp_struct_from_object(&blphp_struct_BLBox, Z_OBJ_P(Z_REFVAL_P(z_box_out)), &a_box_out, 2)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_path_get_last_vertex((const BLPathCore *) a_self, &a_vtx_out);
-	blphp_struct_assign_ref(&blphp_struct_BLPoint, &a_vtx_out, z_vtx_out);
+	r = (zend_long) bl_path_get_ink_bounding_box((const BLPathCore *) a_self, &a_box_out);
+	blphp_struct_assign_ref(&blphp_struct_BLBox, &a_box_out, z_box_out);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_path_get_size)
+ZEND_FUNCTION(bl_path_get_last_vertex)
+{
+	zend_object *o_self;
+	void *a_self;
+	zval *z_vtgx_out;
+	BLPoint a_vtgx_out;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
+		Z_PARAM_ZVAL(z_vtgx_out)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	memset(&a_vtgx_out, 0, sizeof(a_vtgx_out));
+	if (Z_TYPE_P(Z_REFVAL_P(z_vtgx_out)) == IS_OBJECT && Z_OBJCE_P(Z_REFVAL_P(z_vtgx_out)) == blphp_ce_BLPoint
+		&& !blphp_struct_from_object(&blphp_struct_BLPoint, Z_OBJ_P(Z_REFVAL_P(z_vtgx_out)), &a_vtgx_out, 2)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_path_get_last_vertex((const BLPathCore *) a_self, &a_vtgx_out);
+	blphp_struct_assign_ref(&blphp_struct_BLPoint, &a_vtgx_out, z_vtgx_out);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_path_get_vertex_bounding_box)
+{
+	zend_object *o_self;
+	void *a_self;
+	zval *z_box_out;
+	BLBox a_box_out;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
+		Z_PARAM_ZVAL(z_box_out)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	memset(&a_box_out, 0, sizeof(a_box_out));
+	if (Z_TYPE_P(Z_REFVAL_P(z_box_out)) == IS_OBJECT && Z_OBJCE_P(Z_REFVAL_P(z_box_out)) == blphp_ce_BLBox
+		&& !blphp_struct_from_object(&blphp_struct_BLBox, Z_OBJ_P(Z_REFVAL_P(z_box_out)), &a_box_out, 2)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_path_get_vertex_bounding_box((const BLPathCore *) a_self, &a_box_out);
+	blphp_struct_assign_ref(&blphp_struct_BLBox, &a_box_out, z_box_out);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_path_get_vertex_count)
 {
 	zend_object *o_self;
 	void *a_self;
@@ -893,7 +913,26 @@ ZEND_FUNCTION(bl_path_get_size)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_path_get_size((const BLPathCore *) a_self);
+	r = (zend_long) bl_path_get_vertex_count((const BLPathCore *) a_self);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_path_get_vertex_data_size)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_path_get_vertex_data_size((const BLPathCore *) a_self);
 	RETURN_LONG(r);
 }
 
@@ -996,6 +1035,32 @@ ZEND_FUNCTION(bl_path_init_weak)
 	a_self = blphp_core_for_init(o_self);
 	r = (zend_long) bl_path_init_weak((BLPathCore *) a_self, (const BLPathCore *) a_other);
 	blphp_core_initialized(o_self);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_path_join_path)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_object *o_other;
+	void *a_other;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
+		Z_PARAM_OBJ_OF_CLASS(o_other, blphp_ce_BLPathCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	a_other = blphp_core(o_other, 2);
+	if (a_other == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_path_join_path((BLPathCore *) a_self, (const BLPathCore *) a_other);
 	RETURN_LONG(r);
 }
 
@@ -1112,17 +1177,17 @@ ZEND_FUNCTION(bl_path_quad_to)
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_path_remove_range)
+ZEND_FUNCTION(bl_path_reserve_byte_size)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_object *o_range;
-	BLRange a_range;
+	zend_long l_byte_size;
+	size_t a_byte_size;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
-		Z_PARAM_OBJ_OF_CLASS(o_range, blphp_ce_BLRange)
+		Z_PARAM_LONG(l_byte_size)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1130,24 +1195,24 @@ ZEND_FUNCTION(bl_path_remove_range)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_struct_from_object(&blphp_struct_BLRange, o_range, &a_range, 2)) {
+	if (!blphp_arg_size(l_byte_size, 2, &a_byte_size)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_path_remove_range((BLPathCore *) a_self, &a_range);
+	r = (zend_long) bl_path_reserve_byte_size((BLPathCore *) a_self, (size_t) a_byte_size);
 	RETURN_LONG(r);
 }
 
-ZEND_FUNCTION(bl_path_reserve)
+ZEND_FUNCTION(bl_path_reserve_byte_size_for_append)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_long l_n;
-	size_t a_n;
+	zend_long l_append_byte_size;
+	size_t a_append_byte_size;
 	zend_long r;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
-		Z_PARAM_LONG(l_n)
+		Z_PARAM_LONG(l_append_byte_size)
 	ZEND_PARSE_PARAMETERS_END();
 
 	blphp_external_drain();
@@ -1155,10 +1220,10 @@ ZEND_FUNCTION(bl_path_reserve)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_size(l_n, 2, &a_n)) {
+	if (!blphp_arg_size(l_append_byte_size, 2, &a_append_byte_size)) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_path_reserve((BLPathCore *) a_self, (size_t) a_n);
+	r = (zend_long) bl_path_reserve_byte_size_for_append((BLPathCore *) a_self, (size_t) a_append_byte_size);
 	RETURN_LONG(r);
 }
 
@@ -1185,18 +1250,15 @@ ZEND_FUNCTION(bl_path_set_vertex_at)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_long l_index;
-	size_t a_index;
-	zend_long l_cmd;
-	uint32_t a_cmd;
+	zend_long l_vertex_index;
+	size_t a_vertex_index;
 	double a_x;
 	double a_y;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(5, 5)
+	ZEND_PARSE_PARAMETERS_START(4, 4)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
-		Z_PARAM_LONG(l_index)
-		Z_PARAM_LONG(l_cmd)
+		Z_PARAM_LONG(l_vertex_index)
 		Z_PARAM_DOUBLE(a_x)
 		Z_PARAM_DOUBLE(a_y)
 	ZEND_PARSE_PARAMETERS_END();
@@ -1206,13 +1268,37 @@ ZEND_FUNCTION(bl_path_set_vertex_at)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_size(l_index, 2, &a_index)) {
+	if (!blphp_arg_size(l_vertex_index, 2, &a_vertex_index)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_arg_u32(l_cmd, 3, &a_cmd)) {
+	r = (zend_long) bl_path_set_vertex_at((BLPathCore *) a_self, (size_t) a_vertex_index, a_x, a_y);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_path_set_weight_at)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long l_control_index;
+	size_t a_control_index;
+	double a_w;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
+		Z_PARAM_LONG(l_control_index)
+		Z_PARAM_DOUBLE(a_w)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	r = (zend_long) bl_path_set_vertex_at((BLPathCore *) a_self, (size_t) a_index, (uint32_t) a_cmd, a_x, a_y);
+	if (!blphp_arg_size(l_control_index, 2, &a_control_index)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_path_set_weight_at((BLPathCore *) a_self, (size_t) a_control_index, a_w);
 	RETURN_LONG(r);
 }
 
@@ -1289,15 +1375,12 @@ ZEND_FUNCTION(bl_path_transform)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_object *o_range = NULL;
-	BLRange a_range;
 	zend_object *o_m;
 	BLMatrix2D a_m;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(3, 3)
+	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
-		Z_PARAM_OBJ_OF_CLASS_OR_NULL(o_range, blphp_ce_BLRange)
 		Z_PARAM_OBJ_OF_CLASS(o_m, blphp_ce_BLMatrix2D)
 	ZEND_PARSE_PARAMETERS_END();
 
@@ -1306,13 +1389,10 @@ ZEND_FUNCTION(bl_path_transform)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (o_range != NULL && !blphp_struct_from_object(&blphp_struct_BLRange, o_range, &a_range, 2)) {
+	if (!blphp_struct_from_object(&blphp_struct_BLMatrix2D, o_m, &a_m, 2)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_struct_from_object(&blphp_struct_BLMatrix2D, o_m, &a_m, 3)) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_path_transform((BLPathCore *) a_self, o_range != NULL ? &a_range : NULL, &a_m);
+	r = (zend_long) bl_path_transform((BLPathCore *) a_self, &a_m);
 	RETURN_LONG(r);
 }
 
@@ -1320,15 +1400,12 @@ ZEND_FUNCTION(bl_path_translate)
 {
 	zend_object *o_self;
 	void *a_self;
-	zend_object *o_range = NULL;
-	BLRange a_range;
 	zend_object *o_p;
 	BLPoint a_p;
 	zend_long r;
 
-	ZEND_PARSE_PARAMETERS_START(3, 3)
+	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLPathCore)
-		Z_PARAM_OBJ_OF_CLASS_OR_NULL(o_range, blphp_ce_BLRange)
 		Z_PARAM_OBJ_OF_CLASS(o_p, blphp_ce_BLPoint)
 	ZEND_PARSE_PARAMETERS_END();
 
@@ -1337,13 +1414,10 @@ ZEND_FUNCTION(bl_path_translate)
 	if (a_self == NULL) {
 		RETURN_THROWS();
 	}
-	if (o_range != NULL && !blphp_struct_from_object(&blphp_struct_BLRange, o_range, &a_range, 2)) {
+	if (!blphp_struct_from_object(&blphp_struct_BLPoint, o_p, &a_p, 2)) {
 		RETURN_THROWS();
 	}
-	if (!blphp_struct_from_object(&blphp_struct_BLPoint, o_p, &a_p, 3)) {
-		RETURN_THROWS();
-	}
-	r = (zend_long) bl_path_translate((BLPathCore *) a_self, o_range != NULL ? &a_range : NULL, &a_p);
+	r = (zend_long) bl_path_translate((BLPathCore *) a_self, &a_p);
 	RETURN_LONG(r);
 }
 
@@ -1448,6 +1522,158 @@ ZEND_FUNCTION(bl_stroke_options_equals)
 	RETURN_BOOL(r);
 }
 
+ZEND_FUNCTION(bl_stroke_options_get_dash_count)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStrokeOptionsCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_stroke_options_get_dash_count((const BLStrokeOptionsCore *) a_self);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_stroke_options_get_dash_offset)
+{
+	zend_object *o_self;
+	void *a_self;
+	double r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStrokeOptionsCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (double) bl_stroke_options_get_dash_offset((const BLStrokeOptionsCore *) a_self);
+	RETURN_DOUBLE(r);
+}
+
+ZEND_FUNCTION(bl_stroke_options_get_end_cap)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStrokeOptionsCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_stroke_options_get_end_cap((const BLStrokeOptionsCore *) a_self);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_stroke_options_get_join)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStrokeOptionsCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_stroke_options_get_join((const BLStrokeOptionsCore *) a_self);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_stroke_options_get_miter_limit)
+{
+	zend_object *o_self;
+	void *a_self;
+	double r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStrokeOptionsCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (double) bl_stroke_options_get_miter_limit((const BLStrokeOptionsCore *) a_self);
+	RETURN_DOUBLE(r);
+}
+
+ZEND_FUNCTION(bl_stroke_options_get_start_cap)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStrokeOptionsCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_stroke_options_get_start_cap((const BLStrokeOptionsCore *) a_self);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_stroke_options_get_transform_order)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStrokeOptionsCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_stroke_options_get_transform_order((const BLStrokeOptionsCore *) a_self);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_stroke_options_get_width)
+{
+	zend_object *o_self;
+	void *a_self;
+	double r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStrokeOptionsCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (double) bl_stroke_options_get_width((const BLStrokeOptionsCore *) a_self);
+	RETURN_DOUBLE(r);
+}
+
 ZEND_FUNCTION(bl_stroke_options_init)
 {
 	zend_object *o_self;
@@ -1535,6 +1761,251 @@ ZEND_FUNCTION(bl_stroke_options_reset)
 		RETURN_THROWS();
 	}
 	r = (zend_long) bl_stroke_options_reset((BLStrokeOptionsCore *) a_self);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_stroke_options_reset_dash_array)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStrokeOptionsCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_stroke_options_reset_dash_array((BLStrokeOptionsCore *) a_self);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_stroke_options_set_dash_array_data)
+{
+	zend_object *o_self;
+	void *a_self;
+	HashTable *h_data;
+	zend_long l_size;
+	size_t c_size;
+	void *a_data = NULL;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStrokeOptionsCore)
+		Z_PARAM_ARRAY_HT(h_data)
+		Z_PARAM_LONG(l_size)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		goto fail;
+	}
+	if (!blphp_arg_size(l_size, 3, &c_size) || !blphp_arg_floats(h_data, c_size, 2, (float **) &a_data)) {
+		goto fail;
+	}
+	r = (zend_long) bl_stroke_options_set_dash_array_data((BLStrokeOptionsCore *) a_self, (const float *) a_data, c_size);
+	if (a_data != NULL) {
+		efree(a_data);
+	}
+	RETURN_LONG(r);
+
+fail:
+	if (a_data != NULL) {
+		efree(a_data);
+	}
+	RETURN_THROWS();
+}
+
+ZEND_FUNCTION(bl_stroke_options_set_dash_array_object)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_object *o_array;
+	void *a_array;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStrokeOptionsCore)
+		Z_PARAM_OBJ_OF_CLASS(o_array, blphp_ce_BLArrayCore)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	a_array = blphp_core(o_array, 2);
+	if (a_array == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_stroke_options_set_dash_array_object((BLStrokeOptionsCore *) a_self, (const BLArrayCore *) a_array);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_stroke_options_set_dash_offset)
+{
+	zend_object *o_self;
+	void *a_self;
+	double a_dash_offset;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStrokeOptionsCore)
+		Z_PARAM_DOUBLE(a_dash_offset)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_stroke_options_set_dash_offset((BLStrokeOptionsCore *) a_self, (float) a_dash_offset);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_stroke_options_set_end_cap)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long l_end_cap;
+	uint32_t a_end_cap;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStrokeOptionsCore)
+		Z_PARAM_LONG(l_end_cap)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_u32(l_end_cap, 2, &a_end_cap)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_stroke_options_set_end_cap((BLStrokeOptionsCore *) a_self, (BLStrokeCap) a_end_cap);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_stroke_options_set_join)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long l_join;
+	uint32_t a_join;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStrokeOptionsCore)
+		Z_PARAM_LONG(l_join)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_u32(l_join, 2, &a_join)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_stroke_options_set_join((BLStrokeOptionsCore *) a_self, (BLStrokeJoin) a_join);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_stroke_options_set_miter_limit)
+{
+	zend_object *o_self;
+	void *a_self;
+	double a_miter_limit;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStrokeOptionsCore)
+		Z_PARAM_DOUBLE(a_miter_limit)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_stroke_options_set_miter_limit((BLStrokeOptionsCore *) a_self, (float) a_miter_limit);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_stroke_options_set_start_cap)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long l_start_cap;
+	uint32_t a_start_cap;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStrokeOptionsCore)
+		Z_PARAM_LONG(l_start_cap)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_u32(l_start_cap, 2, &a_start_cap)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_stroke_options_set_start_cap((BLStrokeOptionsCore *) a_self, (BLStrokeCap) a_start_cap);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_stroke_options_set_transform_order)
+{
+	zend_object *o_self;
+	void *a_self;
+	zend_long l_order;
+	uint32_t a_order;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStrokeOptionsCore)
+		Z_PARAM_LONG(l_order)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	if (!blphp_arg_u32(l_order, 2, &a_order)) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_stroke_options_set_transform_order((BLStrokeOptionsCore *) a_self, (BLStrokeTransformOrder) a_order);
+	RETURN_LONG(r);
+}
+
+ZEND_FUNCTION(bl_stroke_options_set_width)
+{
+	zend_object *o_self;
+	void *a_self;
+	double a_width;
+	zend_long r;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_OBJ_OF_CLASS(o_self, blphp_ce_BLStrokeOptionsCore)
+		Z_PARAM_DOUBLE(a_width)
+	ZEND_PARSE_PARAMETERS_END();
+
+	blphp_external_drain();
+	a_self = blphp_core(o_self, 1);
+	if (a_self == NULL) {
+		RETURN_THROWS();
+	}
+	r = (zend_long) bl_stroke_options_set_width((BLStrokeOptionsCore *) a_self, (float) a_width);
 	RETURN_LONG(r);
 }
 

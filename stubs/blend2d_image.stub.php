@@ -24,15 +24,23 @@ function bl_image_codec_create_encoder(BLImageCodecCore $self, BLImageEncoderCor
 
 function bl_image_codec_destroy(BLImageCodecCore $self): int {}
 
+function bl_image_codec_equals(BLImageCodecCore $a, BLImageCodecCore $b): bool {}
+
 function bl_image_codec_find_by_data(BLImageCodecCore $self, string $data, int $size, ?BLArrayCore $codecs): int {}
 
-function bl_image_codec_find_by_extension(BLImageCodecCore $self, string $name, int $size, ?BLArrayCore $codecs): int {}
+function bl_image_codec_find_by_extension_cstr(BLImageCodecCore $self, string $extension, ?BLArrayCore $codecs): int {}
 
-function bl_image_codec_find_by_name(BLImageCodecCore $self, string $name, int $size, ?BLArrayCore $codecs): int {}
+function bl_image_codec_find_by_extension_view(BLImageCodecCore $self, string $extension, int $size, ?BLArrayCore $codecs): int {}
+
+function bl_image_codec_find_by_name_cstr(BLImageCodecCore $self, string $name, ?BLArrayCore $codecs): int {}
+
+function bl_image_codec_find_by_name_view(BLImageCodecCore $self, string $name, int $size, ?BLArrayCore $codecs): int {}
 
 function bl_image_codec_init(BLImageCodecCore $self): int {}
 
-function bl_image_codec_init_by_name(BLImageCodecCore $self, string $name, int $size, ?BLArrayCore $codecs): int {}
+function bl_image_codec_init_by_name_cstr(BLImageCodecCore $self, string $name, ?BLArrayCore $codecs): int {}
+
+function bl_image_codec_init_by_name_view(BLImageCodecCore $self, string $name, int $size, ?BLArrayCore $codecs): int {}
 
 function bl_image_codec_init_move(BLImageCodecCore $self, BLImageCodecCore $other): int {}
 
@@ -104,7 +112,11 @@ function bl_image_make_mutable(BLImageCore $self, ?BLImageData &$data_out): int 
 
 function bl_image_read_from_data(BLImageCore $self, string $data, int $size, ?BLArrayCore $codecs): int {}
 
+function bl_image_read_from_data_with_info(BLImageCore $self, string $data, int $size, BLArrayCore $codecs, ?BLImageInfo &$info_out): int {}
+
 function bl_image_read_from_file(BLImageCore $self, string $file_name, ?BLArrayCore $codecs): int {}
+
+function bl_image_read_from_file_with_info(BLImageCore $self, string $file_name, BLArrayCore $codecs, ?BLImageInfo &$info_out): int {}
 
 function bl_image_reset(BLImageCore $self): int {}
 

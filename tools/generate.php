@@ -15,6 +15,17 @@ declare(strict_types=1);
 $root = dirname(__DIR__);
 $api = json_decode(file_get_contents(__DIR__ . '/api.json'), true, flags: JSON_THROW_ON_ERROR);
 $cfg = require __DIR__ . '/bindings.php';
+if (! isset($api['structs']['BLStringView'])) {
+    $api['structs']['BLStringView'] = [
+        'tag' => 'struct',
+        'anonymous_union' => false,
+        'fields' => [
+            ['name' => '_data', 'type' => 'const char *', 'canon' => 'const char *'],
+            ['name' => '_size', 'type' => 'size_t', 'canon' => 'unsigned long'],
+        ],
+        'header' => 'core/span.h',
+    ];
+}
 
 $fns = $api['fns'];
 $structs = $api['structs'];
@@ -22,7 +33,13 @@ $enums = $api['enums'];
 $manual = array_flip($cfg['manual']);
 $excluded = $cfg['excluded'];
 
-foreach (array_merge(array_keys($manual), array_keys($excluded), array_keys($cfg['nullable'])) as $name) {
+foreach (array_merge(
+    array_keys($manual),
+    array_keys($excluded),
+    array_keys($cfg['nullable']),
+    array_keys($cfg['typed_arrays'] ?? []),
+    $cfg['font_ready'] ?? [],
+) as $name) {
     if (! isset($fns[$name])) {
         fail("bindings.php names $name, which is not a Blend2D function");
     }
@@ -65,13 +82,16 @@ function scalar_kind(string $type, string $canon): ?string
         'int16_t' => 'i16', 'short' => 'i16', 'uint16_t' => 'u16', 'unsigned short' => 'u16',
         'int8_t' => 'i8', 'signed char' => 'i8', 'char' => 'char', 'uint8_t' => 'u8', 'unsigned char' => 'u8',
         'int64_t' => 'i64', 'uint64_t' => 'u64', 'size_t' => 'size', 'intptr_t' => 'i64', 'uintptr_t' => 'u64',
-        'BLResult' => 'u32', 'BLTag' => 'u32', 'BLGlyphId' => 'u32',
+        'BLResult' => 'u32', 'BLTag' => 'u32', 'BLGlyphId' => 'u32', 'BLBitWord' => 'u64',
     ];
     $type = preg_replace('/^const /', '', $type);
     if (isset($named[$type])) {
         return $named[$type];
     }
-    if (str_starts_with($canon, 'enum ') || preg_match('/^BL[A-Za-z0-9]+$/', $type) && isset($GLOBALS['enums'][$type])) {
+    if (str_starts_with($canon, 'enum ')
+        || (preg_match('/^BL[A-Za-z0-9]+$/', $type) === 1
+            && ! isset($GLOBALS['structs'][$type])
+            && ! str_ends_with($type, 'Core'))) {
         return 'u32';
     }
     if (isset($named[$canon])) {
@@ -111,7 +131,8 @@ foreach ($fns as $f) {
 /* Structs only manual functions use. */
 array_push($queue, 'BLRuntimeBuildInfo', 'BLRuntimeSystemInfo', 'BLRuntimeResourceInfo', 'BLRgba32', 'BLRgba64',
     'BLCircle', 'BLEllipse', 'BLArc', 'BLRoundRect', 'BLLine', 'BLTriangle', 'BLGlyphInfo', 'BLGlyphPlacement',
-    'BLLinearGradientValues', 'BLRadialGradientValues', 'BLConicGradientValues', 'BLGlyphOutlineSinkInfo');
+    'BLLinearGradientValues', 'BLRadialGradientValues', 'BLConicGradientValues', 'BLGlyphOutlineSinkInfo',
+    'BLPathPosition', 'BLPathRegion', 'BLStringView');
 
 /* Field list of a value struct: [name, kind, count, sub] with kind a FIELD_KIND key, 'chars', 'addr', 'struct'. */
 function struct_fields(string $name): array
@@ -188,13 +209,23 @@ function area_of(string $header): string
     return match (true) {
         str_starts_with($stem, 'font') => 'font',
         str_starts_with($stem, 'image') => 'image',
-        in_array($stem, ['bitarray', 'bitset'], true) => 'bits',
+        in_array($stem, ['bit_array', 'coverage_set'], true) => 'bits',
         in_array($stem, ['object', 'var'], true) => 'var',
-        in_array($stem, ['runtime', 'runtimescope', 'api', 'format', 'random', 'pixelconverter', 'matrix'], true) => 'misc',
-        $stem === 'filesystem' => 'file',
-        $stem === 'glyphbuffer' => 'font',
+        in_array($stem, ['runtime', 'runtime_scope', 'api', 'format', 'random', 'pixel_converter', 'matrix'], true) => 'misc',
+        $stem === 'file_system' => 'file',
+        $stem === 'glyph_buffer' => 'font',
+        $stem === 'stroke_options' => 'path',
         default => $stem,
     };
+}
+
+/* Count of a const T* list: `n`/`count`/`size`, or a name that ends `_count`/`_size`
+   (bl_coverage_set_add_ranges's `range_count`). */
+function is_elem_count_name(string $name): bool
+{
+    return in_array($name, ['n', 'count', 'size'], true)
+        || str_ends_with($name, '_count')
+        || str_ends_with($name, '_size');
 }
 
 /* ------------------------------------------------------------------------------------------------
@@ -226,8 +257,8 @@ function plan(string $name, array $f): array
         $argNum = count($out['php']) + 1;
         $v = "a_$pn";
 
-        /* A core. */
-        if (preg_match('/^(const )?(BL[A-Za-z]+Core) \*$/', $t, $m)) {
+        /* A core. BLObjectCore* is the generic object pointer (was BLUnknown*); handled below. */
+        if (preg_match('/^(const )?(BL[A-Za-z]+Core) \*$/', $t, $m) && $m[2] !== 'BLObjectCore') {
             $core = $m[2];
             $const = $m[1] !== '';
             $null = in_array($pn, $nullable, true);
@@ -258,8 +289,8 @@ function plan(string $name, array $f): array
             continue;
         }
 
-        /* Any object core. */
-        if (preg_match('/^(const )?BLUnknown \*$/', $t, $m)) {
+        /* Any object core. BLUnknown is void; BLObjectCore* is the same pointer in 0.22.0. */
+        if (preg_match('/^(const )?(BLUnknown|BLObjectCore) \*$/', $t, $m)) {
             $written = ($m[1] ?? '') === '' && $i === 0 && ($initFn || str_contains($name, 'assign') || str_contains($name, 'reset'));
             /* A var function's written self is a BLVarCore: written into another class it would hold
                a different kind of object than its class says (rule 3). */
@@ -300,7 +331,7 @@ function plan(string $name, array $f): array
             $const = $m[1] !== '';
             $next = $params[$i + 1] ?? null;
             /* const T * followed by its count: a list (rule 5). */
-            if ($const && $next !== null && in_array($next['name'], ['n', 'count', 'size'], true) && scalar_kind($next['type'], $next['canon']) === 'size') {
+            if ($const && $next !== null && is_elem_count_name($next['name']) && scalar_kind($next['type'], $next['canon']) === 'size') {
                 $cn = $next['name'];
                 $out['php'][] = "array \$$pn";
                 $out['php'][] = "int \$$cn";
@@ -373,7 +404,7 @@ function plan(string $name, array $f): array
             }
             $out['php'][] = "string \$$pn";
             $out['decl'][] = "zend_string *s_$pn;";
-            if ($pn === 'file_name') {
+            if ($pn === 'file_name' || $pn === 'dir_path') {
                 /* A file name: PHP's own path rules apply (no NUL bytes, open_basedir). */
                 $out['parse'][] = "Z_PARAM_PATH_STR(s_$pn)";
                 $out['conv'][] = "if (php_check_open_basedir(ZSTR_VAL(s_$pn))) {\n\t\tRETURN_LONG(BL_ERROR_ACCESS_DENIED);\n\t}";
@@ -406,8 +437,9 @@ function plan(string $name, array $f): array
             continue;
         }
 
-        /* Number lists: const uint32_t * / const double * / const BLTag * with a count. */
-        if (preg_match('/^const (uint32_t|uint16_t|double|BLTag) \*$/', $t, $m) && in_array($pn, $cfg['number_lists'], true)) {
+        /* Number lists: const uint32_t * / const double * / const float * / const BLTag * with a count. */
+        if (preg_match('/^const (uint32_t|uint16_t|double|float|BLTag|BLBitWord) \*$/', $t, $m)
+            && (in_array($pn, $cfg['number_lists'], true) || in_array($m[1], ['float', 'BLBitWord'], true))) {
             $next = $params[$i + 1] ?? throw new RuntimeException("$pn: list without a count");
             $ck = scalar_kind($next['type'], $next['canon']);
             if (! in_array($ck, ['size', 'u32'], true)) {
@@ -424,14 +456,32 @@ function plan(string $name, array $f): array
             $out['parse'][] = "Z_PARAM_ARRAY_HT(h_$pn)";
             $out['parse'][] = "Z_PARAM_LONG(l_$cn)";
             $checkCount = $ck === 'size' ? "blphp_arg_size(l_$cn, " . ($argNum + 1) . ", &c_$cn)" : "blphp_arg_u32(l_$cn, " . ($argNum + 1) . ", &c_$cn)";
-            $list = $ctype === 'double'
-                ? "blphp_arg_doubles(h_$pn, c_$cn, $argNum, (double **) &$v)"
-                : "blphp_arg_ints(h_$pn, c_$cn, $argNum, " . ($ctype === 'uint16_t' ? 2 : 4) . ", false, &$v)";
+            $list = match ($ctype) {
+                'double' => "blphp_arg_doubles(h_$pn, c_$cn, $argNum, (double **) &$v)",
+                'float' => "blphp_arg_floats(h_$pn, c_$cn, $argNum, (float **) &$v)",
+                'BLBitWord' => "blphp_arg_ints(h_$pn, c_$cn, $argNum, " . (PHP_INT_SIZE) . ", false, &$v)",
+                default => "blphp_arg_ints(h_$pn, c_$cn, $argNum, " . ($ctype === 'uint16_t' ? 2 : 4) . ", false, &$v)",
+            };
             $out['conv'][] = "if (!$checkCount || !$list) {\n\t\tRETURN_THROWS();\n\t}";
             $out['free'][] = "if ($v != NULL) {\n\t\tefree($v);\n\t}";
             $out['args'][] = "(const $ctype *) $v";
             $out['args'][] = "c_$cn";
             $i++;
+            continue;
+        }
+
+        /* T **: writable out pointer (rule 9), address as int. void ** is typed by the array. */
+        if (preg_match('/^([A-Za-z0-9_ ]+) \*\*$/', $t, $m) && ! str_starts_with($t, 'const ')) {
+            $elem = trim($m[1]);
+            if ($elem === 'void') {
+                throw new RuntimeException("$pn: void ** typed by the array");
+            }
+            $out['php'][] = "?int &\$$pn";
+            $out['decl'][] = "zval *z_$pn;";
+            $out['decl'][] = "$elem *$v = NULL;";
+            $out['parse'][] = "Z_PARAM_ZVAL(z_$pn)";
+            $out['args'][] = "&$v";
+            $out['after'][] = "ZEND_TRY_ASSIGN_REF_LONG(z_$pn, (zend_long) (uintptr_t) $v);";
             continue;
         }
 
@@ -509,11 +559,35 @@ function plan(string $name, array $f): array
         $out['conv'][] = "if (!blphp_path_finite((const BLPathCore *) a_path, " . ($at + 1) . ")) {\n\t\tRETURN_THROWS();\n\t}";
     }
 
+    /* A BLArrayCore Blend2D writes as a typed item array without checking (bindings.php: typed_arrays). */
+    if (isset($cfg['typed_arrays'][$name])) {
+        foreach ($cfg['typed_arrays'][$name] as $pn => $type) {
+            $at = array_search($pn, array_column($params, 'name'), true);
+            $out['conv'][] = "if (!blphp_array_type(a_$pn, $type, " . ($at + 1) . ")) {\n\t\tRETURN_THROWS();\n\t}";
+        }
+    }
+
+    /* Fonts whose face is NONE: bl_font_shape casts the face to OTFaceImpl (bindings.php: font_ready). */
+    if (in_array($name, $cfg['font_ready'] ?? [], true)) {
+        $out['conv'][] = "if (!blphp_font_ready(a_self, 1)) {\n\t\tRETURN_THROWS();\n\t}";
+    }
+
+    /* Typed array append/insert/replace: Blend2D only asserts the item size in debug builds. */
+    if (preg_match('/^bl_array_(?:append|insert|replace)_(u8|u16|u32|u64|f32|f64)$/', $name, $mm) === 1) {
+        $width = match ($mm[1]) {
+            'u8' => 1, 'u16' => 2, 'u32' => 4, 'u64' => 8, 'f32' => 4, 'f64' => 8,
+        };
+        $out['conv'][] = "if (!blphp_array_item_width(a_self, $width, 1)) {\n\t\tRETURN_THROWS();\n\t}";
+    }
+
     /* The return value. */
     $ret = $f['ret'];
     $rk = scalar_kind($ret, $ret);
     if ($ret === 'void') {
         $out['ret'] = null;
+    } elseif ($ret === 'const char *') {
+        $out['ret'] = 'string';
+        $out['retkind'] = 'cstr';
     } elseif ($rk !== null) {
         $out['ret'] = php_scalar($rk);
         $out['retkind'] = $rk;
@@ -537,6 +611,7 @@ function emit_function(string $name, array $f, array $plan): string
         null => null,
         'float' => 'double',
         'bool' => 'bool',
+        'string' => 'const char *',
         default => 'zend_long',
     };
     if ($retType !== null) {
@@ -565,7 +640,7 @@ function emit_function(string $name, array $f, array $plan): string
     $call = "$name(" . implode(', ', $plan['args']) . ')';
     if ($retType === null) {
         $c .= "\t$call;\n";
-    } elseif ($plan['ret'] === 'bool') {
+    } elseif ($plan['ret'] === 'bool' || $plan['ret'] === 'string') {
         $c .= "\tr = $call;\n";
     } elseif ($plan['ret'] === 'float') {
         $c .= "\tr = (double) $call;\n";
@@ -588,6 +663,7 @@ function emit_function(string $name, array $f, array $plan): string
         $c .= match ($plan['ret']) {
             'bool' => "\tRETURN_BOOL(r);\n",
             'float' => "\tRETURN_DOUBLE(r);\n",
+            'string' => "\tif (r == NULL) {\n\t\tRETURN_EMPTY_STRING();\n\t}\n\tRETURN_STRING(r);\n",
             default => "\tRETURN_LONG(r);\n",
         };
     } elseif ($hasFree) {
@@ -737,7 +813,7 @@ foreach (array_keys($values) as $s) {
 foreach (array_keys($byArea) as $area) {
     $h .= "void blphp_register_$area(void);\n";
 }
-$h .= "void blphp_register_manual(void);\nvoid blphp_classes_minit(int module_number);\nbool blphp_is_core_class(const zend_class_entry *ce);\nextern zend_object_handlers blphp_stroke_handlers;\nvoid blphp_stroke_handlers_init(const zend_object_handlers *base);\n\n#endif\n";
+$h .= "void blphp_register_manual(void);\nvoid blphp_classes_minit(int module_number);\nbool blphp_is_core_class(const zend_class_entry *ce);\n\n#endif\n";
 file_put_contents("$root/src/classes.h", $h);
 
 /* Core kinds: destroy and weak-copy wrappers, and class registration. */
@@ -761,15 +837,13 @@ foreach ($cores as $core) {
     if ($weak) {
         $k .= "static BLResult blphp_weak_$core(void *self, const void *other)\n{\n\treturn $weak(($core *) self, (const $core *) other);\n}\n\n";
     }
-    $object = $weak !== null && $core !== 'BLStrokeOptionsCore' ? 'true' : 'false';
+    $object = $weak !== null ? 'true' : 'false';
     if ($object === 'true') {
         $objectCores[] = $core;
     }
     $k .= "const blphp_core_kind blphp_kind_$core = {\"$core\", sizeof($core), &blphp_ce_$core, "
         . ($destroy ? "blphp_destroy_$core" : 'NULL') . ', ' . ($weak ? "blphp_weak_$core" : 'NULL') . ", $object};\n\n";
 }
-$k .= "#define BLPHP_BIT_SET_BUILDER_SHIFT 9  /* log2(512): BLBitSetBuilder's area size in bits */\n";
-$k .= "_Static_assert(BLPHP_CORE_MAX >= sizeof(BLBitSetBuilderCore) + (1u << BLPHP_BIT_SET_BUILDER_SHIFT) / 8, \"BLBitSetBuilderCore's area words do not fit blphp_core_obj\");\n";
 $k .= "_Static_assert(BLPHP_CORE_MAX >= " . implode(' && BLPHP_CORE_MAX >= ', array_map(fn ($c) => "sizeof($c)", $cores)) . ", \"a core does not fit blphp_core_obj\");\n\n";
 $k .= "static const blphp_core_kind *blphp_core_kinds[] = {\n";
 foreach ($cores as $core) {
@@ -807,20 +881,9 @@ static zend_object *blphp_core_create(zend_class_entry *ce)
 	ZVAL_UNDEF(&o->keep);
 	memset(&o->keep_fcc, 0, sizeof(o->keep_fcc));
 	memset(o->core, 0, sizeof(o->core));
-	/* BLBitSetBuilderCore has no init function: C++'s BLBitSetBuilder (BLBitSetBuilderT<512>)
-	   constructs it, and so does `new` here. Its 512 bits of area words follow the 8-byte
-	   header inside core[] (bitset.h: area_words()), which the static assert below sizes. */
-	if (o->kind == &blphp_kind_BLBitSetBuilderCore) {
-		BLBitSetBuilderCore *builder = (BLBitSetBuilderCore *) o->core;
-		builder->_area_shift = BLPHP_BIT_SET_BUILDER_SHIFT;
-		builder->_area_index = 0xFFFFFFFFu;  /* kInvalidAreaIndex: no area yet */
-		o->initialized = true;
-	}
 	zend_object_std_init(&o->std, ce);
 	object_properties_init(&o->std, ce);
-	/* BLStrokeOptionsCore exposes its fields as properties (src/stroke_options.c). */
-	o->std.handlers = o->kind == &blphp_kind_BLStrokeOptionsCore ? &blphp_stroke_handlers
-		: o->kind->init_weak == NULL ? &blphp_uncloneable_handlers : &blphp_core_handlers;
+	o->std.handlers = o->kind->init_weak == NULL ? &blphp_uncloneable_handlers : &blphp_core_handlers;
 	return &o->std;
 }
 
@@ -873,7 +936,6 @@ void blphp_classes_minit(int module_number)
 	blphp_core_handlers.get_gc = blphp_core_gc;
 	memcpy(&blphp_uncloneable_handlers, &blphp_core_handlers, sizeof(zend_object_handlers));
 	blphp_uncloneable_handlers.clone_obj = NULL;
-	blphp_stroke_handlers_init(&blphp_core_handlers);
 
 C;
 foreach ($cores as $core) {
