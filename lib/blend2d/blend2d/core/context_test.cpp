@@ -406,6 +406,31 @@ TEST_CASE(core_context_state) {
   }
 }
 
+TEST_CASE(core_context_stroke_options_lifetime) {
+  const float dashes[] = { 1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f };
+  BLStrokeOptions options;
+
+  EXPECT_OK(options.set_dash_array(dashes, BL_ARRAY_SIZE(dashes)));
+  EXPECT_TRUE(options._d.is_dynamic());
+
+  const BLStrokeOptionsImpl* impl = options._d.impl<BLStrokeOptionsImpl>();
+  EXPECT_EQ(ObjectLayer::get_impl_ref_count(impl), 1u * ObjectLayer::kImplRCScale);
+
+  BLImage target(16, 16, BL_FORMAT_PRGB32);
+  BLContext ctx;
+
+  EXPECT_OK(ctx.begin(target));
+  EXPECT_OK(ctx.set_stroke_options(options));
+  EXPECT_EQ(ObjectLayer::get_impl_ref_count(impl), 2u * ObjectLayer::kImplRCScale);
+
+  EXPECT_OK(ctx.save());
+  EXPECT_OK(ctx.set_stroke_width(2.0f));
+  EXPECT_EQ(ObjectLayer::get_impl_ref_count(impl), 3u * ObjectLayer::kImplRCScale);
+
+  EXPECT_OK(ctx.end());
+  EXPECT_EQ(ObjectLayer::get_impl_ref_count(impl), 1u * ObjectLayer::kImplRCScale);
+}
+
 // NOTE: The purpose of these tests is to see whether the render call is clipped properly and that there is no out
 // of bounds access or a failed assertion. The tests on CI are run with sanitizers so NaNs, Infs, and other extremely
 // high numbers are great to verify whether we are not hitting UB in places where FetchData is initialized.

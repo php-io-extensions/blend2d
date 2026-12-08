@@ -12,7 +12,7 @@ if test "$PHP_BLEND2D" != "no"; then
     src/gen_array.c src/gen_bits.c src/gen_context.c src/gen_file.c src/gen_font.c src/gen_gradient.c \
     src/gen_image.c src/gen_misc.c src/gen_path.c src/gen_pattern.c src/gen_string.c src/gen_var.c"
 
-  dnl Blend2D 0.22.0 (284291fe) and the asmjit it embeds (c5e044a0), both copied
+  dnl Blend2D 0.22.0 (070c1b62) and the asmjit it embeds (c5e044a0), both copied
   dnl unchanged into lib/blend2d and lib/blend2d/3rdparty/asmjit where upstream's CMake looks
   dnl for it. These are the 182 sources that CMake compiles for a static library; the list
   dnl is the same on every CPU, files for another CPU compiling to nothing.
