@@ -478,7 +478,7 @@ ZEND_FUNCTION(blphp_path_append_segments)
 
 /* The pixel memory of a w x h image of `format` in `s`, rows `stride` bytes apart; row 0 at the
    string's start, or at its last row for a negative stride. NULL with a ValueError when it does
-   not fit. An unknown format or size is left to Blend2D, which refuses it before touching memory. */
+   not fit. The caller has already checked the format. */
 static char *blphp_pixels(zend_string *s, int w, int h, uint32_t format, intptr_t stride, uint32_t arg_num)
 {
 	BLFormatInfo info;
@@ -531,6 +531,15 @@ static void blphp_image_from_data(INTERNAL_FUNCTION_PARAMETERS, bool init)
 		RETURN_THROWS();
 	}
 	if (!init && (self = blphp_core(o_self, 1)) == NULL) {
+		RETURN_THROWS();
+	}
+	/* Blend2D indexes its format table before checking the external image parameters. */
+	if (format > BL_FORMAT_MAX_VALUE) {
+		zend_argument_value_error(4, "must be a valid image format");
+		RETURN_THROWS();
+	}
+	if (l_stride == ZEND_LONG_MIN) {
+		zend_argument_value_error(6, "must have a representable absolute value");
 		RETURN_THROWS();
 	}
 	/* Blend2D 0.21.3's JIT pipeline writes past the last row of an A8 image whose row stride is not

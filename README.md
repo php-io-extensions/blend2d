@@ -31,9 +31,9 @@ bl_image_init_as_from_data($image, 64, 64, BL_FORMAT_PRGB32, $pixels, 64 * 4, BL
 
 $ctx = new BLContextCore();
 bl_context_init_as($ctx, $image, null);
-bl_context_fill_all_rgba32($ctx, 0xFF000000);
-bl_context_fill_geometry_rgba32($ctx, BL_GEOMETRY_TYPE_ROUND_RECT_D, new BLRoundRect(8, 8, 48, 48, 6, 6), 0xFFDC2828);
-bl_context_fill_geometry_rgba32($ctx, BL_GEOMETRY_TYPE_CIRCLE_D, new BLCircle(40, 40, 16), 0xA01E5AE6);
+bl_context_fill_all_rgba32($ctx, 0xFF << 24);
+bl_context_fill_geometry_rgba32($ctx, BL_GEOMETRY_TYPE_ROUND_RECT_D, new BLRoundRect(8, 8, 48, 48, 6, 6), (0xFF << 24) | 0xDC2828);
+bl_context_fill_geometry_rgba32($ctx, BL_GEOMETRY_TYPE_CIRCLE_D, new BLCircle(40, 40, 16), (0xA0 << 24) | 0x1E5AE6);
 bl_context_end($ctx);                                // rendering may run on worker threads: read after end
 
 // PRGB32 pixels are premultiplied B, G, R, A bytes on a little-endian CPU.
@@ -97,16 +97,18 @@ $ php --ri blend2d
 blend2d
 
 blend2d support => enabled
-Version => 0.11.x
+Version => 0.12.0
 Blend2D version => 0.22.0
 Blend2D commit => 070c1b62e317f255bbccf4e5366146766df7b7cb
 asmjit commit => c5e044a02494a0f01c2399940b7cd50e59880d67
 JIT pipelines => enabled
 ```
 
+On armhf, the JIT is disabled and Blend2D uses its reference renderer. PHP integers and Blend2D bit words are both 32 bits there. Use shifts to build colors with the high bit set, since PHP reads an unsigned hexadecimal literal above `PHP_INT_MAX` as a float. A nonzero pointer can also appear as a negative integer. For colors that require all 64 bits of an RGBA64 value, use 64-bit PHP.
+
 ## API
 
-835 of the 841 functions Blend2D's C API has on Linux and macOS, under their C names. The 6 left out are the C-variadic and `va_list` message/format functions (a PHP format string could read or write arbitrary memory; format with `sprintf` and use `bl_runtime_message_out` or `bl_string_append_data`). The full rules are in the [design spec](docs/superpowers/specs/2026-11-14-blend2d-design.md).
+835 of the 841 functions Blend2D's C API has on Linux and macOS, under their C names. The 6 left out are the C-variadic and `va_list` message/format functions (a PHP format string could read or write arbitrary memory; format with `sprintf` and use `bl_runtime_message_out` or `bl_string_append_data`). See the [binding notes](.okf/api/bindings.md) for details.
 
 ### The extension's own helper
 
@@ -147,7 +149,7 @@ php -d memory_limit=512M vendor/bin/pest
 php -d memory_limit=512M tools/sweep.php   # crash sweep: every function, five argument sets, one process each
 ```
 
-The text tests use a TrueType font found on the machine (Arial on macOS, DejaVu Sans on Debian) and skip without one.
+The Pest 5 suite checks rendering results without timing thresholds. The text tests use a TrueType font found on the machine (Arial on macOS, DejaVu Sans on Debian) and skip without one.
 
 ## Security
 

@@ -131,5 +131,5 @@ it('keeps a coordinate that is not finite out of a draw', function (): void {
     blphp_path_append_segments($path, $kinds, $segments, $numbers, $count);
     [$image, $context] = bl_test_canvas($buffer);
 
-    expect(fn () => bl_context_fill_path_d_rgba32($context, new BLPoint(0, 0), $path, 0xFFFFFFFF))->toThrow(ValueError::class);
+    expect(fn () => bl_context_fill_path_d_rgba32($context, new BLPoint(0, 0), $path, ((0xFF << 24) | 0xFFFFFF)))->toThrow(ValueError::class);
 });

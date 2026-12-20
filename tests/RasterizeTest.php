@@ -35,7 +35,7 @@ function bl_raster_mask(BLPathCore $path, int $rule, int $w, int $h, int $stride
     if (! is_null($clip)) {
         bl_context_clip_to_rect_i($ctx, $clip);
     }
-    expect(bl_context_fill_path_d_rgba32($ctx, $origin ?? new BLPoint(0, 0), $path, 0xFFFFFFFF))->toBe(BL_SUCCESS);
+    expect(bl_context_fill_path_d_rgba32($ctx, $origin ?? new BLPoint(0, 0), $path, ((0xFF << 24) | 0xFFFFFF)))->toBe(BL_SUCCESS);
     bl_context_end($ctx);
 
     return $coverage;
@@ -60,13 +60,13 @@ it('fills a closed path: CLOSE has no vertex, so a close is not refused as non-f
     bl_path_init($rect);
     bl_path_add_rect_d($rect, new BLRect(0, 0, 4, 4), BL_GEOMETRY_DIRECTION_CW);
 
-    expect(bl_context_fill_path_d_rgba32($ctx, new BLPoint(0, 0), $p, 0xFFFFFFFF))->toBe(BL_SUCCESS)
-        ->and(bl_context_fill_path_d_rgba32($ctx, new BLPoint(0, 0), $rect, 0xFFFFFFFF))->toBe(BL_SUCCESS)
-        ->and(bl_context_stroke_path_d_rgba32($ctx, new BLPoint(0, 0), $p, 0xFFFFFFFF))->toBe(BL_SUCCESS);
+    expect(bl_context_fill_path_d_rgba32($ctx, new BLPoint(0, 0), $p, ((0xFF << 24) | 0xFFFFFF)))->toBe(BL_SUCCESS)
+        ->and(bl_context_fill_path_d_rgba32($ctx, new BLPoint(0, 0), $rect, ((0xFF << 24) | 0xFFFFFF)))->toBe(BL_SUCCESS)
+        ->and(bl_context_stroke_path_d_rgba32($ctx, new BLPoint(0, 0), $p, ((0xFF << 24) | 0xFFFFFF)))->toBe(BL_SUCCESS);
 
     // a NaN vertex is still refused (CLOSE added no vertex, so this line is index 3)
     bl_path_line_to($p, NAN, 2);
-    expect(fn () => bl_context_fill_path_d_rgba32($ctx, new BLPoint(0, 0), $p, 0xFFFFFFFF))->toThrow(ValueError::class, 'vertex 3 is not');
+    expect(fn () => bl_context_fill_path_d_rgba32($ctx, new BLPoint(0, 0), $p, ((0xFF << 24) | 0xFFFFFF)))->toThrow(ValueError::class, 'vertex 3 is not');
     bl_context_end($ctx);
 });
 
@@ -82,7 +82,7 @@ it('writes a path\'s anti-aliased coverage into an A8 string, non-zero or even-o
 
     // the coverage is the alpha the same white fill leaves in a PRGB32 image
     [$image, $ctx] = bl_test_canvas($prgb, 32, 32);
-    bl_context_fill_path_d_rgba32($ctx, new BLPoint(0, 0), bl_raster_star(), 0xFFFFFFFF);
+    bl_context_fill_path_d_rgba32($ctx, new BLPoint(0, 0), bl_raster_star(), ((0xFF << 24) | 0xFFFFFF));
     bl_context_end($ctx);
     $alpha = implode('', array_map(fn (string $px): string => $px[3], str_split($prgb, 4)));
     expect($nonZero)->toBe($alpha);
@@ -128,7 +128,7 @@ it('draws in place into another frame\'s memory by address, at that frame\'s str
     $ctx = new BLContextCore();
     bl_context_init_as($ctx, $frame, null);
     bl_context_set_comp_op($ctx, BL_COMP_OP_SRC_COPY);
-    bl_context_fill_all_rgba32($ctx, 0xFF102030);
+    bl_context_fill_all_rgba32($ctx, ((0xFF << 24) | 0x102030));
     bl_context_end($ctx);
     $data = new BLImageData();
     bl_image_get_data($frame, $data);
@@ -143,7 +143,7 @@ it('draws in place into another frame\'s memory by address, at that frame\'s str
 
     $vc = new BLContextCore();
     bl_context_init_as($vc, $view, null);
-    bl_context_fill_path_d_rgba32($vc, new BLPoint(0, 0), bl_test_path([[0, 0], [33, 0], [33, 17], [0, 17]]), 0xFFFF0000);
+    bl_context_fill_path_d_rgba32($vc, new BLPoint(0, 0), bl_test_path([[0, 0], [33, 0], [33, 17], [0, 17]]), ((0xFF << 24) | 0xFF0000));
     bl_context_end($vc);
 
     // the frame read back through a string-backed copy
@@ -200,7 +200,7 @@ it('strokes NaN, infinite and huge geometry without hanging, and refuses to draw
         bl_path_init($outline);
 
         expect(bl_path_add_stroked_path($outline, $curve, $so, new BLApproximationOptions(flatten_tolerance: $v)))->toBe(BL_SUCCESS)
-            ->and(fn () => bl_context_fill_path_d_rgba32($ctx, new BLPoint(0, 0), $outline, 0xFFFFFFFF))->toThrow(ValueError::class, 'finite coordinates');
+            ->and(fn () => bl_context_fill_path_d_rgba32($ctx, new BLPoint(0, 0), $outline, ((0xFF << 24) | 0xFFFFFF)))->toThrow(ValueError::class, 'finite coordinates');
     }
     // a huge but finite width makes a finite outline, drawn as any other
     $so = new BLStrokeOptionsCore();
@@ -246,7 +246,7 @@ it('never writes past an A8 image whose stride is a multiple of 4, however wide'
             bl_image_init_as_from_data($image, $w, 20, BL_FORMAT_A8, $buf, $stride, BL_DATA_ACCESS_MODE_RW);
             $ctx = new BLContextCore();
             bl_context_init_as($ctx, $image, null);
-            bl_context_fill_path_d_rgba32($ctx, new BLPoint(0, 0), $p, 0xFFFFFFFF);
+            bl_context_fill_path_d_rgba32($ctx, new BLPoint(0, 0), $p, ((0xFF << 24) | 0xFFFFFF));
             bl_context_end($ctx);
             unset($ctx, $image);
 

@@ -4,7 +4,7 @@
 extern zend_module_entry blend2d_module_entry;
 #define phpext_blend2d_ptr &blend2d_module_entry
 
-#define PHP_BLEND2D_VERSION "0.11.0"
+#define PHP_BLEND2D_VERSION "0.12.0"
 
 /* Blend2D 0.22.0 (upstream dev) and asmjit. A newer library lands only by replacing lib/blend2d/ and
    lib/blend2d/3rdparty/asmjit/ from upstream commits. */

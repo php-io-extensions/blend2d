@@ -31,13 +31,13 @@ static bool blphp_number(zval *v, double *d, zend_long *l)
 {
 	ZVAL_DEREF(v);
 	if (Z_TYPE_P(v) == IS_LONG) {
-		*l = Z_LVAL_P(v);
-		*d = (double) *l;
+		*d = (double) Z_LVAL_P(v);
+		if (l) *l = Z_LVAL_P(v);
 		return true;
 	}
 	if (Z_TYPE_P(v) == IS_DOUBLE) {
 		*d = Z_DVAL_P(v);
-		*l = zend_dval_to_lval(*d);
+		if (l) *l = zend_dval_to_lval(*d);
 		return true;
 	}
 	return false;
@@ -57,7 +57,7 @@ static bool blphp_store_number(uint8_t kind, zval *v, void *dst)
 		*(bool *) dst = Z_TYPE_P(v) == IS_TRUE;
 		return true;
 	}
-	if (!blphp_number(v, &d, &l)) {
+	if (!blphp_number(v, &d, kind == BLPHP_F_FLOAT || kind == BLPHP_F_DOUBLE ? NULL : &l)) {
 		return false;
 	}
 	switch (kind) {
@@ -66,7 +66,7 @@ static bool blphp_store_number(uint8_t kind, zval *v, void *dst)
 		case BLPHP_F_I16: if (l < INT16_MIN || l > INT16_MAX) return false; *(int16_t *) dst = (int16_t) l; return true;
 		case BLPHP_F_U16: if (l < 0 || l > UINT16_MAX) return false; *(uint16_t *) dst = (uint16_t) l; return true;
 		case BLPHP_F_I32: if (l < INT32_MIN || l > INT32_MAX) return false; *(int32_t *) dst = (int32_t) l; return true;
-		case BLPHP_F_U32: if (l < 0 || (uint64_t) l > UINT32_MAX) return false; *(uint32_t *) dst = (uint32_t) l; return true;
+		case BLPHP_F_U32: if (sizeof(l) > 4 && (l < 0 || (uint64_t) l > UINT32_MAX)) return false; *(uint32_t *) dst = (uint32_t) l; return true;
 		case BLPHP_F_I64: *(int64_t *) dst = (int64_t) l; return true;
 		case BLPHP_F_U64: *(uint64_t *) dst = (uint64_t) l; return true;
 		case BLPHP_F_SIZE: if (l < 0) return false; *(size_t *) dst = (size_t) l; return true;
@@ -389,7 +389,7 @@ bool blphp_object_array(const void *array, BLObjectType type, uint32_t arg_num)
 	size_t size;
 	const BLObjectCore *items;
 
-	if (bl_var_get_type(a) != BL_OBJECT_TYPE_ARRAY_OBJECT) {
+	if (bl_var_get_type((const BLObjectCore *) a) != BL_OBJECT_TYPE_ARRAY_OBJECT) {
 		zend_argument_value_error(arg_num, "must be an array of objects (BL_OBJECT_TYPE_ARRAY_OBJECT)");
 		return false;
 	}
@@ -413,7 +413,7 @@ bool blphp_array_type(const void *array, BLObjectType type, uint32_t arg_num)
 	return true;
 }
 
-bool blphp_array_item_width(const void *array, size_t width, uint32_t arg_num)
+bool blphp_array_item_width(void *array, size_t width, uint32_t arg_num)
 {
 	size_t have = bl_array_get_item_size(array);
 
@@ -509,7 +509,7 @@ void blphp_box_object(const BLObjectCore *object, zval *out)
 #define BLPHP_RANGE(name, T, lo, hi) \
 bool blphp_arg_##name(zend_long v, uint32_t arg_num, T *out) \
 { \
-	if (v < (zend_long) (lo) || (uint64_t) v > (uint64_t) (hi)) { \
+	if (v < (zend_long) (lo) || (int64_t) v > (int64_t) (hi)) { \
 		zend_argument_value_error(arg_num, "must be between " ZEND_LONG_FMT " and %" PRIu64, (zend_long) (lo), (uint64_t) (hi)); \
 		return false; \
 	} \
@@ -519,7 +519,8 @@ bool blphp_arg_##name(zend_long v, uint32_t arg_num, T *out) \
 
 /* One range check per C integer width. These are argument helpers, not bindings. */
 BLPHP_RANGE(i32, int32_t, INT32_MIN, INT32_MAX)
-BLPHP_RANGE(u32, uint32_t, 0, UINT32_MAX)
+/* On 32-bit PHP, high-bit colors and bit words use their signed bit pattern. */
+BLPHP_RANGE(u32, uint32_t, sizeof(zend_long) == 4 ? INT32_MIN : 0, UINT32_MAX)
 BLPHP_RANGE(u16, uint16_t, 0, UINT16_MAX)
 BLPHP_RANGE(u8, uint8_t, 0, UINT8_MAX)
 BLPHP_RANGE(i8, int8_t, INT8_MIN, INT8_MAX)
@@ -637,11 +638,10 @@ bool blphp_arg_doubles(HashTable *ht, size_t count, uint32_t arg_num, double **o
 	items = safe_emalloc(count, sizeof(double), 0);
 	ZEND_HASH_FOREACH_VAL(ht, e) {
 		double d;
-		zend_long l;
 		if (k == count) {
 			break;
 		}
-		if (!blphp_number(e, &d, &l)) {
+		if (!blphp_number(e, &d, NULL)) {
 			zend_argument_value_error(arg_num, "element %zu must be a float", k);
 			efree(items);
 			return false;
@@ -669,11 +669,10 @@ bool blphp_arg_floats(HashTable *ht, size_t count, uint32_t arg_num, float **out
 	items = safe_emalloc(count, sizeof(float), 0);
 	ZEND_HASH_FOREACH_VAL(ht, e) {
 		double d;
-		zend_long l;
 		if (k == count) {
 			break;
 		}
-		if (!blphp_number(e, &d, &l)) {
+		if (!blphp_number(e, &d, NULL)) {
 			zend_argument_value_error(arg_num, "element %zu must be a float", k);
 			efree(items);
 			return false;

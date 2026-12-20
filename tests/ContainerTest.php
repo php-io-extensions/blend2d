@@ -81,7 +81,7 @@ it('sets and counts bits', function (): void {
     expect(bl_bit_array_get_cardinality($b))->toBe(11)
         ->and(bl_bit_array_has_bit($b, 3))->toBeTrue()
         ->and(bl_bit_array_has_bit($b, 4))->toBeFalse()
-        ->and(bl_bit_array_get_data($b))->toHaveCount(1);
+        ->and(bl_bit_array_get_data($b))->toHaveCount(8 / PHP_INT_SIZE);
 
     $set = new BLCoverageSetCore();
     bl_coverage_set_init($set);
@@ -150,4 +150,12 @@ it('refuses an insert position past the end, which Blend2D does not check', func
         ->and(bl_string_get_data($s, copy: true))->toBe('abc!')
         ->and(fn () => bl_string_insert_data($s, 5, 'x', 1))->toThrow(ValueError::class)
         ->and(fn () => bl_string_insert_uninitialized($s, 5, 1, $data))->toThrow(ValueError::class);
+});
+
+it('round-trips consecutive native bit words including their high bits', function (): void {
+    $b = new BLBitArrayCore();
+    bl_bit_array_init($b);
+    $words = [1, PHP_INT_MIN, -1];
+    expect(bl_bit_array_assign_words($b, $words, count($words)))->toBe(BL_SUCCESS)
+        ->and(bl_bit_array_get_data($b))->toBe($words);
 });

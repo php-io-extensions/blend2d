@@ -6,6 +6,7 @@
 
 #include <stdbool.h>
 #include <stdalign.h>
+#include <stddef.h>
 
 /* ------------------------------------------------------------------------------------------------
  * Value structs: a final class per C struct, one typed property per field in field order
@@ -89,7 +90,7 @@ typedef struct blphp_core_obj {
 
 static inline blphp_core_obj *blphp_core_from(zend_object *obj)
 {
-	return (blphp_core_obj *) ((char *) obj - XtOffsetOf(blphp_core_obj, std));
+	return (blphp_core_obj *) ((char *) obj - offsetof(blphp_core_obj, std));
 }
 
 /* The core of an initialised object of the kind's class; NULL with an Error thrown otherwise. */
@@ -110,7 +111,7 @@ bool blphp_object_array(const void *array, BLObjectType type, uint32_t arg_num);
 bool blphp_array_type(const void *array, BLObjectType type, uint32_t arg_num);
 /* A BLArrayCore whose items are exactly `width` bytes: typed append/insert/replace only assert
  * this in Blend2D debug builds. */
-bool blphp_array_item_width(const void *array, size_t width, uint32_t arg_num);
+bool blphp_array_item_width(void *array, size_t width, uint32_t arg_num);
 /* A BLFontCore created from a face (face_type != NONE). bl_font_shape on a default font casts the
  * empty face to OTFaceImpl. */
 bool blphp_font_ready(const void *font, uint32_t arg_num);

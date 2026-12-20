@@ -368,12 +368,12 @@ const blphp_core_kind blphp_kind_BLStrokeOptionsCore = {"BLStrokeOptionsCore", s
 
 static BLResult blphp_destroy_BLVarCore(void *self)
 {
-	return bl_var_destroy((BLVarCore *) self);
+	return bl_var_destroy((BLObjectCore *) self);
 }
 
 static BLResult blphp_weak_BLVarCore(void *self, const void *other)
 {
-	return bl_var_init_weak((BLVarCore *) self, (const BLVarCore *) other);
+	return bl_var_init_weak((BLObjectCore *) self, (const BLObjectCore *) other);
 }
 
 const blphp_core_kind blphp_kind_BLVarCore = {"BLVarCore", sizeof(BLVarCore), &blphp_ce_BLVarCore, blphp_destroy_BLVarCore, blphp_weak_BLVarCore, true};
@@ -488,7 +488,7 @@ static zend_object *blphp_core_clone(zend_object *old)
 void blphp_classes_minit(int module_number)
 {
 	memcpy(&blphp_core_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-	blphp_core_handlers.offset = XtOffsetOf(blphp_core_obj, std);
+	blphp_core_handlers.offset = offsetof(blphp_core_obj, std);
 	blphp_core_handlers.free_obj = blphp_core_free;
 	blphp_core_handlers.clone_obj = blphp_core_clone;
 	blphp_core_handlers.get_gc = blphp_core_gc;

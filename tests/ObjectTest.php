@@ -42,7 +42,9 @@ it('reports the build and the runtime', function (): void {
     expect(bl_runtime_query_info(BL_RUNTIME_INFO_TYPE_BUILD, $build))->toBe(BL_SUCCESS)
         ->and([$build->major_version, $build->minor_version, $build->patch_version])->toBe([0, 22, 0])
         ->and(bl_runtime_query_info(BL_RUNTIME_INFO_TYPE_SYSTEM, $sys))->toBe(BL_SUCCESS)
-        ->and($sys->thread_count)->toBeGreaterThan(0)
+        // Only JIT builds include asmjit, which supplies the hardware thread count.
+        ->and($sys->thread_count > 0)->toBe(PHP_INT_SIZE === 8)
+        ->and($sys->allocation_granularity)->toBeGreaterThan(0)
         ->and(bl_runtime_query_info(99, $none))->toBe(BL_ERROR_INVALID_VALUE)
         ->and($none)->toBeNull();
 });
@@ -103,8 +105,8 @@ it('refuses a dash array that is not floats', function (): void {
 it('builds gradients from stops and values', function (): void {
     $g = new BLGradientCore();
     bl_gradient_init($g);
-    bl_gradient_add_stop_rgba32($g, 0.0, 0xFF000000);
-    bl_gradient_add_stop_rgba32($g, 1.0, 0xFFFFFFFF);
+    bl_gradient_add_stop_rgba32($g, 0.0, ((0xFF << 24) | 0x000000));
+    bl_gradient_add_stop_rgba32($g, 1.0, ((0xFF << 24) | 0xFFFFFF));
 
     expect(bl_gradient_get_size($g))->toBe(2)
         ->and(array_map(fn ($s) => $s->offset, bl_gradient_get_stops($g)))->toBe([0.0, 1.0])
@@ -141,7 +143,7 @@ it('runs PHP callbacks only on the calling thread, from a multi-threaded context
 
         return BL_SUCCESS;
     }))->toBe(BL_SUCCESS)
-        ->and(bl_context_fill_path_d_rgba32($ctx, new BLPoint(0, 0), $out, 0xFFFFFFFF))->toBe(BL_SUCCESS)
+        ->and(bl_context_fill_path_d_rgba32($ctx, new BLPoint(0, 0), $out, ((0xFF << 24) | 0xFFFFFF)))->toBe(BL_SUCCESS)
         ->and(bl_context_end($ctx))->toBe(BL_SUCCESS)
         ->and(substr_count($buf, "\xff\xff\xff\xff"))->toBeGreaterThan(10);
 });

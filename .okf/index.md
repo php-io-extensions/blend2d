@@ -4,7 +4,7 @@ okf_version: "0.2"
 
 # ext-blend2d
 
-1:1 PHP bindings of Blend2D 0.22.0's C API (vendored unchanged from upstream **dev** `070c1b62`, with the asmjit it embeds at `c5e044a0`; JIT on), a 2D vector graphics engine. Version 0.11.0. Linux, macOS. PHP 8.4 NTS + ZTS. The `0.11.x-nightly` branch tracks Blend2D **dev**.
+1:1 PHP bindings of Blend2D 0.22.0's C API (vendored unchanged from upstream **dev** `070c1b62`, with the asmjit it embeds at `c5e044a0`; JIT on x86-64 and arm64), a 2D vector graphics engine. Version 0.12.0. Linux, macOS. PHP 8.4–8.6 NTS + ZTS.
 
 # API
 

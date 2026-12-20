@@ -76,7 +76,7 @@ ZEND_FUNCTION(bl_bit_array_append_words)
 	if (a_self == NULL) {
 		goto fail;
 	}
-	if (!blphp_arg_size(l_word_count, 3, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 2, 8, false, &a_word_data)) {
+	if (!blphp_arg_size(l_word_count, 3, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 2, sizeof(BLBitWord), false, &a_word_data)) {
 		goto fail;
 	}
 	r = (zend_long) bl_bit_array_append_words((BLBitArrayCore *) a_self, (const BLBitWord *) a_word_data, c_word_count);
@@ -168,7 +168,7 @@ ZEND_FUNCTION(bl_bit_array_assign_words)
 	if (a_self == NULL) {
 		goto fail;
 	}
-	if (!blphp_arg_size(l_word_count, 3, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 2, 8, false, &a_word_data)) {
+	if (!blphp_arg_size(l_word_count, 3, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 2, sizeof(BLBitWord), false, &a_word_data)) {
 		goto fail;
 	}
 	r = (zend_long) bl_bit_array_assign_words((BLBitArrayCore *) a_self, (const BLBitWord *) a_word_data, c_word_count);
@@ -342,7 +342,7 @@ ZEND_FUNCTION(bl_bit_array_clear_words)
 	if (!blphp_arg_size(l_bit_index, 2, &a_bit_index)) {
 		goto fail;
 	}
-	if (!blphp_arg_size(l_word_count, 4, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 3, 8, false, &a_word_data)) {
+	if (!blphp_arg_size(l_word_count, 4, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 3, sizeof(BLBitWord), false, &a_word_data)) {
 		goto fail;
 	}
 	r = (zend_long) bl_bit_array_clear_words((BLBitArrayCore *) a_self, (size_t) a_bit_index, (const BLBitWord *) a_word_data, c_word_count);
@@ -540,7 +540,7 @@ ZEND_FUNCTION(bl_bit_array_fill_words)
 	if (!blphp_arg_size(l_bit_index, 2, &a_bit_index)) {
 		goto fail;
 	}
-	if (!blphp_arg_size(l_word_count, 4, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 3, 8, false, &a_word_data)) {
+	if (!blphp_arg_size(l_word_count, 4, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 3, sizeof(BLBitWord), false, &a_word_data)) {
 		goto fail;
 	}
 	r = (zend_long) bl_bit_array_fill_words((BLBitArrayCore *) a_self, (size_t) a_bit_index, (const BLBitWord *) a_word_data, c_word_count);
@@ -962,7 +962,7 @@ ZEND_FUNCTION(bl_bit_array_replace_words)
 	if (!blphp_arg_size(l_bit_index, 2, &a_bit_index)) {
 		goto fail;
 	}
-	if (!blphp_arg_size(l_word_count, 4, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 3, 8, false, &a_word_data)) {
+	if (!blphp_arg_size(l_word_count, 4, &c_word_count) || !blphp_arg_ints(h_word_data, c_word_count, 3, sizeof(BLBitWord), false, &a_word_data)) {
 		goto fail;
 	}
 	r = (zend_long) bl_bit_array_replace_words((BLBitArrayCore *) a_self, (size_t) a_bit_index, (const BLBitWord *) a_word_data, c_word_count);

@@ -158,7 +158,7 @@ function sweep_fill_core(object $o, int $v): void
             [new BLGradientStop(0.0, new BLRgba64(-1)), new BLGradientStop(1.0, new BLRgba64(0))], 2, null),
         $o instanceof BLPatternCore => bl_pattern_create($o, sweep_core('BLImageCore', 2), null, BL_EXTEND_MODE_REFLECT, null),
         $o instanceof BLBitArrayCore => bl_bit_array_fill_range($o, 0, 0) . bl_bit_array_resize($o, 100) . bl_bit_array_fill_range($o, 3, 70),
-        $o instanceof BLCoverageSetCore => bl_coverage_set_add_range($o, 5, $v === 4 ? 0xFFFFFFF0 : 900),
+        $o instanceof BLCoverageSetCore => bl_coverage_set_add_range($o, 5, $v === 4 ? (0xFF << 24) | 0xFFFFF0 : 900),
         $o instanceof BLImageCodecCore => bl_image_codec_find_by_name_cstr($o, $v === 4 ? 'JPEG' : 'PNG', null),
         $o instanceof BLImageDecoderCore => bl_image_codec_create_decoder(sweep_core('BLImageCodecCore', $v), $o) . bl_image_decoder_read_info($o, $info, $png, strlen($png)),
         $o instanceof BLImageEncoderCore => bl_image_codec_create_encoder(sweep_core('BLImageCodecCore', 2), $o),
@@ -220,8 +220,8 @@ function sweep_draw_into(BLImageCore $img): void
     try {
         $ctx = new BLContextCore();
         bl_context_init_as($ctx, $img, null);
-        bl_context_fill_all_rgba32($ctx, 0x80FF0000);
-        bl_context_fill_geometry_rgba32($ctx, BL_GEOMETRY_TYPE_CIRCLE_D, new BLCircle(4, 4, 3), 0xFF00FF00);
+        bl_context_fill_all_rgba32($ctx, (0x80 << 24) | 0xFF0000);
+        bl_context_fill_geometry_rgba32($ctx, BL_GEOMETRY_TYPE_CIRCLE_D, new BLCircle(4, 4, 3), (0xFF << 24) | 0x00FF00);
         bl_context_end($ctx);
     } catch (Throwable) {
     }
@@ -235,8 +235,8 @@ function sweep_fill(BLPathCore $path): void
         bl_image_init_as($img, 32, 32, BL_FORMAT_PRGB32);
         $ctx = new BLContextCore();
         bl_context_init_as($ctx, $img, null);
-        bl_context_fill_path_d_rgba32($ctx, new BLPoint(0, 0), $path, 0xFFFFFFFF);
-        bl_context_stroke_path_d_rgba32($ctx, new BLPoint(0, 0), $path, 0xFFFFFFFF);
+        bl_context_fill_path_d_rgba32($ctx, new BLPoint(0, 0), $path, (0xFF << 24) | 0xFFFFFF);
+        bl_context_stroke_path_d_rgba32($ctx, new BLPoint(0, 0), $path, (0xFF << 24) | 0xFFFFFF);
         bl_context_end($ctx);
     } catch (Throwable) {
     }

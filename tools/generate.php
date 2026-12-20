@@ -103,6 +103,7 @@ function scalar_kind(string $type, string $canon): ?string
 const FIELD_KIND = [
     'i8' => 'BLPHP_F_I8', 'u8' => 'BLPHP_F_U8', 'char' => 'BLPHP_F_I8', 'i16' => 'BLPHP_F_I16', 'u16' => 'BLPHP_F_U16',
     'i32' => 'BLPHP_F_I32', 'u32' => 'BLPHP_F_U32', 'i64' => 'BLPHP_F_I64', 'u64' => 'BLPHP_F_U64',
+    'intptr' => 'sizeof(intptr_t) == 4 ? BLPHP_F_I32 : BLPHP_F_I64',
     'size' => 'BLPHP_F_SIZE', 'float' => 'BLPHP_F_FLOAT', 'double' => 'BLPHP_F_DOUBLE', 'bool' => 'BLPHP_F_BOOL',
 ];
 
@@ -174,6 +175,9 @@ function field_of(string $name, string $type, string $canon): array
     }
     if (isset($structs[$type])) {
         return [$name, 'struct', 0, $type];
+    }
+    if ($type === 'intptr_t') {
+        return [$name, 'intptr', 0, null];
     }
     $k = scalar_kind($type, $canon);
     if ($k === null) {
@@ -459,7 +463,7 @@ function plan(string $name, array $f): array
             $list = match ($ctype) {
                 'double' => "blphp_arg_doubles(h_$pn, c_$cn, $argNum, (double **) &$v)",
                 'float' => "blphp_arg_floats(h_$pn, c_$cn, $argNum, (float **) &$v)",
-                'BLBitWord' => "blphp_arg_ints(h_$pn, c_$cn, $argNum, " . (PHP_INT_SIZE) . ", false, &$v)",
+                'BLBitWord' => "blphp_arg_ints(h_$pn, c_$cn, $argNum, sizeof(BLBitWord), false, &$v)",
                 default => "blphp_arg_ints(h_$pn, c_$cn, $argNum, " . ($ctype === 'uint16_t' ? 2 : 4) . ", false, &$v)",
             };
             $out['conv'][] = "if (!$checkCount || !$list) {\n\t\tRETURN_THROWS();\n\t}";
@@ -543,6 +547,11 @@ function plan(string $name, array $f): array
         }
 
         throw new RuntimeException("$pn: no rule for $t");
+    }
+
+    /* bl_image_convert indexes bl_format_info directly. */
+    if ($name === 'bl_image_convert') {
+        $out['conv'][] = "if (a_format > BL_FORMAT_MAX_VALUE) {\n\t\tzend_argument_value_error(2, \"must be a valid image format\");\n\t\tRETURN_THROWS();\n\t}";
     }
 
     /* An insert position Blend2D does not check (bindings.php: insert_index). */
@@ -831,11 +840,12 @@ foreach ($cores as $core) {
     $pre = core_prefix($core);
     $destroy = isset($fns["{$pre}_destroy"]) ? "{$pre}_destroy" : null;
     $weak = isset($fns["{$pre}_init_weak"]) ? "{$pre}_init_weak" : null;
+    $receiver = $core === 'BLVarCore' ? 'BLObjectCore' : $core;
     if ($destroy) {
-        $k .= "static BLResult blphp_destroy_$core(void *self)\n{\n\treturn $destroy(($core *) self);\n}\n\n";
+        $k .= "static BLResult blphp_destroy_$core(void *self)\n{\n\treturn $destroy(($receiver *) self);\n}\n\n";
     }
     if ($weak) {
-        $k .= "static BLResult blphp_weak_$core(void *self, const void *other)\n{\n\treturn $weak(($core *) self, (const $core *) other);\n}\n\n";
+        $k .= "static BLResult blphp_weak_$core(void *self, const void *other)\n{\n\treturn $weak(($receiver *) self, (const $receiver *) other);\n}\n\n";
     }
     $object = $weak !== null ? 'true' : 'false';
     if ($object === 'true') {
@@ -930,7 +940,7 @@ static zend_object *blphp_core_clone(zend_object *old)
 void blphp_classes_minit(int module_number)
 {
 	memcpy(&blphp_core_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-	blphp_core_handlers.offset = XtOffsetOf(blphp_core_obj, std);
+	blphp_core_handlers.offset = offsetof(blphp_core_obj, std);
 	blphp_core_handlers.free_obj = blphp_core_free;
 	blphp_core_handlers.clone_obj = blphp_core_clone;
 	blphp_core_handlers.get_gc = blphp_core_gc;

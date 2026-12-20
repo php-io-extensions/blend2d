@@ -10,6 +10,8 @@ generated: { by: grok-4.6, at: 2026-12-05T15:00:00Z }
 
 # Safety checks
 
+- For image conversion and external images, reject a format above `BL_FORMAT_MAX_VALUE` before upstream indexes its format table. Reject `PHP_INT_MIN` for the stride because its magnitude cannot fit in `intptr_t`. On 32-bit PHP, a high-bit `uint32_t` is passed as a signed bit pattern.
+
 - Core state: uninitialised or destroyed cores throw `Error` (Blend2D reads the object detail). `BLUnknown` arguments must be initialised object cores (Blend2D only asserts in debug builds).
 - Sizes and counts ≤ the PHP string/list; `-1` text size = up to the NUL; enums and integer widths range-checked.
 - Typed arrays Blend2D reads unchecked: `codecs` must be an array of codecs. Stroke dash values go through `bl_stroke_options_set_dash_array_data` (floats) or `_object` (Blend2D returns `BL_ERROR_INVALID_VALUE` for a non-float array). `const BLCoverageSetRange*` + `range_count` is a PHP list (`blphp_struct_array`); the generator treats names ending `_count`/`_size` as the count, same as `n`/`count`/`size`.

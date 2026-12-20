@@ -725,6 +725,10 @@ ZEND_FUNCTION(bl_image_convert)
 	if (!blphp_arg_u32(l_format, 2, &a_format)) {
 		RETURN_THROWS();
 	}
+	if (a_format > BL_FORMAT_MAX_VALUE) {
+		zend_argument_value_error(2, "must be a valid image format");
+		RETURN_THROWS();
+	}
 	r = (zend_long) bl_image_convert((BLImageCore *) a_self, (BLFormat) a_format);
 	RETURN_LONG(r);
 }

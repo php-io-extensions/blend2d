@@ -526,7 +526,7 @@ ZEND_METHOD(BLGradientStop, __construct)
 
 static const blphp_field blphp_fields_BLImageData[] = {
 	{"pixel_data", offsetof(BLImageData, pixel_data), BLPHP_F_ADDR, 0, 0, NULL},
-	{"stride", offsetof(BLImageData, stride), BLPHP_F_I64, 0, 0, NULL},
+	{"stride", offsetof(BLImageData, stride), sizeof(intptr_t) == 4 ? BLPHP_F_I32 : BLPHP_F_I64, 0, 0, NULL},
 	{"size", offsetof(BLImageData, size), BLPHP_F_STRUCT, 0, 0, &blphp_struct_BLSizeI},
 	{"format", offsetof(BLImageData, format), BLPHP_F_U32, 0, 0, NULL},
 	{"flags", offsetof(BLImageData, flags), BLPHP_F_U32, 0, 0, NULL},

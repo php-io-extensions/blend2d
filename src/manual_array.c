@@ -14,7 +14,7 @@
 
 static bool blphp_array_of_objects(const BLArrayCore *a)
 {
-	return bl_var_get_type(a) == BL_OBJECT_TYPE_ARRAY_OBJECT;
+	return bl_var_get_type((const BLObjectCore *) a) == BL_OBJECT_TYPE_ARRAY_OBJECT;
 }
 
 /* One item: an object core for an array of objects, else exactly item-size bytes. */
