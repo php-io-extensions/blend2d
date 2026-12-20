@@ -11,7 +11,7 @@ it('prints the extension version, the Blend2D version, both upstream commits and
     phpinfo(INFO_MODULES);
     $info = ob_get_clean();
 
-    expect($info)->toContain('0.12.0')
+    expect($info)->toContain('0.12.1')
         ->and($info)->toContain('0.22.0')
         ->and($info)->toContain('070c1b62e317f255bbccf4e5366146766df7b7cb')
         ->and($info)->toContain('c5e044a02494a0f01c2399940b7cd50e59880d67')

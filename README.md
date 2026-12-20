@@ -97,7 +97,7 @@ $ php --ri blend2d
 blend2d
 
 blend2d support => enabled
-Version => 0.12.0
+Version => 0.12.1
 Blend2D version => 0.22.0
 Blend2D commit => 070c1b62e317f255bbccf4e5366146766df7b7cb
 asmjit commit => c5e044a02494a0f01c2399940b7cd50e59880d67

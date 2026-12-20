@@ -74,10 +74,18 @@ if test "$PHP_BLEND2D" != "no"; then
   BLEND2D_DEFS="-DBL_STATIC -DASMJIT_STATIC -DASMJIT_NO_FOREIGN -DASMJIT_NO_STDCXX -DASMJIT_ABI_NAMESPACE=abi_bl"
   BLEND2D_JIT="yes"
 
+  dnl An armhf container can report the arm64 kernel's CPU. Only enable
+  dnl 64-bit backends when the compiler also produces 64-bit pointers.
+  AC_CHECK_SIZEOF([void *])
+  blend2d_cpu="$host_cpu"
+  if test "$ac_cv_sizeof_void_p" != 8; then
+    blend2d_cpu=generic
+  fi
+
   dnl Per-CPU files take the flags CMake gives their suffix. On x86-64 the files for each
   dnl SSE/AVX level; on 64-bit ARM, NEON is the baseline and only the CRC/crypto checksum
   dnl file takes a flag. Any other CPU builds without the JIT, as CMake does.
-  case $host_cpu in
+  case $blend2d_cpu in
     x86_64*|amd64*)
       BLEND2D_DEFS="$BLEND2D_DEFS -DBL_BUILD_OPT_AVX512_V2"
       ;;
@@ -91,7 +99,7 @@ if test "$PHP_BLEND2D" != "no"; then
   esac
 
   blend2d_feature_flags() {
-    case $host_cpu in
+    case $blend2d_cpu in
       x86_64*|amd64*)
         case $1 in
           *_sse2.cpp) echo "" ;;

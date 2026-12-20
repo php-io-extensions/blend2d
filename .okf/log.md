@@ -1,5 +1,7 @@
 # Log
 
+- 2026-12-20: prepared 0.12.1. Ubuntu Noble armhf reported an aarch64 host for PHP 8.5 and 8.6. Gate both JIT selection and per-file compiler flags on the target pointer width to keep 32-bit builds on the reference backend. [Build](runbooks/build.md)
+
 - 2026-12-20: prepared 0.12.0 for PHP 8.4–8.6 NTS and ZTS. Pest 5, tag dispatch to APT and Homebrew, native-width bit words and image strides, high-bit colors on armhf. The sweep caught two external-image calls and an image conversion indexing the format table with an invalid format. All three are now checked in the binding. [Checks](architecture/checks.md) and [generator](architecture/generator.md).
 
 - 2026-12-08: resynced `0.11.x-nightly` to Blend2D **dev** 0.22.0 after upstream rewrote `dev`. New head `070c1b62e317f255bbccf4e5366146766df7b7cb` (same message as the previous pin `284291fe2382a9d8697b33b40fc5cdbf0ec1b6f1`; both children of `58ca9460`). Public C API unchanged (no header diff; still 841 `BL_API` off Windows, 835 bound, 6 excluded). Vendored source pick-up: `bl_call_dtor(ctx_impl->internal_state.stroke_options.dcast())` in `raster_context.cpp` `detach()` so a dynamic stroke-options impl is released; asmjit still `c5e044a02494a0f01c2399940b7cd50e59880d67`. No rebind. [bindings](api/bindings.md)

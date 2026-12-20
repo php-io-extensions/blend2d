@@ -12,6 +12,7 @@ generated: { by: claude-opus/5.5, at: 2026-11-14T00:00:00Z }
 
 - Mac: `./install-macos.sh` builds and installs into Homebrew `php@8.4` and `php@8.4-zts` (~35 s each on an M1 Pro, 182 vendored sources). Debian/Pi: `./install-debian-trixie.sh` (in-tree build; cleans `lib/**` objects after).
 - Needs C++20 (GCC 10+/Clang 12+). No system libraries.
+- An armhf container can report `aarch64` from the host kernel. The pointer size detected by configure must be 8 before selecting the 64-bit JIT or CPU-specific compiler flags. To check this on armhf, run `ac_cv_build=aarch64-unknown-linux-gnu ./configure --enable-blend2d` and verify a four-byte pointer size and no `-march=armv8-a+aes` in the Makefile.
 - On armhf, the reference renderer runs without asmjit. The system info hardware thread count stays zero because asmjit supplies that value on JIT builds.
 - Tests (Pest 5): `php -d memory_limit=512M vendor/bin/pest` on both PHPs. Font tests skip without Arial/DejaVu Sans. `BL_TEST_EXT=/path/blend2d.so` makes child-process tests load that build with `-n`.
 - Crash sweep: `php -d memory_limit=512M tools/sweep.php [prefix]`: every function × 5 argument sets (cores uninitialised / default / with content / destroyed / unusual), 8 children at a time, 20 s hang limit. `SWEEP_DEBUG=1 php tools/sweep.php --one fn:variant` shows one call.
